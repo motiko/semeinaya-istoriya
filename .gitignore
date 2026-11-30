@@ -2,3 +2,5 @@
 Thumbs.db
 *.ged
 *.gedcom
+.vercel
+.env*

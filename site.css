@@ -91,6 +91,13 @@ main { padding: 0 6vw 4.5rem; }
 main img { max-width: 100%; height: auto; }
 main figure { margin: 1.4rem 0 2rem; }
 main figcaption { color: var(--muted); font-size: 0.92rem; }
+.excerpt {
+  margin: 0.7rem 0 0;
+  padding: 0.15rem 0 0.15rem 0.95rem;
+  border-left: 3px solid var(--line);
+  font-size: 0.98rem;
+}
+.excerpt p { margin: 0.4rem 0; }
 .table-wrap { overflow-x: auto; margin: 1.2rem 0 1.8rem; }
 main table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
 main th, main td { text-align: left; vertical-align: top; padding: 0.45rem 0.7rem 0.45rem 0; border-bottom: 1px solid var(--line); }

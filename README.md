@@ -6,7 +6,7 @@
 - [Корец / Корецкий](korets/index.html) — Корец, Тальное и Киевская губерния.
 - [Флейтман / Жемайтис / Дрейден](fleitman/index.html) — Литва, кантонисты, Петербург.
 
-Общие страницы: [места](places/index.html), [темы](topics/index.html), [ДНК](dna/index.html), [источники](sources/index.html), [фамилии](names/index.html).
+Общие страницы: [места](places/index.html), [темы](topics/index.html), [ДНК](dna/index.html), [источники](sources/index.html), [документы](documents/index.html), [фамилии](names/index.html).
 
 Мастер-дерево ведётся на MyHeritage. Этот сайт — кураторский рассказ: отобранные люди, текст, фото и ссылки на источники.
 

@@ -88,6 +88,9 @@ nav a[aria-current="page"] { color: var(--seal); }
 nav a:hover { color: var(--ink); }
 
 main { padding: 0 6vw 4.5rem; }
+main img { max-width: 100%; height: auto; }
+main figure { margin: 1.4rem 0 2rem; }
+main figcaption { color: var(--muted); font-size: 0.92rem; }
 
 .kicker {
   margin: 2.4rem 0 0.4rem;

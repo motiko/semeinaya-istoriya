@@ -98,6 +98,25 @@ main figcaption { color: var(--muted); font-size: 0.92rem; }
   font-size: 0.98rem;
 }
 .excerpt p { margin: 0.4rem 0; }
+.scan-lines {
+  list-style: none;
+  margin: 0.15rem 0 0.45rem;
+  padding: 0;
+}
+.scan-lines li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1.25rem;
+  align-items: baseline;
+  padding: 0.04rem 0;
+}
+.scan-lines .sub { padding-left: 1.6rem; }
+.scan-lines .n {
+  margin-left: auto;
+  color: var(--muted);
+  white-space: nowrap;
+}
 .table-wrap { overflow-x: auto; margin: 1.2rem 0 1.8rem; }
 main table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
 main th, main td { text-align: left; vertical-align: top; padding: 0.45rem 0.7rem 0.45rem 0; border-bottom: 1px solid var(--line); }

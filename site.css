@@ -1,4 +1,6 @@
 
+@import url("https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&display=swap");
+
 :root {
   --paper: #f7f1e6;
   --desk: #e6dccb;
@@ -190,6 +192,69 @@ footer {
   color: var(--muted);
   font-size: 0.92rem;
 }
+
+.mast {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex: none;
+}
+
+.lang-switch {
+  display: flex;
+  direction: ltr;
+  gap: 0.15rem;
+  flex: none;
+  align-items: center;
+}
+.lang-switch button {
+  font-family: inherit;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  padding: 0.05rem 0.35rem;
+  cursor: pointer;
+}
+.lang-switch button[data-lang="he"] {
+  font-family: "Frank Ruhl Libre", "David Libre", "Times New Roman", serif;
+}
+.lang-switch button[aria-pressed="true"] { color: var(--seal); border-color: var(--line); }
+.lang-switch button:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+
+.l-en, .l-he { display: none; }
+html[lang="en"] .l-en { display: inline; }
+html[lang="he"] .l-he { display: inline; }
+html[lang="en"] .l-ru,
+html[lang="he"] .l-ru { display: none; }
+
+html[lang="he"] body,
+html[lang="he"] .brand,
+html[lang="he"] h1,
+html[lang="he"] h2,
+html[lang="he"] .card h2 {
+  font-family: "Frank Ruhl Libre", "Palatino Linotype", Palatino, Georgia, serif;
+}
+html[lang="he"] .kicker { letter-spacing: 0.04em; }
+
+html[dir="rtl"] .excerpt,
+html[dir="rtl"] .note {
+  border-left: 0;
+  padding-left: 0;
+  border-right: 3px solid var(--line);
+  padding-right: 0.95rem;
+}
+html[dir="rtl"] .note { border-right-color: var(--seal); }
+html[dir="rtl"] .skip { left: auto; right: 1rem; }
+html[dir="rtl"] ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .table-wrap,
+html[dir="rtl"] table { direction: ltr; }
+html[dir="rtl"] main th,
+html[dir="rtl"] main td,
+html[dir="rtl"] main caption { text-align: left; }
+
+.name-anchor { scroll-margin-top: 4.5rem; }
 
 @media (max-width: 720px) {
   header { align-items: flex-start; flex-direction: column; }

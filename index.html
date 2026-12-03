@@ -3,62 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Семейная история</title>
-  <meta name="description" content="Три семейные линии: Эйсурович, Корец и Флейтман. Общие места, темы и указатель фамилий.">
+  <title data-ru="Семейная история" data-en="Family history" data-he="היסטוריה משפחתית">Семейная история</title>
+  <meta name="description" content="Три семейные линии: Эйсурович, Корец и Флейтман. Общие места, темы и указатель фамилий." data-ru="Три семейные линии: Эйсурович, Корец и Флейтман. Общие места, темы и указатель фамилий." data-en="Three family lines: Eisurovich, Korets, and Fleitman. Shared places, topics, and an index of surnames." data-he="שלושה קווי משפחה: אייסורוביץ', קורץ ופלייטמן. מקומות משותפים, נושאים ומפתח שמות משפחה.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,620;1,7..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
+  <script src="site-lang-boot.js"></script>
 </head>
 <body>
-  <a class="skip" href="#content">К тексту</a>
+  <a class="skip" href="#content"><span class="l-ru">К тексту</span><span class="l-en">To the text</span><span class="l-he">אל הטקסט</span></a>
   <div class="sheet">
     <header>
-      <a class="brand" href="index.html">Семейная история</a>
-      <nav aria-label="Разделы">
-      <a href="eisurowicz/">Эйсурович</a>
-      <a href="korets/">Корец</a>
-      <a href="fleitman/">Флейтман</a>
-      <a href="places/">Места</a>
-      <a href="topics/">Темы</a>
-      <a href="dna/">ДНК</a>
-      <a href="sources/">Источники</a>
-      <a href="documents/">Документы</a>
-      <a href="names/">Фамилии</a>
+      <div class="mast">
+      <a class="brand" href="index.html"><span class="l-ru">Семейная история</span><span class="l-en">Family history</span><span class="l-he">היסטוריה משפחתית</span></a>
+      <div class="lang-switch" role="group" aria-label="Язык" data-ru="Язык" data-en="Language" data-he="שפה">
+        <button type="button" data-lang="ru">рус</button>
+        <button type="button" data-lang="en">en</button>
+        <button type="button" data-lang="he">עב</button>
+      </div>
+      </div>
+      <nav aria-label="Разделы" data-ru="Разделы" data-en="Sections" data-he="מדורים">
+      <a href="eisurowicz/"><span class="l-ru">Эйсурович</span><span class="l-en">Eisurovich</span><span class="l-he">אייסורוביץ'</span></a>
+      <a href="korets/"><span class="l-ru">Корец</span><span class="l-en">Korets</span><span class="l-he">קורץ</span></a>
+      <a href="fleitman/"><span class="l-ru">Флейтман</span><span class="l-en">Fleitman</span><span class="l-he">פלייטמן</span></a>
+      <a href="places/"><span class="l-ru">Места</span><span class="l-en">Places</span><span class="l-he">מקומות</span></a>
+      <a href="topics/"><span class="l-ru">Темы</span><span class="l-en">Topics</span><span class="l-he">נושאים</span></a>
+      <a href="dna/"><span class="l-ru">ДНК</span><span class="l-en">DNA</span><span class="l-he">דנ״א</span></a>
+      <a href="sources/"><span class="l-ru">Источники</span><span class="l-en">Sources</span><span class="l-he">מקורות</span></a>
+      <a href="documents/"><span class="l-ru">Документы</span><span class="l-en">Documents</span><span class="l-he">מסמכים</span></a>
+      <a href="names/"><span class="l-ru">Фамилии</span><span class="l-en">Surnames</span><span class="l-he">שמות משפחה</span></a>
       </nav>
     </header>
     <main id="content">
-      <p class="kicker">Один сайт, три входа</p>
-      <h1>Семейная история</h1>
-      <p class="lede">Три независимые линии. У каждой свой вход. Общие места, миграции и будущие архивные и генетические находки связывают их, не смешивая рассказы.</p>
-      <p class="note">Исследование продолжается: архивы и генетика. На сайте публикуется кураторский рассказ. Единое мастер-дерево остаётся на MyHeritage.</p>
+      <p class="kicker"><span class="l-ru">Один сайт, три входа</span><span class="l-en">One site, three entrances</span><span class="l-he">אתר אחד, שלושה פתחים</span></p>
+      <h1><span class="l-ru">Семейная история</span><span class="l-en">Family history</span><span class="l-he">היסטוריה משפחתית</span></h1>
+      <p class="lede"><span class="l-ru">Три независимые линии. У каждой свой вход. Общие места, миграции и будущие архивные и генетические находки связывают их, не смешивая рассказы.</span><span class="l-en">Three independent lines. Each has its own entrance. Shared places, migrations, and future archival and genetic finds connect them without mixing the accounts.</span><span class="l-he">שלושה קווים נפרדים. לכל אחד פתח משלו. מקומות משותפים, הגירות וממצאים ארכיוניים וגנטיים שעוד יבואו קושרים ביניהם בלי לערבב את הסיפורים.</span></p>
+      <p class="note"><span class="l-ru">Исследование продолжается: архивы и генетика. На сайте публикуется кураторский рассказ. Единое мастер-дерево остаётся на MyHeritage.</span><span class="l-en">Research continues: archives and genetics. The site publishes a curated account. The single master tree stays on MyHeritage.</span><span class="l-he">המחקר נמשך: ארכיונים וגנטיקה. באתר מתפרסמת גרסה ערוכה. עץ האב האחד נשאר ב־MyHeritage.</span></p>
       <div class="grid">
         <a class="card" href="eisurowicz/">
-          <h2>Эйсурович</h2>
-          <p>Литва, затем Крым до революции, потомки по СССР.</p>
+          <h2><span class="l-ru">Эйсурович</span><span class="l-en">Eisurovich</span><span class="l-he">אייסורוביץ'</span></h2>
+          <p><span class="l-ru">Литва, затем Крым до революции, потомки по СССР.</span><span class="l-en">Lithuania, then Crimea before the revolution, descendants across the USSR.</span><span class="l-he">ליטא, אחר כך קרים שלפני המהפכה, צאצאים ברחבי ברית המועצות.</span></p>
         </a>
         <a class="card" href="korets/">
-          <h2>Корец / Корецкий</h2>
-          <p>Корец, ветка Тального и Киевской губернии.</p>
+          <h2><span class="l-ru">Корец / Корецкий</span><span class="l-en">Korets / Koretsky</span><span class="l-he">קורץ / קורצקי</span></h2>
+          <p><span class="l-ru">Корец, ветка Тального и Киевской губернии.</span><span class="l-en">Korets, the Talnoe branch, and Kiev province.</span><span class="l-he">קורץ, ענף טלנואה ופלך קייב.</span></p>
         </a>
         <a class="card" href="fleitman/">
-          <h2>Флейтман / Жемайтис / Дрейден</h2>
-          <p>Литва, кантонисты, путь в Петербург.</p>
+          <h2><span class="l-ru">Флейтман / Жемайтис / Дрейден</span><span class="l-en">Fleitman / Zhemaitis / Dreiden</span><span class="l-he">פלייטמן / ז'מאיטיס / דריידן</span></h2>
+          <p><span class="l-ru">Литва, кантонисты, путь в Петербург.</span><span class="l-en">Lithuania, cantonists, the road to Petersburg.</span><span class="l-he">ליטא, קנטוניסטים, הדרך לפטרבורג.</span></p>
         </a>
       </div>
-      <h2>География</h2>
-      <p>Литва → Крым. Корец → Тальное и Киевская губерния. Литва и кантонисты → Петербург.</p>
-      <h2>Общие страницы</h2>
+      <h2><span class="l-ru">География</span><span class="l-en">Geography</span><span class="l-he">גאוגרפיה</span></h2>
+      <p><span class="l-ru">Литва → Крым. Корец → Тальное и Киевская губерния. Литва и кантонисты → Петербург.</span><span class="l-en">Lithuania → Crimea. Korets → Talnoe and Kiev province. Lithuania and the cantonists → Petersburg.</span><span class="l-he">מליטא לקרים. מקורץ לטלנואה ולפלך קייב. מליטא ומהקנטוניסטים לפטרבורג.</span></p>
+      <h2><span class="l-ru">Общие страницы</span><span class="l-en">Shared pages</span><span class="l-he">עמודים משותפים</span></h2>
       <ul>
-        <li><a href="places/">Места</a>: Корец, Тальное, Киевская губерния, литовские местечки, Крым, Петербург.</li>
-        <li><a href="topics/">Темы</a>: кантонисты, миграции, Холокост там, где это относится к семье.</li>
-        <li><a href="dna/">ДНК и генетика</a> — страница под будущие результаты.</li>
-        <li><a href="sources/">Источники и методология</a>. Каталог дел: <a href="sources/spisok.html">список источников</a>.</li>
-        <li><a href="documents/">Документы</a>. Ревизии линии Корец и перепись 1897 года. Счёт лет: <a href="korets/rasskaz.html">неформальный рассказ</a>.</li>
-        <li><a href="names/">Индекс фамилий</a> и вариантов написания.</li>
+        <li><span class="l-ru"><a href="places/">Места</a>: Корец, Тальное, Киевская губерния, литовские местечки, Крым, Петербург.</span><span class="l-en"><a href="places/">Places</a>: Korets, Talnoe, Kiev province, the Lithuanian shtetls, Crimea, Petersburg.</span><span class="l-he"><a href="places/">מקומות</a>: קורץ, טלנואה, פלך קייב, עיירות ליטא, קרים, פטרבורג.</span></li>
+        <li><span class="l-ru"><a href="topics/">Темы</a>: кантонисты, миграции, Холокост там, где это относится к семье.</span><span class="l-en"><a href="topics/">Topics</a>: cantonists, migrations, the Holocaust where it concerns the family.</span><span class="l-he"><a href="topics/">נושאים</a>: קנטוניסטים, הגירות, השואה במקום שבו הדבר נוגע למשפחה.</span></li>
+        <li><span class="l-ru"><a href="dna/">ДНК и генетика</a> — страница под будущие результаты.</span><span class="l-en"><a href="dna/">DNA and genetics</a> — a page for future results.</span><span class="l-he"><a href="dna/">דנ״א וגנטיקה</a> — עמוד לתוצאות שיהיו.</span></li>
+        <li><span class="l-ru"><a href="sources/">Источники и методология</a>. Каталог дел: <a href="sources/spisok.html">список источников</a>.</span><span class="l-en"><a href="sources/">Sources and method</a>. Catalogue of files: <a href="sources/spisok.html">list of sources</a>.</span><span class="l-he"><a href="sources/">מקורות ושיטה</a>. קטלוג התיקים: <a href="sources/spisok.html">רשימת המקורות</a>.</span></li>
+        <li><span class="l-ru"><a href="documents/">Документы</a>. Ревизии линии Корец и перепись 1897 года. Счёт лет: <a href="korets/rasskaz.html">неформальный рассказ</a>.</span><span class="l-en"><a href="documents/">Documents</a>. Revision lists of the Korets line and the 1897 census. How the ages are counted: <a href="korets/rasskaz.html">informal account</a>.</span><span class="l-he"><a href="documents/">מסמכים</a>. רשימות רביזיה של קו קורץ ומפקד 1897. חשבון השנים: <a href="korets/rasskaz.html">סיפור לא רשמי</a>.</span></li>
+        <li><span class="l-ru"><a href="names/">Индекс фамилий</a> и вариантов написания.</span><span class="l-en"><a href="names/">Index of surnames</a> and of spellings.</span><span class="l-he"><a href="names/">מפתח שמות משפחה</a> וצורות כתיב.</span></li>
       </ul>
     </main>
     <footer>
-      <p>Каркас для примерно 700 человек из мастер-дерева. Каждая линия углубляется отдельно, структура сайта от этого не меняется.</p>
+      <p><span class="l-ru">Каркас для примерно 700 человек из мастер-дерева. Каждая линия углубляется отдельно, структура сайта от этого не меняется.</span><span class="l-en">A frame for about 700 people from the master tree. Each line is deepened on its own. The structure of the site does not change because of that.</span><span class="l-he">מסגרת לכ־700 איש מעץ האב. כל קו מעמיקים בנפרד. מבנה האתר אינו משתנה משום כך.</span></p>
     </footer>
   </div>
+  <script src="site-lang.js"></script>
 </body>
 </html>

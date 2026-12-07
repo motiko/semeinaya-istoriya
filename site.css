@@ -265,3 +265,6 @@ html[dir="rtl"] main caption { text-align: left; }
   header { align-items: flex-start; flex-direction: column; }
   nav { justify-content: flex-start; width: 100%; }
 }
+
+td.rep { text-align: center; }
+th.pole, td.pole { border: none !important; background: transparent !important; color: #777; font-style: italic; width: 5em; }

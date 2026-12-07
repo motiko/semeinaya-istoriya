@@ -128,6 +128,11 @@ td.d1 { padding-left: 1.5rem; }
 td.d2 { padding-left: 3rem; }
 td.d3 { padding-left: 4.5rem; }
 
+.sheet-header { font-size: 0.9em; margin: 0 0 0.4em; }
+.sheet-header .title { margin: 0 0 0.3em; font-weight: 600; }
+.sheet-header table { width: 100%; border-collapse: collapse; font-size: 0.85em; }
+.sheet-header th, .sheet-header td { border: 1px solid currentColor; padding: 0.15em 0.35em; font-weight: 400; }
+
 .kicker {
   margin: 2.4rem 0 0.4rem;
   color: var(--seal);

@@ -268,3 +268,10 @@ html[dir="rtl"] main caption { text-align: left; }
 
 td.rep { text-align: center; }
 th.pole, td.pole { border: none !important; background: transparent !important; color: #777; font-style: italic; width: 5em; }
+
+/* Корец: меню раздела, дерево поколений */
+.local-nav { justify-content: flex-start; flex-wrap: wrap; overflow: visible; margin: 1.2rem 0 1.4rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+.local-nav-label { color: var(--muted); }
+.gen-tree { list-style: none; margin: 0.2rem 0; padding-left: 1.1rem; border-left: 1px solid var(--line); }
+html[dir="rtl"] .gen-tree { padding-left: 0; padding-right: 1.1rem; border-left: none; border-right: 1px solid var(--line); }
+.person-meta { color: var(--muted); font-size: 0.92rem; }

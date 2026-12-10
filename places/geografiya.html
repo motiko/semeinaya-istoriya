@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-ru="География передвижений семьи — Семейная история" data-en="Where the family lived and moved — Family history" data-he="מקומות המגורים והמעברים של המשפחה — היסטוריה משפחתית">География передвижений семьи — Семейная история</title>
+  <meta name="description" content="Карта: где документы застают Корецов и Корецких Уманского уезда и какие переезды в них названы. Точные записи отделены от сомнительных." data-ru="Карта: где документы застают Корецов и Корецких Уманского уезда и какие переезды в них названы. Точные записи отделены от сомнительных." data-en="A map of where the documents find the Korets and Koretskiy families of Uman uezd and which moves they name. Certain entries are kept apart from doubtful ones." data-he="מפה: היכן המסמכים מוצאים את משפחות קורץ וקורצקי בנפת אומן ואילו מעברים הם מזכירים. רשומות בוודאות מופרדות מרשומות בספק.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,620;1,7..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    .geo-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; align-items: center; margin: 1rem 0 0.5rem; font-size: 0.95rem; }
+    .geo-controls label { white-space: nowrap; cursor: pointer; }
+    .geo-controls input[type="range"] { vertical-align: middle; width: 11rem; }
+    .geo-map { --geo-w: min(94vw, 88rem); width: var(--geo-w); max-width: none; margin: 0.6rem calc(50% - var(--geo-w) / 2) 0.4rem; height: min(90vh, 51rem); min-height: 22rem; border: 1px solid var(--line); direction: ltr; background: #efe7d8; }
+    .geo-map.leaflet-container { font-family: inherit; }
+    .geo-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; font-size: 0.9rem; color: var(--muted); margin: 0 0 1.2rem; }
+    .geo-legend svg { vertical-align: middle; margin-inline-end: 0.3rem; }
+    .geo-label { background: rgba(247, 241, 230, 0.93); border: 1px solid var(--line); color: var(--ink); box-shadow: none; padding: 0.05rem 0.4rem; font-size: 0.85rem; line-height: 1.25; white-space: normal; width: max-content; max-width: 13rem; direction: ltr; text-align: left; }
+    .geo-label .n { font-weight: 700; }
+    .geo-label .y { color: var(--seal); font-size: 0.8rem; font-variant-numeric: lining-nums; }
+    .geo-label.top::before, .geo-label.bottom::before, .geo-label.left::before, .geo-label.right::before { display: none; }
+    .geo-mv { position: relative; width: 0; height: 0; }
+    .geo-mv span { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; direction: ltr; font-size: 0.75rem; line-height: 1.1; color: var(--seal); background: rgba(247, 241, 230, 0.8); padding: 0 0.25rem; border-radius: 2px; }
+    .geo-mv.d span { color: #6b5246; font-style: italic; }
+    .geo-pop { margin: 0; padding: 0; list-style: none; max-width: 17rem; font-size: 0.86rem; line-height: 1.4; }
+    .geo-pop li { margin: 0.35rem 0; padding-top: 0.3rem; border-top: 1px solid var(--line); }
+    .geo-pop li:first-child { border-top: 0; padding-top: 0; }
+    .geo-pop .d { color: var(--seal); font-style: italic; }
+    .geo-arrow { color: var(--seal); font-size: 0.8rem; line-height: 1; text-align: center; }
+    .geo-arrow.d { opacity: 0.7; }
+    .geo-fail { margin: 1rem 0; }
+    td.c-year { white-space: nowrap; }
+    #places-docs td.c-grp { font-weight: 600; }
+    #places-docs tr.grp-start > td { border-top: 2px solid var(--line); }
+    td.c-coord, td.c-dist { white-space: nowrap; }
+    tr[id] { scroll-margin-top: 5rem; }
+    .geo-hide { display: none; }
+    .leaflet-popup-content a { color: var(--seal); }
+  </style>
+  <script src="../site-lang-boot.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content"><span class="l-ru">К тексту</span><span class="l-en">To the text</span><span class="l-he">אל הטקסט</span></a>
+  <div class="sheet">
+    <header>
+      <div class="mast">
+      <a class="brand" href="../index.html"><span class="l-ru">Семейная история</span><span class="l-en">Family history</span><span class="l-he">היסטוריה משפחתית</span></a>
+      <div class="lang-switch" role="group" aria-label="Язык" data-ru="Язык" data-en="Language" data-he="שפה">
+        <button type="button" data-lang="ru">рус</button>
+        <button type="button" data-lang="en">en</button>
+        <button type="button" data-lang="he">עב</button>
+      </div>
+      </div>
+      <nav aria-label="Разделы" data-ru="Разделы" data-en="Sections" data-he="מדורים">
+      <a href="../eisurowicz/"><span class="l-ru">Эйсурович</span><span class="l-en">Eisurovich</span><span class="l-he">אייסורוביץ'</span></a>
+      <a href="../korets/"><span class="l-ru">Корец</span><span class="l-en">Korets</span><span class="l-he">קורץ</span></a>
+      <a href="../fleitman/"><span class="l-ru">Флейтман</span><span class="l-en">Fleitman</span><span class="l-he">פלייטמן</span></a>
+      <a href="../places/" aria-current="page"><span class="l-ru">Места</span><span class="l-en">Places</span><span class="l-he">מקומות</span></a>
+      <a href="../topics/"><span class="l-ru">Темы</span><span class="l-en">Topics</span><span class="l-he">נושאים</span></a>
+      <a href="../dna/"><span class="l-ru">ДНК</span><span class="l-en">DNA</span><span class="l-he">דנ״א</span></a>
+      <a href="../sources/"><span class="l-ru">Источники</span><span class="l-en">Sources</span><span class="l-he">מקורות</span></a>
+      <a href="../documents/"><span class="l-ru">Документы</span><span class="l-en">Documents</span><span class="l-he">מסמכים</span></a>
+      <a href="../names/"><span class="l-ru">Фамилии</span><span class="l-en">Surnames</span><span class="l-he">שמות משפחה</span></a>
+      </nav>
+    </header>
+    <main id="content">
+      <p class="kicker"><span class="l-ru">Место</span><span class="l-en">Place</span><span class="l-he">מקום</span></p>
+      <h1><span class="l-ru">География передвижений семьи</span><span class="l-en">Where the family lived and moved</span><span class="l-he">מקומות המגורים והמעברים של המשפחה</span></h1>
+      <p class="lede"><span class="l-ru">Карта показывает, где документы застают Корецов и Корецких Уманского уезда, и какие переезды в них названы. Каждый год и каждое место взяты из документа, к строке дана ссылка на скан или страницу документа.</span><span class="l-en">The map shows where the documents find the Korets and Koretskiy families of Uman uezd, and which moves they name. Every year and every place comes from a document; each row links to the scan or the document page.</span><span class="l-he">המפה מראה היכן המסמכים מוצאים את משפחות קורץ וקורצקי בנפת אומן, ואילו מעברים הם מזכירים. כל שנה וכל מקום נלקחו ממסמך; בכל שורה קישור לסריקה או לעמוד המסמך.</span></p>
+      <p><span class="l-ru">Записи разделены на две группы. <strong>Точно</strong>: документ сам называет человека, фамилию и место. <strong>Сомнительно</strong>: имя прочитано с [?], человек определён по имени и возрасту, или документ не говорит, о ком речь. Причина указана в каждой строке второй группы.</span><span class="l-en">The entries are in two groups. <strong>Certain</strong>: the document itself names the person, the surname and the place. <strong>Doubtful</strong>: a name is read with [?], the person is identified by name and age, or the document does not say who is meant. The reason is given in every row of the second group.</span><span class="l-he">הרשומות מחולקות לשתי קבוצות. <strong>בוודאות</strong>: המסמך עצמו מזכיר את האדם, את שם המשפחה ואת המקום. <strong>בספק</strong>: שם נקרא עם [?], האדם זוהה לפי שם וגיל, או שהמסמך אינו אומר במי מדובר. הסיבה מצוינת בכל שורה בקבוצה השנייה.</span></p>
+
+      <div class="geo-controls" id="geo-controls">
+        <label><input type="checkbox" id="f-sure" checked> <span class="l-ru">Точно</span><span class="l-en">Certain</span><span class="l-he">בוודאות</span></label>
+        <label><input type="checkbox" id="f-doubt" checked> <span class="l-ru">Сомнительно</span><span class="l-en">Doubtful</span><span class="l-he">בספק</span></label>
+        <label><span class="l-ru">По год:</span><span class="l-en">Up to year:</span><span class="l-he">עד שנה:</span> <input type="range" id="f-year" min="1811" max="1897" value="1897" step="1"> <output id="f-year-out">1897</output></label>
+      </div>
+      <div id="map" class="geo-map" role="region" aria-label="Карта" data-ru="Карта передвижений" data-en="Map of moves" data-he="מפת מעברים"></div>
+      <p class="geo-fail geo-hide" id="map-fail"><span class="l-ru">Карта не загрузилась. Те же сведения даны в таблицах ниже.</span><span class="l-en">The map did not load. The same information is in the tables below.</span><span class="l-he">המפה לא נטענה. אותם נתונים מופיעים בטבלאות שלהלן.</span></p>
+      <div class="geo-legend" aria-hidden="true">
+        <span><svg width="26" height="14"><circle cx="13" cy="7" r="6" fill="#6e2a24" stroke="#6e2a24"/></svg><span class="l-ru">место, точно</span><span class="l-en">place, certain</span><span class="l-he">מקום, בוודאות</span></span>
+        <span><svg width="26" height="14"><circle cx="13" cy="7" r="6" fill="#f7f1e6" stroke="#6e2a24" stroke-width="2" stroke-dasharray="3 3"/></svg><span class="l-ru">место, сомнительно</span><span class="l-en">place, doubtful</span><span class="l-he">מקום, בספק</span></span>
+        <span><svg width="34" height="14"><line x1="1" y1="7" x2="33" y2="7" stroke="#6e2a24" stroke-width="3"/></svg><span class="l-ru">переезд, точно</span><span class="l-en">move, certain</span><span class="l-he">מעבר, בוודאות</span></span>
+        <span><svg width="34" height="14"><line x1="1" y1="7" x2="33" y2="7" stroke="#8a6a5a" stroke-width="2" stroke-dasharray="6 6"/></svg><span class="l-ru">переезд, сомнительно</span><span class="l-en">move, doubtful</span><span class="l-he">מעבר, בספק</span></span>
+      </div>
+      <p><span class="l-ru">Стрелка идёт от места приписки или прежнего места к месту, где документ застаёт человека. Линия показывает связь двух мест в документе, а не дорогу. Рядом с названием места подписаны годы записей, у линии — годы переезда; на карте видны только записи, которые выбраны фильтрами. Нажмите на метку, чтобы увидеть людей.</span><span class="l-en">An arrow runs from the place of registration or the earlier place to the place where the document finds the person. A line shows the tie of two places in a document, not a road. Next to a place name are the years of its entries, and next to a line the years of the move; the map shows only the entries selected by the filters. Click a marker to see the people.</span><span class="l-he">החץ יוצא ממקום הרישום או מהמקום הקודם אל המקום שבו המסמך מוצא את האדם. הקו מראה קשר בין שני מקומות במסמך, לא דרך. ליד שם המקום מצוינות שנות הרשומות, ליד הקו — שנות המעבר; במפה מופיעות רק הרשומות שנבחרו במסננים. לחצו על סמן כדי לראות את האנשים.</span></p>
+
+      <h2 id="tochno"><span class="l-ru">Точно</span><span class="l-en">Certain</span><span class="l-he">בוודאות</span></h2>
+      <div class="table-wrap">
+        <table id="events-sure">
+          <caption><span class="l-ru">Документ сам называет человека, фамилию и место.</span><span class="l-en">The document itself names the person, the surname and the place.</span><span class="l-he">המסמך עצמו מזכיר את האדם, את שם המשפחה ואת המקום.</span></caption>
+          <thead><tr><th><span class="l-ru">Год</span><span class="l-en">Year</span><span class="l-he">שנה</span></th><th><span class="l-ru">Место</span><span class="l-en">Place</span><span class="l-he">מקום</span></th><th><span class="l-ru">Кто</span><span class="l-en">Who</span><span class="l-he">מי</span></th><th><span class="l-ru">Что говорит документ</span><span class="l-en">What the document says</span><span class="l-he">מה אומר המסמך</span></th><th><span class="l-ru">Источник</span><span class="l-en">Source</span><span class="l-he">מקור</span></th></tr></thead>
+          <tbody>
+            <tr id="e-1811" data-event data-group="sure" data-place="berezovka" data-year="1811">
+              <td class="c-year"><span class="l-ru">Октябрь 1811</span><span class="l-en">October 1811</span><span class="l-he">אוקטובר 1811</span></td>
+              <td class="c-place"><span class="l-ru">Березовка</span><span class="l-en">Berezovka</span><span class="l-he">ברזובקה</span></td>
+              <td class="c-who"><span class="l-ru">Лейба Корецъ с сыновьями Янкелем 10 и Гершко 7 (№ 78)</span><span class="l-en">Leyba Korets with his sons Yankel, 10, and Gershko, 7 (No. 78)</span><span class="l-he">לייבה קורץ ובניו יענקל, בן 10, וגרשקו, בן 7 (מס' 78)</span></td>
+              <td class="c-what"><span class="l-ru">Записан в списке мещан в селе Березовке. В примечании: причислен из Уманского сельского кагала в мещане Умани в 1808 году.</span><span class="l-en">Entered in the list of townspeople in the village of Berezovka. The note says he was enrolled from the Uman rural kahal among the townspeople of Uman in 1808.</span><span class="l-he">נרשם ברשימת בני המעמד העירוני בכפר ברזובקה. בהערה: צורף מהקהל הכפרי של אומן אל בני המעמד העירוני של אומן ב־1808.</span></td>
+              <td class="c-src"><a href="../documents/reviziya-1811-berezovka.html" target="_blank" rel="noopener"><span class="l-ru">список 1811 года</span><span class="l-en">list of 1811</span><span class="l-he">רשימת 1811</span></a>; <a href="../documents/scans.html#s45" target="_blank" rel="noopener"><span class="l-ru">листы</span><span class="l-en">sheets</span><span class="l-he">גיליונות</span></a></td>
+            </tr>
+            <tr id="e-1813" data-event data-group="sure" data-place="" data-year="1813">
+              <td class="c-year"><span class="l-ru">1813</span><span class="l-en">1813</span><span class="l-he">1813</span></td>
+              <td class="c-place">—</td>
+              <td class="c-who"><span class="l-ru">Лейба и его сын Гершко</span><span class="l-en">Leyba and his son Gershko</span><span class="l-he">לייבה ובנו גרשקו</span></td>
+              <td class="c-what"><span class="l-ru">В списке 1818 года у обоих помета: в 1813 году бежали, в 1818 вернулись. Куда бежали, документ не говорит.</span><span class="l-en">In the list of 1818 both carry a note: fled in 1813, returned in 1818. The document does not say where they fled.</span><span class="l-he">ברשימת 1818 אצל שניהם הערה: ברחו ב־1813, חזרו ב־1818. המסמך אינו אומר לאן ברחו.</span></td>
+              <td class="c-src"><a href="../documents/reviziya-1818-buki.html" target="_blank" rel="noopener"><span class="l-ru">список 26 июля 1818</span><span class="l-en">list of 26 July 1818</span><span class="l-he">רשימת 26 ביולי 1818</span></a>; <a href="../documents/scans.html#s32" target="_blank" rel="noopener"><span class="l-ru">листы</span><span class="l-en">sheets</span><span class="l-he">גיליונות</span></a></td>
+            </tr>
+            <tr id="e-1818" data-event data-group="sure" data-place="buki" data-year="1818">
+              <td class="c-year"><span class="l-ru">26 июля 1818</span><span class="l-en">26 July 1818</span><span class="l-he">26 ביולי 1818</span></td>
+              <td class="c-place"><span class="l-ru">Буки</span><span class="l-en">Buki</span><span class="l-he">בוקי</span></td>
+              <td class="c-who"><span class="l-ru">Лейба Корец, сын Гершко, Пинкас, швагер Гдаль, Тоба</span><span class="l-en">Leyba Korets, his son Gershko, Pinkas, brother-in-law Gdal, Toba</span><span class="l-he">לייבה קורץ, בנו גרשקו, פינקס, הגיס גדל, טובה</span></td>
+              <td class="c-what"><span class="l-ru">Записаны «на лицо» в Буках в дополнительном списке к 7-й ревизии.</span><span class="l-en">Entered as present in Buki in the supplementary list to the 7th revision.</span><span class="l-he">נרשמו «נוכחים» בבוקי ברשימה המשלימה לרביזיה השביעית.</span></td>
+              <td class="c-src"><a href="../documents/reviziya-1818-buki.html" target="_blank" rel="noopener"><span class="l-ru">список 26 июля 1818</span><span class="l-en">list of 26 July 1818</span><span class="l-he">רשימת 26 ביולי 1818</span></a>; <a href="../documents/scans.html#s32" target="_blank" rel="noopener"><span class="l-ru">листы</span><span class="l-en">sheets</span><span class="l-he">גיליונות</span></a></td>
+            </tr>
+            <tr id="e-1851" data-event data-group="sure" data-place="buki" data-year="1851">
+              <td class="c-year"><span class="l-ru">18 января 1851</span><span class="l-en">18 January 1851</span><span class="l-he">18 בינואר 1851</span></td>
+              <td class="c-place"><span class="l-ru">Буки</span><span class="l-en">Buki</span><span class="l-he">בוקי</span></td>
+              <td class="c-who"><span class="l-ru">Гершко Корец с семьёй (двор 232); семья Гдаля Кореца (двор 127)</span><span class="l-en">Gershko Korets with his family (yard 232); the family of Gdal Korets (yard 127)</span><span class="l-he">גרשקו קורץ ומשפחתו (חצר 232); משפחת גדל קורץ (חצר 127)</span></td>
+              <td class="c-what"><span class="l-ru">Ревизская сказка Бук: Корецы записаны в местечке.</span><span class="l-en">The Buki revision tale: the Korets family is entered in the shtetl.</span><span class="l-he">סיפור הרביזיה של בוקי: משפחת קורץ רשומה בעיירה.</span></td>
+              <td class="c-src"><a href="../documents/reviziya-1851-buki.html#dvor-232" target="_blank" rel="noopener"><span class="l-ru">сказка 1851, двор 232</span><span class="l-en">tale of 1851, yard 232</span><span class="l-he">סיפור 1851, חצר 232</span></a>; <a href="../documents/reviziya-1851-buki.html#dvor-127" target="_blank" rel="noopener"><span class="l-ru">двор 127</span><span class="l-en">yard 127</span><span class="l-he">חצר 127</span></a>; <a href="../documents/scans.html#s33" target="_blank" rel="noopener"><span class="l-ru">листы</span><span class="l-en">sheets</span><span class="l-he">גיליונות</span></a></td>
+            </tr>
+            <tr id="e-1857" data-event data-group="sure" data-place="buki" data-year="1857">
+              <td class="c-year"><span class="l-ru">1857</span><span class="l-en">1857</span><span class="l-he">1857</span></td>
+              <td class="c-place"><span class="l-ru">Буки</span><span class="l-en">Buki</span><span class="l-he">בוקי</span></td>
+              <td class="c-who"><span class="l-ru">Гершко Корецъ и его семья</span><span class="l-en">Gershko Korets and his family</span><span class="l-he">גרשקו קורץ ומשפחתו</span></td>
+              <td class="c-what"><span class="l-ru">Семейный список купцов Уманского уезда, капитал 2400 рублей (3-я гильдия). Названы сыновья и умершая в 1856 году жена Гершка Брана.</span><span class="l-en">The family list of the merchants of Uman uezd, capital 2400 roubles (3rd guild). It names the sons and Gershko's wife Brana, who died in 1856.</span><span class="l-he">רשימה משפחתית של סוחרי נפת אומן, הון 2400 רובל (גילדה שלישית). מנויים הבנים ואשת גרשקו, בראנה, שמתה ב־1856.</span></td>
+              <td class="c-src"><a href="https://commons.wikimedia.org/w/index.php?title=File:ДАКО_280-202-369._1857._Посімейні_списки_купців_Уманського_повіту,_що_задекларували_свої_капітали.pdf&amp;page=61" target="_blank" rel="noopener"><span class="l-ru">скан, стр. 61</span><span class="l-en">scan, p. 61</span><span class="l-he">סריקה, עמ' 61</span></a>; <a href="https://commons.wikimedia.org/w/index.php?title=File:ДАКО_280-202-369._1857._Посімейні_списки_купців_Уманського_повіту,_що_задекларували_свої_капітали.pdf&amp;page=76" target="_blank" rel="noopener"><span class="l-ru">скан, стр. 76</span><span class="l-en">scan, p. 76</span><span class="l-he">סריקה, עמ' 76</span></a></td>
+            </tr>
+            <tr id="e-1858" data-event data-group="sure" data-place="buki" data-year="1858">
+              <td class="c-year"><span class="l-ru">22 мая 1858</span><span class="l-en">22 May 1858</span><span class="l-he">22 במאי 1858</span></td>
+              <td class="c-place"><span class="l-ru">Буки</span><span class="l-en">Buki</span><span class="l-he">בוקי</span></td>
+              <td class="c-who"><span class="l-ru">Гершко Лейбович Корец — купец; Пинхас Лейбович, Янкель Лейбович и Янкель, он же Иось, Гдалевич Корец — мещане</span><span class="l-en">Gershko Leybovich Korets, a merchant; Pinkhas Leybovich, Yankel Leybovich and Yankel, also called Iosh, Gdalevich Korets, burghers</span><span class="l-he">גרשקו לייבוביץ' קורץ — סוחר; פינחס לייבוביץ', יאנקל לייבוביץ' ויאנקל, הוא יוסל, גדלביץ' קורץ — בני עיר</span></td>
+              <td class="c-what"><span class="l-ru">Ревизская сказка Бук. Гершко перечислен из мещан в купцы по указу Киевской казённой палаты от 27 февраля 1852 года. У Янкеля, другого сына Гершко, записаны сыновья Михель и Мойше.</span><span class="l-en">The Buki revision tale. Gershko was moved from the burghers to the merchants by a ukase of the Kiev Treasury Chamber of 27 February 1852. Yankel, another son of Gershko, has sons Mikhel and Moyshe.</span><span class="l-he">סיפור הרביזיה של בוקי. גרשקו הועבר מבני העיר לסוחרים בצו לשכת האוצר של קייב מ־27 בפברואר 1852. ליאנקל, בן אחר של גרשקו, רשומים הבנים מיכל ומוישה.</span></td>
+              <td class="c-src"><a href="../documents/reviziya-1858-kupcy.html" target="_blank" rel="noopener"><span class="l-ru">купцы 1858</span><span class="l-en">merchants 1858</span><span class="l-he">סוחרים 1858</span></a>; <a href="../documents/reviziya-1858-meshchane.html" target="_blank" rel="noopener"><span class="l-ru">мещане 1858</span><span class="l-en">burghers 1858</span><span class="l-he">בני עיר 1858</span></a>; <a href="../documents/scans.html#s36" target="_blank" rel="noopener"><span class="l-ru">листы</span><span class="l-en">sheets</span><span class="l-he">גיליונות</span></a></td>
+            </tr>
+            <tr id="e-1875" data-event data-group="sure" data-place="uman" data-year="1875">
+              <td class="c-year"><span class="l-ru">1875</span><span class="l-en">1875</span><span class="l-he">1875</span></td>
+              <td class="c-place"><span class="l-ru">Умань</span><span class="l-en">Uman</span><span class="l-he">אומן</span></td>
+              <td class="c-who"><span class="l-ru">Корецкий Симха Меерович, 6 лет</span><span class="l-en">Koretskiy Simkha Meyerovich, 6 years old</span><span class="l-he">קורצקי שמחה מאירוביץ', בן 6</span></td>
+              <td class="c-what"><span class="l-ru">Опись домов Умани. Документ не называет его родителей; связь с Корецами Бук не установлена.</span><span class="l-en">The house list of Uman. The document does not name his parents; a tie to the Korets family of Buki is not established.</span><span class="l-he">רשימת בתים של אומן. המסמך אינו מזכיר את הוריו; קשר למשפחת קורץ מבוקי לא נקבע.</span></td>
+              <td class="c-src"><a href="../documents/opis-1875.html#simha" target="_blank" rel="noopener"><span class="l-ru">опись 1875</span><span class="l-en">house list 1875</span><span class="l-he">רשימת בתים 1875</span></a>; <a href="../documents/scans.html#s35" target="_blank" rel="noopener"><span class="l-ru">листы</span><span class="l-en">sheets</span><span class="l-he">גיליונות</span></a></td>
+            </tr>
+            <tr id="e-1880" data-event data-group="sure" data-place="talnoe" data-year="1880">
+              <td class="c-year"><span class="l-ru">1880</span><span class="l-en">1880</span><span class="l-he">1880</span></td>
+              <td class="c-place"><span class="l-ru">Тальное</span><span class="l-en">Talnoe</span><span class="l-he">טלנואה</span></td>
+              <td class="c-who"><span class="l-ru">Янкель, он же Иось, Гдалевич Корец и его сыновья Шмуль и Ицко</span><span class="l-en">Yankel, also called Iosh, Gdalevich Korets and his sons Shmul and Itsko</span><span class="l-he">יאנקל, הוא יוסל, גדלביץ' קורץ ובניו שמואל ואיצקו</span></td>
+              <td class="c-what"><span class="l-ru">На мещанской сказке Бук 1858 года (двор 127) у всех троих карандашная помета «въ Тальное 80 г.».</span><span class="l-en">On the Buki burghers' tale of 1858 (yard 127) all three carry the pencil note «въ Тальное 80 г.».</span><span class="l-he">בסיפור בני העיר של בוקי 1858 (חצר 127) אצל שלושתם הערת עיפרון «въ Тальное 80 г.».</span></td>
+              <td class="c-src"><a href="../documents/reviziya-1858-meshchane.html#dvor-127" target="_blank" rel="noopener"><span class="l-ru">мещане 1858, двор 127</span><span class="l-en">burghers 1858, yard 127</span><span class="l-he">בני עיר 1858, חצר 127</span></a>; <a href="../documents/scans.html#s34" target="_blank" rel="noopener"><span class="l-ru">листы</span><span class="l-en">sheets</span><span class="l-he">גיליונות</span></a></td>
+            </tr>
+            <tr id="e-1882-hizh" data-event data-group="sure" data-place="hizhnaya" data-year="1882">
+              <td class="c-year"><span class="l-ru">1882</span><span class="l-en">1882</span><span class="l-he">1882</span></td>
+              <td class="c-place"><span class="l-ru">Хижная</span><span class="l-en">Khizhnaya</span><span class="l-he">חיז'נה</span></td>
+              <td class="c-who"><span class="l-ru">Янкель Гершковичъ Корецкій, букскій мещанинъ, с сыном Гдалем, невесткой Сурой, внуками Гершко и Миндей; пропущенный по регистрации сын Аврумъ с женой Голдой</span><span class="l-en">Yankel Gershkovich Koretskiy, a burgher of Buki, with his son Gdal, daughter-in-law Sura, grandchildren Gershko and Mindya; the son Avrum, omitted from the registration, with his wife Golda</span><span class="l-he">יאנקל גרשקוביץ' קורצקי, בן העיר בוקי, עם בנו גדל, כלתו סורה, הנכדים גרשקו ומינדיה; הבן אברום, שהושמט ברישום, עם אשתו גולדה</span></td>
+              <td class="c-what"><span class="l-ru">Живёт в селе Хижной Хижнянской волости. Паспорт Букской мещанской управы от октября 1882 года. Постановление 1894 года подтверждает семью в Хижной.</span><span class="l-en">He lives in the village of Khizhnaya, Khizhnaya volost. A passport of the Buki burgher board of October 1882. A ruling of 1894 confirms the family in Khizhnaya.</span><span class="l-he">מתגורר בכפר חיז'נה, פלך חיז'נה. דרכון של מועצת בני העיר בוקי מאוקטובר 1882. החלטה מ־1894 מאשרת את המשפחה בחיז'נה.</span></td>
+              <td class="c-src"><a href="https://commons.wikimedia.org/w/index.php?title=File:ГАКО_1-336-6461._1882_год._Перепись_евреев_в_селах_Уманского_уезда.pdf&amp;page=268" target="_blank" rel="noopener"><span class="l-ru">скан, стр. 268</span><span class="l-en">scan, p. 268</span><span class="l-he">סריקה, עמ' 268</span></a>; <a href="https://commons.wikimedia.org/w/index.php?title=File:ГАКО_1-336-6461._1882_год._Перепись_евреев_в_селах_Уманского_уезда.pdf&amp;page=331" target="_blank" rel="noopener"><span class="l-ru">постановление 1894, стр. 331</span><span class="l-en">ruling of 1894, p. 331</span><span class="l-he">החלטה מ־1894, עמ' 331</span></a></td>
+            </tr>
+            <tr id="e-1897-dobra" data-event data-group="sure" data-place="dobra" data-year="1852">
+              <td class="c-year"><span class="l-ru">1851–1852</span><span class="l-en">1851–1852</span><span class="l-he">1851–1852</span></td>
+              <td class="c-place"><span class="l-ru">Добра (Доброе)</span><span class="l-en">Dobra (Dobroe)</span><span class="l-he">דוברה</span></td>
+              <td class="c-who"><span class="l-ru">Мошко Янкелев Корецкий</span><span class="l-en">Moshko Yankelev Koretskiy</span><span class="l-he">משקו יאנקלב קורצקי</span></td>
+              <td class="c-what"><span class="l-ru">По переписи 1897 года он родился «въ с. Доброй» Уманского уезда; Тальное — место его приписки и жительства. Волость в переписи не названа; село принято как Добра Верхняцкой волости.</span><span class="l-en">By the census of 1897 he was born «въ с. Доброй» of Uman uezd; Talnoe is where he is registered and lives. The census does not name the volost; the village is taken as Dobra of Verkhnyachka volost.</span><span class="l-he">לפי מפקד 1897 נולד «въ с. Доброй» שבנפת אומן; טלנואה היא מקום רישומו ומגוריו. הפלך לא צוין במפקד; הכפר נקלט כדוברה של פלך ורחניצ'קה.</span></td>
+              <td class="c-src"><a href="../documents/perepis-1897.html" target="_blank" rel="noopener"><span class="l-ru">перепись 1897</span><span class="l-en">census 1897</span><span class="l-he">מפקד 1897</span></a></td>
+            </tr>
+            <tr id="e-1897" data-event data-group="sure" data-place="talnoe" data-year="1897">
+              <td class="c-year"><span class="l-ru">28 января 1897</span><span class="l-en">28 January 1897</span><span class="l-he">28 בינואר 1897</span></td>
+              <td class="c-place"><span class="l-ru">Тальное</span><span class="l-en">Talnoe</span><span class="l-he">טלנואה</span></td>
+              <td class="c-who"><span class="l-ru">Корецкий Мошко Янкелев, 45 лет; жена Гитля Перцева; сын Аврум Ицко Мошков; свояченица Сура Перцева Немировская, вдова</span><span class="l-en">Koretskiy Moshko Yankelev, 45; his wife Gitlya Pertseva; son Avrum Itsko Moshkov; sister-in-law Sura Pertseva Nemirovskaya, a widow</span><span class="l-he">קורצקי משקו יאנקלב, בן 45; אשתו גיטליה פרצבה; הבן אברום איצקו משקוב; גיסתו סורה פרצבה נמירובסקיה, אלמנה</span></td>
+              <td class="c-what"><span class="l-ru">Перепись в Тальном. Мошко приписан и живёт в Тальном. Жена, сын и Сура родились здесь же.</span><span class="l-en">The census in Talnoe. Moshko is registered and lives in Talnoe. His wife, son and Sura were born here.</span><span class="l-he">מפקד בטלנואה. משקו רשום ומתגורר בטלנואה. אשתו, בנו וסורה נולדו כאן.</span></td>
+              <td class="c-src"><a href="../documents/perepis-1897.html" target="_blank" rel="noopener"><span class="l-ru">перепись 1897</span><span class="l-en">census 1897</span><span class="l-he">מפקד 1897</span></a>; <a href="../documents/scans.html#t1897" target="_blank" rel="noopener"><span class="l-ru">листы</span><span class="l-en">sheets</span><span class="l-he">גיליונות</span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="somnitelno"><span class="l-ru">Сомнительно</span><span class="l-en">Doubtful</span><span class="l-he">בספק</span></h2>
+      <div class="table-wrap">
+        <table id="events-doubt">
+          <caption><span class="l-ru">Чтение неуверенное или человек определён не по документу. Причина в пятом столбце.</span><span class="l-en">The reading is uncertain or the person is identified not by the document. The reason is in the fifth column.</span><span class="l-he">הקריאה אינה בטוחה או שהאדם זוהה שלא לפי המסמך. הסיבה בעמודה החמישית.</span></caption>
+          <thead><tr><th><span class="l-ru">Год</span><span class="l-en">Year</span><span class="l-he">שנה</span></th><th><span class="l-ru">Место</span><span class="l-en">Place</span><span class="l-he">מקום</span></th><th><span class="l-ru">Кто</span><span class="l-en">Who</span><span class="l-he">מי</span></th><th><span class="l-ru">Что говорит документ</span><span class="l-en">What the document says</span><span class="l-he">מה אומר המסמך</span></th><th><span class="l-ru">Почему сомнительно</span><span class="l-en">Why it is doubtful</span><span class="l-he">מדוע בספק</span></th><th><span class="l-ru">Источник</span><span class="l-en">Source</span><span class="l-he">מקור</span></th></tr></thead>
+          <tbody>
+            <tr id="e-1812" data-event data-group="doubt" data-place="buki" data-year="1812">
+              <td class="c-year"><span class="l-ru">1812–1813</span><span class="l-en">1812–1813</span><span class="l-he">1812–1813</span></td>
+              <td class="c-place"><span class="l-ru">Буки</span><span class="l-en">Buki</span><span class="l-he">בוקי</span></td>
+              <td class="c-who"><span class="l-ru">Лейба Корица[?], сынъ Хаимъ[?], 40 лет</span><span class="l-en">Leyba Koritsa[?], son Khaim[?], 40 years old</span><span class="l-he">לייבה קוריצה[?], בן חיים[?], בן 40</span></td>
+              <td class="c-what"><span class="l-ru">Ревизская сказка евреев Бук, мещане, № 29.</span><span class="l-en">The revision tale of the Jews of Buki, burghers, no. 29.</span><span class="l-he">סיפור הרביזיה של יהודי בוקי, בני עיר, מס' 29.</span></td>
+              <td class="c-why"><span class="l-ru">Фамилия и имя отца прочитаны неуверенно. Возраст 40 лет не сходится с Лейбой списка 1818 года: ему там 57, то есть около 51 в 1812 году. Возможно, это другой человек.</span><span class="l-en">The surname and the father's name are read with doubt. The age of 40 does not match Leyba of the 1818 list: he is 57 there, so about 51 in 1812. It may be another man.</span><span class="l-he">שם המשפחה ושם האב נקראו בספק. גיל 40 אינו מתאים ללייבה מרשימת 1818: שם הוא בן 57, כלומר כבן 51 ב־1812. ייתכן שזהו אדם אחר.</span></td>
+              <td class="c-src"><a href="https://commons.wikimedia.org/w/index.php?title=File:ДАЧкО_834-1-73_Ревизские_сказки_евреев_местечек_Уманского_уезда_(Тальне,_Соколовка,_Буки,_Торговица)._(1812-1813_гг.).pdf&amp;page=3" target="_blank" rel="noopener"><span class="l-ru">скан, стр. 3</span><span class="l-en">scan, p. 3</span><span class="l-he">סריקה, עמ' 3</span></a></td>
+            </tr>
+            <tr id="e-1874" data-event data-group="doubt" data-place="uman" data-year="1874">
+              <td class="c-year"><span class="l-ru">1874</span><span class="l-en">1874</span><span class="l-he">1874</span></td>
+              <td class="c-place"><span class="l-ru">Умань</span><span class="l-en">Uman</span><span class="l-he">אומן</span></td>
+              <td class="c-who"><span class="l-ru">Лейба Корецъ, купец 2-й гильдии города Умани, с женой Кейлой, сыном Шлиомой, братом Авруммъ</span><span class="l-en">Leyba Korets, a merchant of the 2nd guild of the town of Uman, with his wife Keyla, son Shlioma and brother Avrum</span><span class="l-he">לייבה קורץ, סוחר גילדה שנייה בעיר אומן, עם אשתו קיילה, בנו שליומה ואחיו אברום</span></td>
+              <td class="c-what"><span class="l-ru">Свидетельство выдано 28 декабря 1873 года; запись № 106 в списке купцов Умани и Уманского уезда.</span><span class="l-en">A certificate issued on 28 December 1873; entry no. 106 in the list of the merchants of Uman and Uman uezd.</span><span class="l-he">תעודה שהוצאה ב־28 בדצמבר 1873; רשומה מס' 106 ברשימת סוחרי אומן ונפת אומן.</span></td>
+              <td class="c-why"><span class="l-ru">Документ не называет отца. Вероятно, это Лейба, сын Гершко: возрасты семьи ровно на 16 лет больше, чем в сказке купцов Бук 1858 года (расходится только Кейла, на год).</span><span class="l-en">The document does not name his father. This is probably Leyba, son of Gershko: the ages of the family are exactly 16 years more than in the Buki merchants' tale of 1858 (only Keyla differs, by one year).</span><span class="l-he">המסמך אינו מזכיר את אביו. כנראה זה לייבה בן גרשקו: גילאי המשפחה גבוהים בדיוק ב־16 שנים מסיפור הסוחרים של בוקי 1858 (רק קיילה שונה, בשנה).</span></td>
+              <td class="c-src"><a href="https://commons.wikimedia.org/w/index.php?title=File:ДАКО_280-164-2525._1874._Об_исключении_из_купеческого_сословия_и_перечисление_в_мещанское_купцов_г._Умани_и_Уманского_уезда.pdf&amp;page=74" target="_blank" rel="noopener"><span class="l-ru">скан, стр. 74</span><span class="l-en">scan, p. 74</span><span class="l-he">סריקה, עמ' 74</span></a>; <a href="../documents/reviziya-1858-kupcy.html" target="_blank" rel="noopener"><span class="l-ru">купцы 1858</span><span class="l-en">merchants 1858</span><span class="l-he">סוחרים 1858</span></a></td>
+            </tr>
+            <tr id="e-1882-mank" data-event data-group="doubt" data-place="mankovka" data-year="1882">
+              <td class="c-year"><span class="l-ru">1882</span><span class="l-en">1882</span><span class="l-he">1882</span></td>
+              <td class="c-place"><span class="l-ru">Маньковка</span><span class="l-en">Mankovka</span><span class="l-he">מנקובקה</span></td>
+              <td class="c-who"><span class="l-ru">Срулъ Лейбовичъ Корецкій, уманский мещанин, с женой, сыновьями Гершко и Янкелем, дочерьми Сурой и Эстеръ</span><span class="l-en">Srul Leybovich Koretskiy, a burgher of Uman, with his wife, sons Gershko and Yankel, daughters Sura and Ester</span><span class="l-he">סרול לייבוביץ' קורצקי, בן העיר אומן, עם אשתו, הבנים גרשקו ויאנקל והבנות סורה ואסתר</span></td>
+              <td class="c-what"><span class="l-ru">Живёт в Маньковке; запись № 22 в списке евреев, живущих в селах Уманского уезда.</span><span class="l-en">He lives in Mankovka; entry no. 22 in the list of Jews living in the villages of Uman uezd.</span><span class="l-he">מתגורר במנקובקה; רשומה מס' 22 ברשימת היהודים שבכפרי נפת אומן.</span></td>
+              <td class="c-why"><span class="l-ru">Возможно, это Срул, сын Лейбы и внук Гершко (в купеческой сказке Бук 1858 года у Лейбы есть сын Сруль). Связь только по имени и отчеству; в 1882 году дед не назван.</span><span class="l-en">Possibly Srul, son of Leyba and grandson of Gershko (in the Buki merchants' tale of 1858 Leyba has a son Srul). The tie rests on the name and patronymic only; the grandfather is not named in 1882.</span><span class="l-he">ייתכן שזה סרול בן לייבה ונכדו של גרשקו (בסיפור הסוחרים של בוקי 1858 ללייבה בן סרול). הקשר רק לפי השם ושם האב; הסב אינו מוזכר ב־1882.</span></td>
+              <td class="c-src"><a href="https://commons.wikimedia.org/w/index.php?title=File:ГАКО_1-336-6461._1882_год._Перепись_евреев_в_селах_Уманского_уезда.pdf&amp;page=84" target="_blank" rel="noopener"><span class="l-ru">скан, стр. 84</span><span class="l-en">scan, p. 84</span><span class="l-he">סריקה, עמ' 84</span></a></td>
+            </tr>
+            <tr id="e-1882-oks" data-event data-group="doubt" data-place="oksanina" data-year="1882">
+              <td class="c-year"><span class="l-ru">1882</span><span class="l-en">1882</span><span class="l-he">1882</span></td>
+              <td class="c-place"><span class="l-ru">Оксанина</span><span class="l-en">Oksanina</span><span class="l-he">אוקסנינה</span></td>
+              <td class="c-who"><span class="l-ru">Мошко Пинкасовичъ Корецъ, уманский мещанин, с женой Генией Айзиковой[?], сыновьями Срулом и Гершко, дочерьми Басей, Леей и Браной</span><span class="l-en">Moshko Pinkasovich Korets, a burgher of Uman, with his wife Geniya Aizikova[?], sons Srul and Gershko, daughters Basya, Leya and Brana</span><span class="l-he">משקו פינקסוביץ' קורץ, בן העיר אומן, עם אשתו גניה אייזיקובה[?], הבנים סרול וגרשקו והבנות בסיה, לאה ובראנה</span></td>
+              <td class="c-what"><span class="l-ru">Живёт в Оксаниной; запись № 2 в списке евреев, живущих в селах Уманского уезда.</span><span class="l-en">He lives in Oksanina; entry no. 2 in the list of Jews living in the villages of Uman uezd.</span><span class="l-he">מתגורר באוקסנינה; רשומה מס' 2 ברשימת היהודים שבכפרי נפת אומן.</span></td>
+              <td class="c-why"><span class="l-ru">Возможно, это Мошко, сын Пинхаса из Бук. Но в сказке 1858 года у него другая жена и другие дети, а в 1882 году документ не связывает его с Буками.</span><span class="l-en">Possibly Moshko, son of Pinkhas of Buki. But in the tale of 1858 he has another wife and other children, and the 1882 document does not tie him to Buki.</span><span class="l-he">ייתכן שזה משקו בן פינחס מבוקי. אך בסיפור 1858 יש לו אישה אחרת וילדים אחרים, ומסמך 1882 אינו קושר אותו לבוקי.</span></td>
+              <td class="c-src"><a href="https://commons.wikimedia.org/w/index.php?title=File:ГАКО_1-336-6461._1882_год._Перепись_евреев_в_селах_Уманского_уезда.pdf&amp;page=137" target="_blank" rel="noopener"><span class="l-ru">скан, стр. 137</span><span class="l-en">scan, p. 137</span><span class="l-he">סריקה, עמ' 137</span></a></td>
+            </tr>
+            <tr id="e-1882-kos" data-event data-group="doubt" data-place="kosenovka" data-year="1882">
+              <td class="c-year"><span class="l-ru">1882</span><span class="l-en">1882</span><span class="l-he">1882</span></td>
+              <td class="c-place"><span class="l-ru">Косеновка</span><span class="l-en">Kosenovka</span><span class="l-he">קוסנובקה</span></td>
+              <td class="c-who"><span class="l-ru">Шлёма Мене[?] Корецкій, уманский мещанин, с женой Малкой и дочерьми Леей, Енитой[?], Басей</span><span class="l-en">Shlyoma Mene[?] Koretskiy, a burgher of Uman, with his wife Malka and daughters Leya, Enita[?], Basya</span><span class="l-he">שלומה מנה[?] קורצקי, בן העיר אומן, עם אשתו מלכה והבנות לאה, אניטה[?], בסיה</span></td>
+              <td class="c-what"><span class="l-ru">Запись № 74 в Косеновке зачёркнута, красным: «Выбылъ с семьей». Куда, не сказано.</span><span class="l-en">Entry no. 74 in Kosenovka is struck out; in red: «Выбылъ с семьей» (left with his family). Where to is not said.</span><span class="l-he">רשומה מס' 74 בקוסנובקה נמחקה; באדום: «Выбылъ с семьей» (עזב עם משפחתו). לאן, לא נאמר.</span></td>
+              <td class="c-why"><span class="l-ru">Имя отца прочитано неуверенно. С известной семьёй Корецов не связан.</span><span class="l-en">The father's name is read with doubt. He is not tied to the known Korets family.</span><span class="l-he">שם האב נקרא בספק. אינו קשור למשפחת קורץ המוכרת.</span></td>
+              <td class="c-src"><a href="https://commons.wikimedia.org/w/index.php?title=File:ГАКО_1-336-6461._1882_год._Перепись_евреев_в_селах_Уманского_уезда.pdf&amp;page=212" target="_blank" rel="noopener"><span class="l-ru">скан, стр. 212</span><span class="l-en">scan, p. 212</span><span class="l-he">סריקה, עמ' 212</span></a></td>
+            </tr>
+            <tr id="e-1882-lys" data-event data-group="doubt" data-place="lysyanka" data-year="1882">
+              <td class="c-year"><span class="l-ru">1882</span><span class="l-en">1882</span><span class="l-he">1882</span></td>
+              <td class="c-place"><span class="l-ru">Лысянка</span><span class="l-en">Lysyanka</span><span class="l-he">ליסיאנקה</span></td>
+              <td class="c-who"><span class="l-ru">Срулъ Досъ[?], зять Янкеля Гершковича, с сыном Гершко и дочерью Миндей</span><span class="l-en">Srul Dos[?], son-in-law of Yankel Gershkovich, with his son Gershko and daughter Mindya</span><span class="l-he">סרול דוס[?], חתנו של יאנקל גרשקוביץ', עם בנו גרשקו ובתו מינדיה</span></td>
+              <td class="c-what"><span class="l-ru">Развёлся с женой Браной и выбыл в местечко Лысянку; в Хижной осталась дочь Хая.</span><span class="l-en">Divorced his wife Brana and left for the town of Lysyanka; his daughter Khaya stayed in Khizhnaya.</span><span class="l-he">התגרש מאשתו בראנה ועזב לעיירה ליסיאנקה; הבת חיה נשארה בחיז'נה.</span></td>
+              <td class="c-why"><span class="l-ru">Не Корец по фамилии. Имя и фамилия прочитаны с [?]. Лысянка названа без уезда.</span><span class="l-en">Not a Korets by surname. The name and surname are read with [?]. Lysyanka is named without an uezd.</span><span class="l-he">אינו קורץ לפי שם המשפחה. השם ושם המשפחה נקראו עם [?]. ליסיאנקה נזכרת בלי נפה.</span></td>
+              <td class="c-src"><a href="https://commons.wikimedia.org/w/index.php?title=File:ГАКО_1-336-6461._1882_год._Перепись_евреев_в_селах_Уманского_уезда.pdf&amp;page=268" target="_blank" rel="noopener"><span class="l-ru">скан, стр. 268</span><span class="l-en">scan, p. 268</span><span class="l-he">סריקה, עמ' 268</span></a>; <a href="https://commons.wikimedia.org/w/index.php?title=File:ГАКО_1-336-6461._1882_год._Перепись_евреев_в_селах_Уманского_уезда.pdf&amp;page=331" target="_blank" rel="noopener"><span class="l-ru">стр. 331 (1894)</span><span class="l-en">p. 331 (1894)</span><span class="l-he">עמ' 331 (1894)</span></a></td>
+            </tr>
+            <tr id="e-1893" data-event data-group="doubt" data-place="buki" data-year="1893">
+              <td class="c-year"><span class="l-ru">1893</span><span class="l-en">1893</span><span class="l-he">1893</span></td>
+              <td class="c-place"><span class="l-ru">Буки</span><span class="l-en">Buki</span><span class="l-he">בוקי</span></td>
+              <td class="c-who"><span class="l-ru">Аврумъ Гершковичъ Корецъ, семья 4 муж. и 3 жен.</span><span class="l-en">Avrum Gershkovich Korets, a family of 4 males and 3 females</span><span class="l-he">אברום גרשקוביץ' קורץ, משפחה של 4 זכרים ו־3 נקבות</span></td>
+              <td class="c-what"><span class="l-ru">№ 246 в списке нуждающихся евреев Бук, получавших хлебное пособие.</span><span class="l-en">No. 246 in the list of needy Jews of Buki who received a bread allowance.</span><span class="l-he">מס' 246 ברשימת יהודי בוקי הנזקקים שקיבלו סיוע בלחם.</span></td>
+              <td class="c-why"><span class="l-ru">В документе нет ни возраста, ни имён семьи. С Авруммъ, сыном Гершко, совпадают только имя и отчество.</span><span class="l-en">The document has neither an age nor the names of the family. Only the name and patronymic match Avrum, son of Gershko.</span><span class="l-he">במסמך אין גיל ואין שמות בני המשפחה. רק השם ושם האב תואמים לאברום בן גרשקו.</span></td>
+              <td class="c-src"><a href="https://commons.wikimedia.org/w/index.php?title=File:ДАКО_1-129-619._1893._Об_отпуске_денег_из_остатков_Букского_коробочного_сбора_на_пособие_нуждающимся_евреям_м._Буки.pdf&amp;page=12" target="_blank" rel="noopener"><span class="l-ru">скан, стр. 12</span><span class="l-en">scan, p. 12</span><span class="l-he">סריקה, עמ' 12</span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="pereezdy"><span class="l-ru">Переезды на карте</span><span class="l-en">Moves on the map</span><span class="l-he">מעברים במפה</span></h2>
+      <div class="table-wrap">
+        <table id="moves">
+          <thead><tr><th><span class="l-ru">Год</span><span class="l-en">Year</span><span class="l-he">שנה</span></th><th><span class="l-ru">Откуда → куда</span><span class="l-en">From → to</span><span class="l-he">מאיפה → לאן</span></th><th><span class="l-ru">Кто</span><span class="l-en">Who</span><span class="l-he">מי</span></th><th><span class="l-ru">Основание</span><span class="l-en">Basis</span><span class="l-he">יסוד</span></th></tr></thead>
+          <tbody>
+            <tr data-move data-group="sure" data-from="uman" data-to="berezovka" data-lt="0.5" data-lo="40,0" data-year="1811" data-ev="e-1811">
+              <td class="c-year"><span class="l-ru">1808 → 1811</span><span class="l-en">1808 → 1811</span><span class="l-he">1808 → 1811</span></td>
+              <td><span class="l-ru">Умань</span><span class="l-en">Uman</span><span class="l-he">אומן</span> → <span class="l-ru">Березовка</span><span class="l-en">Berezovka</span><span class="l-he">ברזובקה</span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he">בוודאות</span></small></td>
+              <td class="c-who"><span class="l-ru">Лейба Корецъ (№ 78): в 1808 году причислен в мещане Умани, в октябре 1811 года записан в селе Березовке</span><span class="l-en">Leyba Korets (No. 78): enrolled among the townspeople of Uman in 1808, in October 1811 entered in the village of Berezovka</span><span class="l-he">לייבה קורץ (מס' 78): ב־1808 צורף לבני המעמד העירוני של אומן, באוקטובר 1811 רשום בכפר ברזובקה</span></td>
+              <td><a href="#e-1811"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he">שורת הטבלה</span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="berezovka" data-to="buki" data-lt="0.5" data-lo="64,13" data-year="1818" data-ev="e-1818">
+              <td class="c-year"><span class="l-ru">1811 → 1818</span><span class="l-en">1811 → 1818</span><span class="l-he">1811 → 1818</span></td>
+              <td><span class="l-ru">Березовка</span><span class="l-en">Berezovka</span><span class="l-he">ברזובקה</span> → <span class="l-ru">Буки</span><span class="l-en">Buki</span><span class="l-he">בוקי</span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he">בוודאות</span></small></td>
+              <td class="c-who"><span class="l-ru">Лейба Корецъ: в 1811 году в селе Березовке, в 1818 году в списке Бук (жена Хая — в списке Бук 1812 года)</span><span class="l-en">Leyba Korets: in 1811 in the village of Berezovka, in 1818 on the Buki list (his wife Khaya is on the Buki list of 1812)</span><span class="l-he">לייבה קורץ: ב־1811 בכפר ברזובקה, ב־1818 ברשימת בוקי (אשתו חיה — ברשימת בוקי 1812)</span></td>
+              <td><a href="#e-1811"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he">שורת הטבלה</span></a>; <a href="#e-1818"><span class="l-ru">1818</span><span class="l-en">1818</span><span class="l-he">1818</span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="buki" data-to="hizhnaya" data-year="1882" data-ev="e-1882-hizh">
+              <td class="c-year"><span class="l-ru">1882</span><span class="l-en">1882</span><span class="l-he">1882</span></td>
+              <td><span class="l-ru">Буки</span><span class="l-en">Buki</span><span class="l-he">בוקי</span> → <span class="l-ru">Хижная</span><span class="l-en">Khizhnaya</span><span class="l-he">חיז'נה</span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he">בוודאות</span></small></td>
+              <td class="c-who"><span class="l-ru">Янкель Гершковичъ Корецкій: мещанин Бук (паспорт Букской мещанской управы), живёт в Хижной</span><span class="l-en">Yankel Gershkovich Koretskiy: a burgher of Buki (passport of the Buki burgher board), living in Khizhnaya</span><span class="l-he">יאנקל גרשקוביץ' קורצקי: בן העיר בוקי (דרכון מועצת בני העיר בוקי), מתגורר בחיז'נה</span></td>
+              <td><a href="#e-1882-hizh"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he">שורת הטבלה</span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="buki" data-to="uman" data-lt="0.35" data-lo="-48,0" data-year="1874" data-ev="e-1874">
+              <td class="c-year"><span class="l-ru">1858 → 1874</span><span class="l-en">1858 → 1874</span><span class="l-he">1858 → 1874</span></td>
+              <td><span class="l-ru">Буки</span><span class="l-en">Buki</span><span class="l-he">בוקי</span> → <span class="l-ru">Умань</span><span class="l-en">Uman</span><span class="l-he">אומן</span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he">בוודאות</span></small></td>
+              <td class="c-who"><span class="l-ru">Лейба, сын Гершко: купец Бук в сказке 1858 года, купец Умани 1874 года</span><span class="l-en">Leyba, son of Gershko: a merchant of Buki in the tale of 1858, a merchant of Uman in 1874</span><span class="l-he">לייבה בן גרשקו: סוחר בבוקי בסיפור 1858, סוחר אומן ב־1874</span></td>
+              <td><a href="#e-1874"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he">שורת הטבלה</span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="buki" data-to="talnoe" data-year="1880" data-ev="e-1880">
+              <td class="c-year"><span class="l-ru">1858 → 1880</span><span class="l-en">1858 → 1880</span><span class="l-he">1858 → 1880</span></td>
+              <td><span class="l-ru">Буки</span><span class="l-en">Buki</span><span class="l-he">בוקי</span> → <span class="l-ru">Тальное</span><span class="l-en">Talnoe</span><span class="l-he">טלנואה</span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he">בוודאות</span></small></td>
+              <td class="c-who"><span class="l-ru">Янкель, он же Иось, Гдалевич Корец с сыновьями: карандашная помета «въ Тальное 80 г.»</span><span class="l-en">Yankel, also called Iosh, Gdalevich Korets with his sons: the pencil note «въ Тальное 80 г.»</span><span class="l-he">יאנקל, הוא יוסל, גדלביץ' קורץ ובניו: הערת העיפרון «въ Тальное 80 г.»</span></td>
+              <td><a href="#e-1880"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he">שורת הטבלה</span></a></td>
+            </tr>
+            <tr data-move data-noyear data-group="sure" data-from="buki" data-to="dobra" data-year="1852" data-ev="e-1897-dobra">
+              <td class="c-year"><span class="l-ru">без года</span><span class="l-en">no year</span><span class="l-he">ללא שנה</span></td>
+              <td><span class="l-ru">Буки</span><span class="l-en">Buki</span><span class="l-he">בוקי</span> → <span class="l-ru">Добра (Доброе)</span><span class="l-en">Dobra (Dobroe)</span><span class="l-he">דוברה</span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he">בוודאות</span></small></td>
+              <td class="c-who"><span class="l-ru">Янкель, отец Мошко Янкелева: из Бук в Добру, затем в Тальное (Буки → Добра → Тальное). Год документ не называет; Янкель попал в Добру после Бук и до Тального.</span><span class="l-en">Yankel, father of Moshko Yankelev: from Buki to Dobra, then to Talnoe (Buki → Dobra → Talnoe). The document gives no year; Yankel came to Dobra after Buki and before Talnoe.</span><span class="l-he">יאנקל, אביו של משקו יאנקלב: מבוקי לדוברה ואחר כך לטלנואה (בוקי ← דוברה ← טלנואה). המסמך אינו נותן שנה; יאנקל הגיע לדוברה אחרי בוקי ולפני טלנואה.</span></td>
+              <td><span class="l-ru">Перепись 1897: Мошко Янкелев родился «въ с. Доброй»</span><span class="l-en">Census of 1897: Moshko Yankelev was born «въ с. Доброй»</span><span class="l-he">מפקד 1897: משקו יאנקלב נולד «въ с. Доброй»</span>; <a href="#e-1897-dobra"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he">שורת הטבלה</span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="dobra" data-to="talnoe" data-lt="0.8" data-lo="0,0" data-year="1897" data-ev="e-1897-dobra">
+              <td class="c-year"><span class="l-ru">до 1897</span><span class="l-en">before 1897</span><span class="l-he">לפני 1897</span></td>
+              <td><span class="l-ru">Добра (Доброе)</span><span class="l-en">Dobra (Dobroe)</span><span class="l-he">דוברה</span> → <span class="l-ru">Тальное</span><span class="l-en">Talnoe</span><span class="l-he">טלנואה</span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he">בוודאות</span></small></td>
+              <td class="c-who"><span class="l-ru">Янкель, отец Мошко, дальше в Тальное (Буки → Добра → Тальное); Мошко Янкелев Корецкий родился в с. Доброй, в 1897 году приписан и живёт в Тальном</span><span class="l-en">Yankel, Moshko's father, on to Talnoe (Buki → Dobra → Talnoe); Moshko Yankelev Koretskiy was born in the village of Dobroy, in 1897 registered and living in Talnoe</span><span class="l-he">יאנקל, אביו של משקו, משם לטלנואה (בוקי ← דוברה ← טלנואה); משקו יאנקלב קורצקי נולד בכפר דוברוי, ב־1897 רשום ומתגורר בטלנואה</span></td>
+              <td><a href="#e-1897-dobra"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he">שורת הטבלה</span></a></td>
+            </tr>
+            <tr data-move data-group="doubt" data-from="uman" data-to="mankovka" data-year="1882" data-ev="e-1882-mank">
+              <td class="c-year"><span class="l-ru">1882</span><span class="l-en">1882</span><span class="l-he">1882</span></td>
+              <td><span class="l-ru">Умань</span><span class="l-en">Uman</span><span class="l-he">אומן</span> → <span class="l-ru">Маньковка</span><span class="l-en">Mankovka</span><span class="l-he">מנקובקה</span><br><small><span class="l-ru">сомнительно</span><span class="l-en">doubtful</span><span class="l-he">בספק</span></small></td>
+              <td class="c-who"><span class="l-ru">Срулъ Лейбовичъ Корецкій: мещанин Умани, живёт в Маньковке</span><span class="l-en">Srul Leybovich Koretskiy: a burgher of Uman, living in Mankovka</span><span class="l-he">סרול לייבוביץ' קורצקי: בן העיר אומן, מתגורר במנקובקה</span></td>
+              <td><a href="#e-1882-mank"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he">שורת הטבלה</span></a></td>
+            </tr>
+            <tr data-move data-group="doubt" data-from="uman" data-to="oksanina" data-year="1882" data-ev="e-1882-oks">
+              <td class="c-year"><span class="l-ru">1882</span><span class="l-en">1882</span><span class="l-he">1882</span></td>
+              <td><span class="l-ru">Умань</span><span class="l-en">Uman</span><span class="l-he">אומן</span> → <span class="l-ru">Оксанина</span><span class="l-en">Oksanina</span><span class="l-he">אוקסנינה</span><br><small><span class="l-ru">сомнительно</span><span class="l-en">doubtful</span><span class="l-he">בספק</span></small></td>
+              <td class="c-who"><span class="l-ru">Мошко Пинкасовичъ Корецъ: мещанин Умани, живёт в Оксаниной</span><span class="l-en">Moshko Pinkasovich Korets: a burgher of Uman, living in Oksanina</span><span class="l-he">משקו פינקסוביץ' קורץ: בן העיר אומן, מתגורר באוקסנינה</span></td>
+              <td><a href="#e-1882-oks"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he">שורת הטבלה</span></a></td>
+            </tr>
+            <tr data-move data-group="doubt" data-from="uman" data-to="kosenovka" data-year="1882" data-ev="e-1882-kos">
+              <td class="c-year"><span class="l-ru">1882</span><span class="l-en">1882</span><span class="l-he">1882</span></td>
+              <td><span class="l-ru">Умань</span><span class="l-en">Uman</span><span class="l-he">אומן</span> → <span class="l-ru">Косеновка</span><span class="l-en">Kosenovka</span><span class="l-he">קוסנובקה</span><br><small><span class="l-ru">сомнительно</span><span class="l-en">doubtful</span><span class="l-he">בספק</span></small></td>
+              <td class="c-who"><span class="l-ru">Шлёма Мене[?] Корецкій: мещанин Умани, жил в Косеновке, затем «выбылъ с семьей»</span><span class="l-en">Shlyoma Mene[?] Koretskiy: a burgher of Uman, lived in Kosenovka, then «left with his family»</span><span class="l-he">שלומה מנה[?] קורצקי: בן העיר אומן, התגורר בקוסנובקה, אחר כך «עזב עם משפחתו»</span></td>
+              <td><a href="#e-1882-kos"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he">שורת הטבלה</span></a></td>
+            </tr>
+            <tr data-move data-group="doubt" data-from="hizhnaya" data-to="lysyanka" data-year="1882" data-ev="e-1882-lys">
+              <td class="c-year"><span class="l-ru">1882</span><span class="l-en">1882</span><span class="l-he">1882</span></td>
+              <td><span class="l-ru">Хижная</span><span class="l-en">Khizhnaya</span><span class="l-he">חיז'נה</span> → <span class="l-ru">Лысянка</span><span class="l-en">Lysyanka</span><span class="l-he">ליסיאנקה</span><br><small><span class="l-ru">сомнительно</span><span class="l-en">doubtful</span><span class="l-he">בספק</span></small></td>
+              <td class="c-who"><span class="l-ru">Срулъ Досъ[?], зять Янкеля: выбыл в Лысянку</span><span class="l-en">Srul Dos[?], Yankel's son-in-law: left for Lysyanka</span><span class="l-he">סרול דוס[?], חתנו של יאנקל: עזב לליסיאנקה</span></td>
+              <td><a href="#e-1882-lys"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he">שורת הטבלה</span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="mesta-dokumenty"><span class="l-ru">Места, годы и документы</span><span class="l-en">Places, years and documents</span><span class="l-he">מקומות, שנים ומסמכים</span></h2>
+      <div class="table-wrap">
+        <table id="places-docs">
+          <caption><span class="l-ru">Все записи таблиц «Точно» и «Сомнительно», сгруппированные по местам; внутри места — по годам. Записи из таблицы «Сомнительно» помечены словом «сомнительно».</span><span class="l-en">All entries of the «Certain» and «Doubtful» tables, grouped by place; within a place, by year. Entries from the «Doubtful» table are marked «doubtful».</span><span class="l-he">כל הרשומות מטבלאות «בוודאות» ו«בספק», מקובצות לפי מקום; בתוך כל מקום — לפי שנים. רשומות מטבלת «בספק» מסומנות «בספק».</span></caption>
+          <thead><tr><th><span class="l-ru">Место</span><span class="l-en">Place</span><span class="l-he">מקום</span></th><th><span class="l-ru">Год</span><span class="l-en">Year</span><span class="l-he">שנה</span></th><th><span class="l-ru">Кто записан</span><span class="l-en">Who is entered</span><span class="l-he">מי רשום</span></th><th><span class="l-ru">Документ</span><span class="l-en">Document</span><span class="l-he">מסמך</span></th></tr></thead>
+          <tbody>
+            <tr class="grp-start" data-src-row="e-1811" data-group="sure">
+              <td class="c-grp" rowspan="1"><span class="l-ru">Березовка</span><span class="l-en">Berezovka</span><span class="l-he">ברזובקה</span></td>
+              <td class="c-year"><span class="l-ru">Октябрь 1811</span><span class="l-en">October 1811</span><span class="l-he">אוקטובר 1811</span></td>
+              <td class="c-who"><span class="l-ru">Лейба Корецъ с сыновьями Янкелем 10 и Гершко 7 (№ 78)</span><span class="l-en">Leyba Korets with his sons Yankel, 10, and Gershko, 7 (No. 78)</span><span class="l-he">לייבה קורץ ובניו יענקל, בן 10, וגרשקו, בן 7 (מס' 78)</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:ДАЧкО_892-1-1_Ревізькі_казки_по_м._Умань_%281811%29.pdf&amp;page=130" target="_blank" rel="noopener"><span class="l-ru">список мещан, октябрь 1811, скан, PDF 130 (заголовок «Въ селѣ Березовкѣ»)</span><span class="l-en">list of townspeople, October 1811, scan, PDF 130 (heading «Въ селѣ Березовкѣ»)</span><span class="l-he">רשימת בני המעמד העירוני, אוקטובר 1811, סריקה, PDF 130 (כותרת «Въ селѣ Березовкѣ»)</span></a>; <a href="https://commons.wikimedia.org/w/index.php?title=File:ДАЧкО_892-1-1_Ревізькі_казки_по_м._Умань_%281811%29.pdf&amp;page=135" target="_blank" rel="noopener"><span class="l-ru">скан, PDF 135 (запись № 78)</span><span class="l-en">scan, PDF 135 (entry No. 78)</span><span class="l-he">סריקה, PDF 135 (רשומה מס' 78)</span></a>; <a href="../documents/reviziya-1811-berezovka.html" target="_blank" rel="noopener"><span class="l-ru">страница документа: в селе Березовке, 1811</span><span class="l-en">document page: in the village of Berezovka, 1811</span><span class="l-he">עמוד המסמך: בכפר ברזובקה, 1811</span></a></td>
+            </tr>
+            <tr class="grp-start" data-src-row="e-1812" data-group="doubt">
+              <td class="c-grp" rowspan="6"><span class="l-ru">Буки</span><span class="l-en">Buki</span><span class="l-he">בוקי</span></td>
+              <td class="c-year"><span class="l-ru">1812–1813</span><span class="l-en">1812–1813</span><span class="l-he">1812–1813</span><br><small><span class="l-ru">сомнительно</span><span class="l-en">doubtful</span><span class="l-he">בספק</span></small></td>
+              <td class="c-who"><span class="l-ru">Лейба Корица[?], сынъ Хаимъ[?], 40 лет</span><span class="l-en">Leyba Koritsa[?], son Khaim[?], 40 years old</span><span class="l-he">לייבה קוריצה[?], בן חיים[?], בן 40</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:ДАЧкО_834-1-73_Ревизские_сказки_евреев_местечек_Уманского_уезда_(Тальне,_Соколовка,_Буки,_Торговица)._(1812-1813_гг.).pdf&amp;page=3" target="_blank" rel="noopener"><span class="l-ru">ревизская сказка евреев Бук, 1812–1813, скан, стр. 3</span><span class="l-en">revision tale of the Jews of Buki, 1812–1813, scan, p. 3</span><span class="l-he">סיפור הרביזיה של יהודי בוקי, 1812–1813, סריקה, עמ' 3</span></a>; <a href="../documents/reviziya-1812-buki.html#leyba-1812" target="_blank" rel="noopener"><span class="l-ru">страница документа: Буки, 1812</span><span class="l-en">document page: Buki, 1812</span><span class="l-he">עמוד המסמך: בוקי, 1812</span></a></td>
+            </tr>
+            <tr data-src-row="e-1818" data-group="sure">
+              <td class="c-year"><span class="l-ru">26 июля 1818</span><span class="l-en">26 July 1818</span><span class="l-he">26 ביולי 1818</span></td>
+              <td class="c-who"><span class="l-ru">Лейба Корец, сын Гершко, Пинкас, швагер Гдаль, Тоба</span><span class="l-en">Leyba Korets, his son Gershko, Pinkas, brother-in-law Gdal, Toba</span><span class="l-he">לייבה קורץ, בנו גרשקו, פינקס, הגיס גדל, טובה</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:ДАКО_280-2-381._1818._Ревізькі_казки_міщан_євреїв_Уманського,_Звенигородського,_Чигиринського_і_Черкаського_повітів.pdf&amp;page=326" target="_blank" rel="noopener"><span class="l-ru">дополнительный список 26 июля 1818, Буки, скан, стр. 326</span><span class="l-en">supplementary list of 26 July 1818, Buki, scan, p. 326</span><span class="l-he">רשימה משלימה 26 ביולי 1818, בוקי, סריקה, עמ' 326</span></a>; <a href="../documents/reviziya-1818-buki.html" target="_blank" rel="noopener"><span class="l-ru">страница документа: список 26 июля 1818</span><span class="l-en">document page: list of 26 July 1818</span><span class="l-he">עמוד המסמך: רשימת 26 ביולי 1818</span></a></td>
+            </tr>
+            <tr data-src-row="e-1851" data-group="sure">
+              <td class="c-year"><span class="l-ru">18 января 1851</span><span class="l-en">18 January 1851</span><span class="l-he">18 בינואר 1851</span></td>
+              <td class="c-who"><span class="l-ru">Гершко Корец с семьёй (двор 232); семья Гдаля Кореца (двор 127)</span><span class="l-en">Gershko Korets with his family (yard 232); the family of Gdal Korets (yard 127)</span><span class="l-he">גרשקו קורץ ומשפחתו (חצר 232); משפחת גדל קורץ (חצר 127)</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:1850_год._Ревизские_сказки_евреев_Умани_и_Уманского_уезда.pdf&amp;page=413" target="_blank" rel="noopener"><span class="l-ru">ревизская сказка Бук 1851, скан, стр. 413 (двор 232)</span><span class="l-en">Buki revision tale of 1851, scan, p. 413 (yard 232)</span><span class="l-he">סיפור הרביזיה של בוקי 1851, סריקה, עמ' 413 (חצר 232)</span></a>; <a href="https://commons.wikimedia.org/w/index.php?title=File:1850_год._Ревизские_сказки_евреев_Умани_и_Уманского_уезда.pdf&amp;page=393" target="_blank" rel="noopener"><span class="l-ru">скан, стр. 393 (двор 127)</span><span class="l-en">scan, p. 393 (yard 127)</span><span class="l-he">סריקה, עמ' 393 (חצר 127)</span></a>; <a href="../documents/reviziya-1851-buki.html#dvor-232" target="_blank" rel="noopener"><span class="l-ru">страница документа: сказка 1851, двор 232</span><span class="l-en">document page: tale of 1851, yard 232</span><span class="l-he">עמוד המסמך: סיפור 1851, חצר 232</span></a>; <a href="../documents/reviziya-1851-buki.html#dvor-127" target="_blank" rel="noopener"><span class="l-ru">двор 127</span><span class="l-en">yard 127</span><span class="l-he">חצר 127</span></a></td>
+            </tr>
+            <tr data-src-row="e-1857" data-group="sure">
+              <td class="c-year"><span class="l-ru">1857</span><span class="l-en">1857</span><span class="l-he">1857</span></td>
+              <td class="c-who"><span class="l-ru">Гершко Корецъ и его семья</span><span class="l-en">Gershko Korets and his family</span><span class="l-he">גרשקו קורץ ומשפחתו</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:ДАКО_280-202-369._1857._Посімейні_списки_купців_Уманського_повіту,_що_задекларували_свої_капітали.pdf&amp;page=61" target="_blank" rel="noopener"><span class="l-ru">семейный список купцов Уманского уезда 1857, скан, стр. 61</span><span class="l-en">family list of the merchants of Uman uezd, 1857, scan, p. 61</span><span class="l-he">רשימה משפחתית של סוחרי נפת אומן 1857, סריקה, עמ' 61</span></a>; <a href="https://commons.wikimedia.org/w/index.php?title=File:ДАКО_280-202-369._1857._Посімейні_списки_купців_Уманського_повіту,_що_задекларували_свої_капітали.pdf&amp;page=76" target="_blank" rel="noopener"><span class="l-ru">скан, стр. 76</span><span class="l-en">scan, p. 76</span><span class="l-he">סריקה, עמ' 76</span></a>; <a href="../documents/kupcy-1857-uman.html" target="_blank" rel="noopener"><span class="l-ru">страница документа: купцы 1857</span><span class="l-en">document page: merchants 1857</span><span class="l-he">עמוד המסמך: סוחרים 1857</span></a></td>
+            </tr>
+            <tr data-src-row="e-1858" data-group="sure">
+              <td class="c-year"><span class="l-ru">22 мая 1858</span><span class="l-en">22 May 1858</span><span class="l-he">22 במאי 1858</span></td>
+              <td class="c-who"><span class="l-ru">Гершко Лейбович Корец — купец; Пинхас Лейбович, Янкель Лейбович и Янкель, он же Иось, Гдалевич Корец — мещане</span><span class="l-en">Gershko Leybovich Korets, a merchant; Pinkhas Leybovich, Yankel Leybovich and Yankel, also called Iosh, Gdalevich Korets, burghers</span><span class="l-he">גרשקו לייבוביץ' קורץ — סוחר; פינחס לייבוביץ', יאנקל לייבוביץ' ויאנקל, הוא יוסל, גדלביץ' קורץ — בני עיר</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:1858_год._Ревизские_сказки_купцов,_мещан_христиан_и_евреев_города_Умани_и_Уманского_уезда.pdf&amp;page=660" target="_blank" rel="noopener"><span class="l-ru">ревизская сказка Бук 1858, купцы, скан, стр. 660</span><span class="l-en">Buki revision tale of 1858, merchants, scan, p. 660</span><span class="l-he">סיפור הרביזיה של בוקי 1858, סוחרים, סריקה, עמ' 660</span></a>; <a href="https://commons.wikimedia.org/w/index.php?title=File:1858_год._Ревизские_сказки_купцов,_мещан_христиан_и_евреев_города_Умани_и_Уманского_уезда.pdf&amp;page=690" target="_blank" rel="noopener"><span class="l-ru">мещане, скан, стр. 690 (Янкель Лейбович)</span><span class="l-en">burghers, scan, p. 690 (Yankel Leybovich)</span><span class="l-he">בני עיר, סריקה, עמ' 690 (יאנקל לייבוביץ')</span></a>; <a href="https://commons.wikimedia.org/w/index.php?title=File:1858_год._Ревизские_сказки_купцов,_мещан_христиан_и_евреев_города_Умани_и_Уманского_уезда.pdf&amp;page=739" target="_blank" rel="noopener"><span class="l-ru">мещане, скан, стр. 739 (Пинхас Лейбович)</span><span class="l-en">burghers, scan, p. 739 (Pinkhas Leybovich)</span><span class="l-he">בני עיר, סריקה, עמ' 739 (פינחס לייבוביץ')</span></a>; <a href="https://commons.wikimedia.org/w/index.php?title=File:1858_год._Ревизские_сказки_купцов,_мещан_христиан_и_евреев_города_Умани_и_Уманского_уезда.pdf&amp;page=744" target="_blank" rel="noopener"><span class="l-ru">мещане, скан, стр. 744 (Янкель, он же Иось)</span><span class="l-en">burghers, scan, p. 744 (Yankel, also called Iosh)</span><span class="l-he">בני עיר, סריקה, עמ' 744 (יאנקל, הוא יוסל)</span></a>; <a href="../documents/reviziya-1858-kupcy.html" target="_blank" rel="noopener"><span class="l-ru">страница документа: купцы 1858</span><span class="l-en">document page: merchants 1858</span><span class="l-he">עמוד המסמך: סוחרים 1858</span></a>; <a href="../documents/reviziya-1858-meshchane.html" target="_blank" rel="noopener"><span class="l-ru">мещане 1858</span><span class="l-en">burghers 1858</span><span class="l-he">בני עיר 1858</span></a></td>
+            </tr>
+            <tr data-src-row="e-1893" data-group="doubt">
+              <td class="c-year"><span class="l-ru">1893</span><span class="l-en">1893</span><span class="l-he">1893</span><br><small><span class="l-ru">сомнительно</span><span class="l-en">doubtful</span><span class="l-he">בספק</span></small></td>
+              <td class="c-who"><span class="l-ru">Аврумъ Гершковичъ Корецъ, семья 4 муж. и 3 жен.</span><span class="l-en">Avrum Gershkovich Korets, a family of 4 males and 3 females</span><span class="l-he">אברום גרשקוביץ' קורץ, משפחה של 4 זכרים ו־3 נקבות</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:ДАКО_1-129-619._1893._Об_отпуске_денег_из_остатков_Букского_коробочного_сбора_на_пособие_нуждающимся_евреям_м._Буки.pdf&amp;page=12" target="_blank" rel="noopener"><span class="l-ru">список нуждающихся евреев Бук 1893, скан, стр. 12</span><span class="l-en">list of needy Jews of Buki, 1893, scan, p. 12</span><span class="l-he">רשימת היהודים הנזקקים בבוקי 1893, סריקה, עמ' 12</span></a>; <a href="../documents/pomoshch-1893-buki.html#avrum-1893" target="_blank" rel="noopener"><span class="l-ru">страница документа: Буки, 1893</span><span class="l-en">document page: Buki, 1893</span><span class="l-he">עמוד המסמך: בוקי, 1893</span></a></td>
+            </tr>
+            <tr class="grp-start" data-src-row="e-1882-hizh" data-group="sure">
+              <td class="c-grp" rowspan="1"><span class="l-ru">Хижная</span><span class="l-en">Khizhnaya</span><span class="l-he">חיז'נה</span></td>
+              <td class="c-year"><span class="l-ru">1882</span><span class="l-en">1882</span><span class="l-he">1882</span></td>
+              <td class="c-who"><span class="l-ru">Янкель Гершковичъ Корецкій, букскій мещанинъ, с сыном Гдалем, невесткой Сурой, внуками Гершко и Миндей; пропущенный по регистрации сын Аврумъ с женой Голдой</span><span class="l-en">Yankel Gershkovich Koretskiy, a burgher of Buki, with his son Gdal, daughter-in-law Sura, grandchildren Gershko and Mindya; the son Avrum, omitted from the registration, with his wife Golda</span><span class="l-he">יאנקל גרשקוביץ' קורצקי, בן העיר בוקי, עם בנו גדל, כלתו סורה, הנכדים גרשקו ומינדיה; הבן אברום, שהושמט ברישום, עם אשתו גולדה</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:ГАКО_1-336-6461._1882_год._Перепись_евреев_в_селах_Уманского_уезда.pdf&amp;page=268" target="_blank" rel="noopener"><span class="l-ru">перепись евреев в сёлах Уманского уезда 1882, скан, стр. 268</span><span class="l-en">census of Jews in the villages of Uman uezd, 1882, scan, p. 268</span><span class="l-he">מפקד היהודים בכפרי נפת אומן 1882, סריקה, עמ' 268</span></a>; <a href="https://commons.wikimedia.org/w/index.php?title=File:ГАКО_1-336-6461._1882_год._Перепись_евреев_в_селах_Уманского_уезда.pdf&amp;page=331" target="_blank" rel="noopener"><span class="l-ru">постановление 1894, стр. 331</span><span class="l-en">ruling of 1894, p. 331</span><span class="l-he">החלטה מ־1894, עמ' 331</span></a>; <a href="../documents/perepis-1882-sela.html#hizhna" target="_blank" rel="noopener"><span class="l-ru">страница документа: перепись 1882, Хижна</span><span class="l-en">document page: census of 1882, Khizhna</span><span class="l-he">עמוד המסמך: מפקד 1882, חיז'נה</span></a></td>
+            </tr>
+            <tr class="grp-start" data-src-row="e-1880" data-group="sure">
+              <td class="c-grp" rowspan="2"><span class="l-ru">Тальное</span><span class="l-en">Talnoe</span><span class="l-he">טלנואה</span></td>
+              <td class="c-year"><span class="l-ru">1880</span><span class="l-en">1880</span><span class="l-he">1880</span></td>
+              <td class="c-who"><span class="l-ru">Янкель, он же Иось, Гдалевич Корец и его сыновья Шмуль и Ицко</span><span class="l-en">Yankel, also called Iosh, Gdalevich Korets and his sons Shmul and Itsko</span><span class="l-he">יאנקל, הוא יוסל, גדלביץ' קורץ ובניו שמואל ואיצקו</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:1858_год._Ревизские_сказки_купцов,_мещан_христиан_и_евреев_города_Умани_и_Уманского_уезда.pdf&amp;page=744" target="_blank" rel="noopener"><span class="l-ru">мещанская сказка Бук 1858, двор 127, скан, стр. 744</span><span class="l-en">Buki burghers' tale of 1858, yard 127, scan, p. 744</span><span class="l-he">סיפור בני העיר של בוקי 1858, חצר 127, סריקה, עמ' 744</span></a>; <a href="../documents/reviziya-1858-meshchane.html#dvor-127" target="_blank" rel="noopener"><span class="l-ru">страница документа: мещане 1858, двор 127</span><span class="l-en">document page: burghers 1858, yard 127</span><span class="l-he">עמוד המסמך: בני עיר 1858, חצר 127</span></a></td>
+            </tr>
+            <tr data-src-row="e-1897" data-group="sure">
+              <td class="c-year"><span class="l-ru">28 января 1897</span><span class="l-en">28 January 1897</span><span class="l-he">28 בינואר 1897</span></td>
+              <td class="c-who"><span class="l-ru">Корецкий Мошко Янкелев, 45 лет; жена Гитля Перцева; сын Аврум Ицко Мошков; свояченица Сура Перцева Немировская, вдова</span><span class="l-en">Koretskiy Moshko Yankelev, 45; his wife Gitlya Pertseva; son Avrum Itsko Moshkov; sister-in-law Sura Pertseva Nemirovskaya, a widow</span><span class="l-he">קורצקי משקו יאנקלב, בן 45; אשתו גיטליה פרצבה; הבן אברום איצקו משקוב; גיסתו סורה פרצבה נמירובסקיה, אלמנה</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:ДАКО_384-12-294._1897._Листи_перепису_населення,_Тальнівська_волость_м-ко_Тальне,_12_переписна_дільниця,_9_рахункова_дільниця.pdf&amp;page=40" target="_blank" rel="noopener"><span class="l-ru">перепись 1897, Тальное, скан, стр. 40</span><span class="l-en">census of 1897, Talnoe, scan, p. 40</span><span class="l-he">מפקד 1897, טלנואה, סריקה, עמ' 40</span></a>; <a href="../documents/perepis-1897.html" target="_blank" rel="noopener"><span class="l-ru">страница документа: перепись 1897</span><span class="l-en">document page: census of 1897</span><span class="l-he">עמוד המסמך: מפקד 1897</span></a></td>
+            </tr>
+            <tr class="grp-start" data-src-row="e-1874" data-group="doubt">
+              <td class="c-grp" rowspan="2"><span class="l-ru">Умань</span><span class="l-en">Uman</span><span class="l-he">אומן</span></td>
+              <td class="c-year"><span class="l-ru">1874</span><span class="l-en">1874</span><span class="l-he">1874</span><br><small><span class="l-ru">сомнительно</span><span class="l-en">doubtful</span><span class="l-he">בספק</span></small></td>
+              <td class="c-who"><span class="l-ru">Лейба Корецъ, купец 2-й гильдии города Умани, с женой Кейлой, сыном Шлиомой, братом Авруммъ</span><span class="l-en">Leyba Korets, a merchant of the 2nd guild of the town of Uman, with his wife Keyla, son Shlioma and brother Avrum</span><span class="l-he">לייבה קורץ, סוחר גילדה שנייה בעיר אומן, עם אשתו קיילה, בנו שליומה ואחיו אברום</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:ДАКО_280-164-2525._1874._Об_исключении_из_купеческого_сословия_и_перечисление_в_мещанское_купцов_г._Умани_и_Уманского_уезда.pdf&amp;page=74" target="_blank" rel="noopener"><span class="l-ru">список купцов Умани и Уманского уезда 1874, скан, стр. 74</span><span class="l-en">list of the merchants of Uman and Uman uezd, 1874, scan, p. 74</span><span class="l-he">רשימת סוחרי אומן ונפת אומן 1874, סריקה, עמ' 74</span></a>; <a href="../documents/kupcy-1874-uman.html#leyba" target="_blank" rel="noopener"><span class="l-ru">страница документа: купцы 1874</span><span class="l-en">document page: merchants 1874</span><span class="l-he">עמוד המסמך: סוחרים 1874</span></a></td>
+            </tr>
+            <tr data-src-row="e-1875" data-group="sure">
+              <td class="c-year"><span class="l-ru">1875</span><span class="l-en">1875</span><span class="l-he">1875</span></td>
+              <td class="c-who"><span class="l-ru">Корецкий Симха Меерович, 6 лет</span><span class="l-en">Koretskiy Simkha Meyerovich, 6 years old</span><span class="l-he">קורצקי שמחה מאירוביץ', בן 6</span></td>
+              <td class="c-doc"><a href="../documents/opis-1875.html#simha" target="_blank" rel="noopener"><span class="l-ru">опись домов Умани 1875, страница документа</span><span class="l-en">house list of Uman, 1875, document page</span><span class="l-he">רשימת הבתים של אומן 1875, עמוד המסמך</span></a>; <a href="../documents/scans.html#s35" target="_blank" rel="noopener"><span class="l-ru">листы</span><span class="l-en">sheets</span><span class="l-he">גיליונות</span></a></td>
+            </tr>
+            <tr class="grp-start" data-src-row="e-1897-dobra" data-group="sure">
+              <td class="c-grp" rowspan="1"><span class="l-ru">Добра (Доброе)</span><span class="l-en">Dobra (Dobroe)</span><span class="l-he">דוברה</span></td>
+              <td class="c-year"><span class="l-ru">1851–1852</span><span class="l-en">1851–1852</span><span class="l-he">1851–1852</span></td>
+              <td class="c-who"><span class="l-ru">Мошко Янкелев Корецкий</span><span class="l-en">Moshko Yankelev Koretskiy</span><span class="l-he">משקו יאנקלב קורצקי</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:ДАКО_384-12-294._1897._Листи_перепису_населення,_Тальнівська_волость_м-ко_Тальне,_12_переписна_дільниця,_9_рахункова_дільниця.pdf&amp;page=40" target="_blank" rel="noopener"><span class="l-ru">перепись 1897, Тальное, скан, стр. 40</span><span class="l-en">census of 1897, Talnoe, scan, p. 40</span><span class="l-he">מפקד 1897, טלנואה, סריקה, עמ' 40</span></a>; <a href="../documents/perepis-1897.html" target="_blank" rel="noopener"><span class="l-ru">страница документа: перепись 1897</span><span class="l-en">document page: census of 1897</span><span class="l-he">עמוד המסמך: מפקד 1897</span></a></td>
+            </tr>
+            <tr class="grp-start" data-src-row="e-1882-mank" data-group="doubt">
+              <td class="c-grp" rowspan="1"><span class="l-ru">Маньковка</span><span class="l-en">Mankovka</span><span class="l-he">מנקובקה</span></td>
+              <td class="c-year"><span class="l-ru">1882</span><span class="l-en">1882</span><span class="l-he">1882</span><br><small><span class="l-ru">сомнительно</span><span class="l-en">doubtful</span><span class="l-he">בספק</span></small></td>
+              <td class="c-who"><span class="l-ru">Срулъ Лейбовичъ Корецкій, уманский мещанин, с женой, сыновьями Гершко и Янкелем, дочерьми Сурой и Эстеръ</span><span class="l-en">Srul Leybovich Koretskiy, a burgher of Uman, with his wife, sons Gershko and Yankel, daughters Sura and Ester</span><span class="l-he">סרול לייבוביץ' קורצקי, בן העיר אומן, עם אשתו, הבנים גרשקו ויאנקל והבנות סורה ואסתר</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:ГАКО_1-336-6461._1882_год._Перепись_евреев_в_селах_Уманского_уезда.pdf&amp;page=84" target="_blank" rel="noopener"><span class="l-ru">перепись евреев в сёлах Уманского уезда 1882, скан, стр. 84</span><span class="l-en">census of Jews in the villages of Uman uezd, 1882, scan, p. 84</span><span class="l-he">מפקד היהודים בכפרי נפת אומן 1882, סריקה, עמ' 84</span></a>; <a href="../documents/perepis-1882-sela.html#mankovka" target="_blank" rel="noopener"><span class="l-ru">страница документа: перепись 1882, Маньковка</span><span class="l-en">document page: census of 1882, Mankovka</span><span class="l-he">עמוד המסמך: מפקד 1882, מנקובקה</span></a></td>
+            </tr>
+            <tr class="grp-start" data-src-row="e-1882-oks" data-group="doubt">
+              <td class="c-grp" rowspan="1"><span class="l-ru">Оксанина</span><span class="l-en">Oksanina</span><span class="l-he">אוקסנינה</span></td>
+              <td class="c-year"><span class="l-ru">1882</span><span class="l-en">1882</span><span class="l-he">1882</span><br><small><span class="l-ru">сомнительно</span><span class="l-en">doubtful</span><span class="l-he">בספק</span></small></td>
+              <td class="c-who"><span class="l-ru">Мошко Пинкасовичъ Корецъ, уманский мещанин, с женой Генией Айзиковой[?], сыновьями Срулом и Гершко, дочерьми Басей, Леей и Браной</span><span class="l-en">Moshko Pinkasovich Korets, a burgher of Uman, with his wife Geniya Aizikova[?], sons Srul and Gershko, daughters Basya, Leya and Brana</span><span class="l-he">משקו פינקסוביץ' קורץ, בן העיר אומן, עם אשתו גניה אייזיקובה[?], הבנים סרול וגרשקו והבנות בסיה, לאה ובראנה</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:ГАКО_1-336-6461._1882_год._Перепись_евреев_в_селах_Уманского_уезда.pdf&amp;page=137" target="_blank" rel="noopener"><span class="l-ru">перепись евреев в сёлах Уманского уезда 1882, скан, стр. 137</span><span class="l-en">census of Jews in the villages of Uman uezd, 1882, scan, p. 137</span><span class="l-he">מפקד היהודים בכפרי נפת אומן 1882, סריקה, עמ' 137</span></a>; <a href="../documents/perepis-1882-sela.html#oksanina" target="_blank" rel="noopener"><span class="l-ru">страница документа: перепись 1882, Оксанина</span><span class="l-en">document page: census of 1882, Oksanina</span><span class="l-he">עמוד המסמך: מפקד 1882, אוקסנינה</span></a></td>
+            </tr>
+            <tr class="grp-start" data-src-row="e-1882-kos" data-group="doubt">
+              <td class="c-grp" rowspan="1"><span class="l-ru">Косеновка</span><span class="l-en">Kosenovka</span><span class="l-he">קוסנובקה</span></td>
+              <td class="c-year"><span class="l-ru">1882</span><span class="l-en">1882</span><span class="l-he">1882</span><br><small><span class="l-ru">сомнительно</span><span class="l-en">doubtful</span><span class="l-he">בספק</span></small></td>
+              <td class="c-who"><span class="l-ru">Шлёма Мене[?] Корецкій, уманский мещанин, с женой Малкой и дочерьми Леей, Енитой[?], Басей</span><span class="l-en">Shlyoma Mene[?] Koretskiy, a burgher of Uman, with his wife Malka and daughters Leya, Enita[?], Basya</span><span class="l-he">שלומה מנה[?] קורצקי, בן העיר אומן, עם אשתו מלכה והבנות לאה, אניטה[?], בסיה</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:ГАКО_1-336-6461._1882_год._Перепись_евреев_в_селах_Уманского_уезда.pdf&amp;page=212" target="_blank" rel="noopener"><span class="l-ru">перепись евреев в сёлах Уманского уезда 1882, скан, стр. 212</span><span class="l-en">census of Jews in the villages of Uman uezd, 1882, scan, p. 212</span><span class="l-he">מפקד היהודים בכפרי נפת אומן 1882, סריקה, עמ' 212</span></a>; <a href="../documents/perepis-1882-sela.html#kosenovka" target="_blank" rel="noopener"><span class="l-ru">страница документа: перепись 1882, Косеновка</span><span class="l-en">document page: census of 1882, Kosenovka</span><span class="l-he">עמוד המסמך: מפקד 1882, קוסנובקה</span></a></td>
+            </tr>
+            <tr class="grp-start" data-src-row="e-1882-lys" data-group="doubt">
+              <td class="c-grp" rowspan="1"><span class="l-ru">Лысянка</span><span class="l-en">Lysyanka</span><span class="l-he">ליסיאנקה</span></td>
+              <td class="c-year"><span class="l-ru">1882</span><span class="l-en">1882</span><span class="l-he">1882</span><br><small><span class="l-ru">сомнительно</span><span class="l-en">doubtful</span><span class="l-he">בספק</span></small></td>
+              <td class="c-who"><span class="l-ru">Срулъ Досъ[?], зять Янкеля Гершковича, с сыном Гершко и дочерью Миндей</span><span class="l-en">Srul Dos[?], son-in-law of Yankel Gershkovich, with his son Gershko and daughter Mindya</span><span class="l-he">סרול דוס[?], חתנו של יאנקל גרשקוביץ', עם בנו גרשקו ובתו מינדיה</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:ГАКО_1-336-6461._1882_год._Перепись_евреев_в_селах_Уманского_уезда.pdf&amp;page=268" target="_blank" rel="noopener"><span class="l-ru">перепись евреев в сёлах Уманского уезда 1882, скан, стр. 268</span><span class="l-en">census of Jews in the villages of Uman uezd, 1882, scan, p. 268</span><span class="l-he">מפקד היהודים בכפרי נפת אומן 1882, סריקה, עמ' 268</span></a>; <a href="https://commons.wikimedia.org/w/index.php?title=File:ГАКО_1-336-6461._1882_год._Перепись_евреев_в_селах_Уманского_уезда.pdf&amp;page=331" target="_blank" rel="noopener"><span class="l-ru">постановление 1894, стр. 331</span><span class="l-en">ruling of 1894, p. 331</span><span class="l-he">החלטה מ־1894, עמ' 331</span></a>; <a href="../documents/perepis-1882-sela.html#hizhna" target="_blank" rel="noopener"><span class="l-ru">страница документа: перепись 1882, Хижна</span><span class="l-en">document page: census of 1882, Khizhna</span><span class="l-he">עמוד המסמך: מפקד 1882, חיז'נה</span></a></td>
+            </tr>
+            <tr class="grp-start" data-src-row="e-1813" data-group="sure">
+              <td class="c-grp" rowspan="1"><span class="l-ru">Место не названо</span><span class="l-en">Place not named</span><span class="l-he">המקום לא צוין</span></td>
+              <td class="c-year"><span class="l-ru">1813</span><span class="l-en">1813</span><span class="l-he">1813</span></td>
+              <td class="c-who"><span class="l-ru">Лейба и его сын Гершко</span><span class="l-en">Leyba and his son Gershko</span><span class="l-he">לייבה ובנו גרשקו</span></td>
+              <td class="c-doc"><a href="https://commons.wikimedia.org/w/index.php?title=File:ДАКО_280-2-381._1818._Ревізькі_казки_міщан_євреїв_Уманського,_Звенигородського,_Чигиринського_і_Черкаського_повітів.pdf&amp;page=326" target="_blank" rel="noopener"><span class="l-ru">дополнительный список 26 июля 1818, Буки, скан, стр. 326</span><span class="l-en">supplementary list of 26 July 1818, Buki, scan, p. 326</span><span class="l-he">רשימה משלימה 26 ביולי 1818, בוקי, סריקה, עמ' 326</span></a>; <a href="../documents/reviziya-1818-buki.html" target="_blank" rel="noopener"><span class="l-ru">страница документа: список 26 июля 1818</span><span class="l-en">document page: list of 26 July 1818</span><span class="l-he">עמוד המסמך: רשימת 26 ביולי 1818</span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="mesta"><span class="l-ru">Места и координаты</span><span class="l-en">Places and coordinates</span><span class="l-he">מקומות וקואורדינטות</span></h2>
+      <p><span class="l-ru">Названия даны как в документах; рядом современное название. Расстояние считано по прямой от Бук. Координаты взяты из статей Википедии о современных населённых пунктах.</span><span class="l-en">The names are as in the documents, with the modern name beside. Distances are straight lines from Buki. The coordinates come from the Wikipedia articles on the present-day settlements.</span><span class="l-he">השמות כבמסמכים, ולצידם השם המודרני. המרחקים בקו אווירי מבוקי. הקואורדינטות נלקחו ממאמרי ויקיפדיה על היישובים כיום.</span></p>
+      <div class="table-wrap">
+        <table id="places-table">
+          <thead><tr><th><span class="l-ru">В документах</span><span class="l-en">In the documents</span><span class="l-he">במסמכים</span></th><th><span class="l-ru">Сейчас</span><span class="l-en">Today</span><span class="l-he">כיום</span></th><th><span class="l-ru">Координаты</span><span class="l-en">Coordinates</span><span class="l-he">קואורדינטות</span></th><th><span class="l-ru">От Бук</span><span class="l-en">From Buki</span><span class="l-he">מבוקי</span></th><th><span class="l-ru">Примечание</span><span class="l-en">Note</span><span class="l-he">הערה</span></th><th><span class="l-ru">Источник</span><span class="l-en">Source</span><span class="l-he">מקור</span></th></tr></thead>
+          <tbody>
+            <tr data-place-row="buki" data-label="right" data-lat="49.09278" data-lon="30.40306">
+              <td class="c-pname"><span class="l-ru">Буки</span><span class="l-en">Buki</span><span class="l-he">בוקי</span></td>
+              <td><span class="l-ru">Буки (селище)</span><span class="l-en">Buki (urban-type settlement)</span><span class="l-he">בוקי</span><br><small><span class="l-ru">Уманский район, Черкасская обл.</span><span class="l-en">Uman raion, Cherkasy oblast</span><span class="l-he">מחוז אומן, מחוז צ'רקסי</span></small></td>
+              <td class="c-coord">49.0928, 30.4031</td>
+              <td class="c-dist">—</td>
+              <td><span class="l-ru">Местечко Уманского уезда. Ревизии 1812–13, 1818, 1851, 1857, 1858; список 1893 года.</span><span class="l-en">A shtetl of Uman uezd. Revision lists of 1812–13, 1818, 1851, 1857, 1858; a list of 1893.</span><span class="l-he">עיירה בנפת אומן. רשימות רביזיה 1812–13, 1818, 1851, 1857, 1858; רשימה מ־1893.</span></td>
+              <td><a href="https://uk.wikipedia.org/wiki/Буки_(селище)" target="_blank" rel="noopener"><span class="l-ru">Википедия</span><span class="l-en">Wikipedia</span><span class="l-he">ויקיפדיה</span></a></td>
+            </tr>
+            <tr data-place-row="berezovka" data-label="bottom" data-lat="49.06444" data-lon="30.45583">
+              <td class="c-pname"><span class="l-ru">Березовка</span><span class="l-en">Berezovka</span><span class="l-he">ברזובקה</span></td>
+              <td><span class="l-ru">Березівка</span><span class="l-en">Berezivka</span><span class="l-he">ברזיבקה</span><br><small><span class="l-ru">Иваньковская громада, Уманский район, Черкасская обл.</span><span class="l-en">Ivankivka hromada, Uman raion, Cherkasy oblast</span><span class="l-he">קהילת איבנקיבקה, מחוז אומן, מחוז צ'רקסי</span></small></td>
+              <td class="c-coord">49.0644, 30.4558</td>
+              <td class="c-dist">5 <span class="l-ru">км</span><span class="l-en">km</span><span class="l-he">ק״מ</span></td>
+              <td><span class="l-ru">Село; уезд в документе не назван. Около 5 км к юго-востоку от Бук. Октябрь 1811 года: Лейба Корецъ с сыновьями, № 78.</span><span class="l-en">A village; the uezd is not named in the document. About 5 km south-east of Buki. October 1811: Leyba Korets with his sons, No. 78.</span><span class="l-he">כפר; הנפה אינה נזכרת במסמך. כ־5 ק״מ דרום־מזרחית לבוקי. אוקטובר 1811: לייבה קורץ ובניו, מס' 78.</span></td>
+              <td><a href="https://uk.wikipedia.org/wiki/Березівка_(Уманський_район)" target="_blank" rel="noopener"><span class="l-ru">Википедия</span><span class="l-en">Wikipedia</span><span class="l-he">ויקיפדיה</span></a>; <a href="https://www.wikidata.org/wiki/Q4084617" target="_blank" rel="noopener">Wikidata</a></td>
+            </tr>
+            <tr data-place-row="hizhnaya" data-label="left" data-lat="49.10583" data-lon="30.26944">
+              <td class="c-pname"><span class="l-ru">Хижная</span><span class="l-en">Khizhnaya</span><span class="l-he">חיז'נה</span></td>
+              <td><span class="l-ru">Хижня</span><span class="l-en">Khyzhnia</span><span class="l-he">חיז'ניה</span><br><small><span class="l-ru">Жашковская громада, Уманский район, Черкасская обл.</span><span class="l-en">Zhashkiv hromada, Uman raion, Cherkasy oblast</span><span class="l-he">קהילת ז'שקיב, מחוז אומן, מחוז צ'רקסי</span></small></td>
+              <td class="c-coord">49.1058, 30.2694</td>
+              <td class="c-dist">10 <span class="l-ru">км</span><span class="l-en">km</span><span class="l-he">ק״מ</span></td>
+              <td><span class="l-ru">Центр Хижнянской волости Уманского уезда (Википедия: Хижнянская волость, 1886 год). 1882 год: Янкель Гершкович Корецкий, мещанин Бук.</span><span class="l-en">Centre of Khizhnaya volost, Uman uezd (Wikipedia: Khyzhnia volost, 1886). 1882: Yankel Gershkovich Koretskiy, a burgher of Buki.</span><span class="l-he">מרכז פלך חיז'נה בנפת אומן (ויקיפדיה: פלך חיז'ניה, 1886). 1882: יאנקל גרשקוביץ' קורצקי, בן העיר בוקי.</span></td>
+              <td><a href="https://uk.wikipedia.org/wiki/Хижня" target="_blank" rel="noopener"><span class="l-ru">Википедия</span><span class="l-en">Wikipedia</span><span class="l-he">ויקיפדיה</span></a></td>
+            </tr>
+            <tr data-place-row="talnoe" data-label="right" data-lat="48.8862861" data-lon="30.7027056">
+              <td class="c-pname"><span class="l-ru">Тальное</span><span class="l-en">Talnoe</span><span class="l-he">טלנואה</span></td>
+              <td><span class="l-ru">Тальне</span><span class="l-en">Talne</span><span class="l-he">טלנה</span><br><small><span class="l-ru">Звенигородский район, Черкасская обл.</span><span class="l-en">Zvenyhorodka raion, Cherkasy oblast</span><span class="l-he">מחוז זבניגורודקה, מחוז צ'רקסי</span></small></td>
+              <td class="c-coord">48.8863, 30.7027</td>
+              <td class="c-dist">32 <span class="l-ru">км</span><span class="l-en">km</span><span class="l-he">ק״מ</span></td>
+              <td><span class="l-ru">Перепись 1897 года; карандашная помета на сказке 1858 года.</span><span class="l-en">The census of 1897; a pencil note on the tale of 1858.</span><span class="l-he">מפקד 1897; הערת עיפרון בסיפור הרביזיה של 1858.</span></td>
+              <td><a href="https://uk.wikipedia.org/wiki/Тальне" target="_blank" rel="noopener"><span class="l-ru">Википедия</span><span class="l-en">Wikipedia</span><span class="l-he">ויקיפדיה</span></a></td>
+            </tr>
+            <tr data-place-row="uman" data-label="right" data-lat="48.75" data-lon="30.21944">
+              <td class="c-pname"><span class="l-ru">Умань</span><span class="l-en">Uman</span><span class="l-he">אומן</span></td>
+              <td><span class="l-ru">Умань</span><span class="l-en">Uman</span><span class="l-he">אומן</span><br><small><span class="l-ru">Уманский район, Черкасская обл.</span><span class="l-en">Uman raion, Cherkasy oblast</span><span class="l-he">מחוז אומן, מחוז צ'רקסי</span></small></td>
+              <td class="c-coord">48.7500, 30.2194</td>
+              <td class="c-dist">40 <span class="l-ru">км</span><span class="l-en">km</span><span class="l-he">ק״מ</span></td>
+              <td><span class="l-ru">Уездный город. 1874 год — купец Лейба Корецъ; 1875 год — опись домов.</span><span class="l-en">The uezd town. 1874: the merchant Leyba Korets; 1875: the house list.</span><span class="l-he">עיר המחוז. 1874: הסוחר לייבה קורץ; 1875: רשימת הבתים.</span></td>
+              <td><a href="https://uk.wikipedia.org/wiki/Умань" target="_blank" rel="noopener"><span class="l-ru">Википедия</span><span class="l-en">Wikipedia</span><span class="l-he">ויקיפדיה</span></a></td>
+            </tr>
+            <tr data-place-row="dobra" data-label="left" data-lat="48.96306" data-lon="30.1325">
+              <td class="c-pname"><span class="l-ru">Добра (Доброе)</span><span class="l-en">Dobra (Dobroe)</span><span class="l-he">דוברה</span></td>
+              <td><span class="l-ru">Добра</span><span class="l-en">Dobra</span><span class="l-he">דוברה</span><br><small><span class="l-ru">Маньковская громада, Уманский район, Черкасская обл.</span><span class="l-en">Mankivka hromada, Uman raion, Cherkasy oblast</span><span class="l-he">קהילת מנקובקה, מחוז אומן, מחוז צ'רקסי</span></small></td>
+              <td class="c-coord">48.9631, 30.1325</td>
+              <td class="c-dist">24 <span class="l-ru">км</span><span class="l-en">km</span><span class="l-he">ק״מ</span></td>
+              <td><span class="l-ru">Верхняцкая волость (1905); в справочнике 1886 года под названием «Доброе» стоит в Лещиновской, она же Верхняцкая волость. Село определено по этим двум описаниям, документ 1897 года пишет только «с. Доброй».</span><span class="l-en">Verkhnyachka volost (1905); the 1886 gazetteer lists «Dobroe» in Leshchinovka volost, also called Verkhnyachka. The village is identified from these two descriptions; the 1897 document says only «s. Dobroy».</span><span class="l-he">פלך ורחניצ'קה (1905); במדריך משנת 1886 «דוברה» מופיעה בפלך לשצ'ינובקה, הנקרא גם ורחניצ'קה. הכפר זוהה לפי שני התיאורים; מסמך 1897 כותב רק «בכפר דוברוי».</span></td>
+              <td><a href="https://uk.wikipedia.org/wiki/Добра_(Україна)" target="_blank" rel="noopener"><span class="l-ru">Википедия</span><span class="l-en">Wikipedia</span><span class="l-he">ויקיפדיה</span></a></td>
+            </tr>
+            <tr data-place-row="mankovka" data-label="right" data-lat="48.96167" data-lon="30.34194">
+              <td class="c-pname"><span class="l-ru">Маньковка</span><span class="l-en">Mankovka</span><span class="l-he">מנקובקה</span></td>
+              <td><span class="l-ru">Маньковка</span><span class="l-en">Mankivka</span><span class="l-he">מנקיבקה</span><br><small><span class="l-ru">Уманский район, Черкасская обл.</span><span class="l-en">Uman raion, Cherkasy oblast</span><span class="l-he">מחוז אומן, מחוז צ'רקסי</span></small></td>
+              <td class="c-coord">48.9617, 30.3419</td>
+              <td class="c-dist">15 <span class="l-ru">км</span><span class="l-en">km</span><span class="l-he">ק״מ</span></td>
+              <td><span class="l-ru">1882 год: Срул Лейбович Корецкий. Есть и Малая Маньковка; принята Маньковка по названию.</span><span class="l-en">1882: Srul Leybovich Koretskiy. There is also Mala Mankivka; Mankivka is taken by name.</span><span class="l-he">1882: סרול לייבוביץ' קורצקי. קיימת גם מנקיבקה הקטנה; נבחרה מנקיבקה לפי השם.</span></td>
+              <td><a href="https://uk.wikipedia.org/wiki/Маньківка_(селище)" target="_blank" rel="noopener"><span class="l-ru">Википедия</span><span class="l-en">Wikipedia</span><span class="l-he">ויקיפדיה</span></a></td>
+            </tr>
+            <tr data-place-row="oksanina" data-label="right" data-lat="48.69139" data-lon="30.5475">
+              <td class="c-pname"><span class="l-ru">Оксанина</span><span class="l-en">Oksanina</span><span class="l-he">אוקסנינה</span></td>
+              <td><span class="l-ru">Оксанина</span><span class="l-en">Oksanyna</span><span class="l-he">אוקסנינה</span><br><small><span class="l-ru">Бабанская громада, Уманский район, Черкасская обл.</span><span class="l-en">Baba hromada, Uman raion, Cherkasy oblast</span><span class="l-he">קהילת באבה, מחוז אומן, מחוז צ'רקסי</span></small></td>
+              <td class="c-coord">48.6914, 30.5475</td>
+              <td class="c-dist">46 <span class="l-ru">км</span><span class="l-en">km</span><span class="l-he">ק״מ</span></td>
+              <td><span class="l-ru">1882 год: Мошко Пинкасович Корец.</span><span class="l-en">1882: Moshko Pinkasovich Korets.</span><span class="l-he">1882: משקו פינקסוביץ' קורץ.</span></td>
+              <td><a href="https://uk.wikipedia.org/wiki/Оксанина" target="_blank" rel="noopener"><span class="l-ru">Википедия</span><span class="l-en">Wikipedia</span><span class="l-he">ויקיפדיה</span></a></td>
+            </tr>
+            <tr data-place-row="kosenovka" data-label="right" data-lat="48.83333" data-lon="30.4325">
+              <td class="c-pname"><span class="l-ru">Косеновка</span><span class="l-en">Kosenovka</span><span class="l-he">קוסנובקה</span></td>
+              <td><span class="l-ru">Косенівка</span><span class="l-en">Kosenivka</span><span class="l-he">קוסניבקה</span><br><small><span class="l-ru">Дмитрушковская громада, Уманский район, Черкасская обл.</span><span class="l-en">Dmytrushky hromada, Uman raion, Cherkasy oblast</span><span class="l-he">קהילת דמיטרושקי, מחוז אומן, מחוז צ'רקסי</span></small></td>
+              <td class="c-coord">48.8333, 30.4325</td>
+              <td class="c-dist">29 <span class="l-ru">км</span><span class="l-en">km</span><span class="l-he">ק״מ</span></td>
+              <td><span class="l-ru">1882 год: Шлёма Мене[?] Корецкий, «выбыл с семьёй».</span><span class="l-en">1882: Shlyoma Mene[?] Koretskiy, «left with his family».</span><span class="l-he">1882: שלומה מנה[?] קורצקי, «עזב עם משפחתו».</span></td>
+              <td><a href="https://uk.wikipedia.org/wiki/Косенівка" target="_blank" rel="noopener"><span class="l-ru">Википедия</span><span class="l-en">Wikipedia</span><span class="l-he">ויקיפדיה</span></a></td>
+            </tr>
+            <tr data-place-row="lysyanka" data-label="right" data-lat="49.25694" data-lon="30.82333">
+              <td class="c-pname"><span class="l-ru">Лысянка</span><span class="l-en">Lysyanka</span><span class="l-he">ליסיאנקה</span></td>
+              <td><span class="l-ru">Лисянка</span><span class="l-en">Lysianka</span><span class="l-he">ליסיאנקה</span><br><small><span class="l-ru">Звенигородский район, Черкасская обл.</span><span class="l-en">Zvenyhorodka raion, Cherkasy oblast</span><span class="l-he">מחוז זבניגורודקה, מחוז צ'רקסי</span></small></td>
+              <td class="c-coord">49.2569, 30.8233</td>
+              <td class="c-dist">36 <span class="l-ru">км</span><span class="l-en">km</span><span class="l-he">ק״מ</span></td>
+              <td><span class="l-ru">В документе 1882 года «м. Лысянка» без уезда; принята Лисянка Черкасской области.</span><span class="l-en">The 1882 document says «m. Lysyanka» without the uezd; Lysianka of Cherkasy oblast is taken.</span><span class="l-he">במסמך 1882 «עיירת ליסיאנקה» בלי נפה; נבחרה ליסיאנקה שבמחוז צ'רקסי.</span></td>
+              <td><a href="https://uk.wikipedia.org/wiki/Лисянка_(селище)" target="_blank" rel="noopener"><span class="l-ru">Википедия</span><span class="l-en">Wikipedia</span><span class="l-he">ויקיפדיה</span></a></td>
+            </tr>
+            <tr data-place-row="sokolovka">
+              <td class="c-pname"><span class="l-ru">Соколовка</span><span class="l-en">Sokolovka</span><span class="l-he">סוקולובקה</span></td>
+              <td><span class="l-ru">Соколивка</span><span class="l-en">Sokolivka</span><span class="l-he">סוקוליבקה</span><br><small><span class="l-ru">Жашковская громада, Уманский район, Черкасская обл.</span><span class="l-en">Zhashkiv hromada, Uman raion, Cherkasy oblast</span><span class="l-he">קהילת ז'שקיב, מחוז אומן, מחוז צ'רקסי</span></small></td>
+              <td class="c-coord">49.0292, 30.1272</td>
+              <td class="c-dist">21 <span class="l-ru">км</span><span class="l-en">km</span><span class="l-he">ק״מ</span></td>
+              <td><span class="l-ru">Только справка: местечко названо в заглавии дела 1812–13 годов вместе с Буками. Корецких там нет, на карту не нанесено.</span><span class="l-en">Reference only: named in the title of the 1812–13 file together with Buki. No Korets there; not on the map.</span><span class="l-he">לעיון בלבד: מוזכרת בכותרת התיק 1812–13 יחד עם בוקי. אין שם קורצים; לא על המפה.</span></td>
+              <td><a href="https://uk.wikipedia.org/wiki/Соколівка_(Уманський_район)" target="_blank" rel="noopener"><span class="l-ru">Википедия</span><span class="l-en">Wikipedia</span><span class="l-he">ויקיפדיה</span></a></td>
+            </tr>
+            <tr data-place-row="ladyzhinka">
+              <td class="c-pname"><span class="l-ru">Ладыжинка</span><span class="l-en">Ladyzhinka</span><span class="l-he">לדיז'ינקה</span></td>
+              <td><span class="l-ru">Ладыжинка</span><span class="l-en">Ladyzhynka</span><span class="l-he">לדיז'ינקה</span><br><small><span class="l-ru">Уманский район, Черкасская обл.</span><span class="l-en">Uman raion, Cherkasy oblast</span><span class="l-he">מחוז אומן, מחוז צ'רקסי</span></small></td>
+              <td class="c-coord">48.5422, 30.2381</td>
+              <td class="c-dist">62 <span class="l-ru">км</span><span class="l-en">km</span><span class="l-he">ק״מ</span></td>
+              <td><span class="l-ru">Только справка: в этом селе проведена перепись 1897 года по делу ДАКО 384-12-155, Корецких в нём нет. На карту не нанесено.</span><span class="l-en">Reference only: the 1897 census file DAKO 384-12-155 covers this village; no Korets in it. Not on the map.</span><span class="l-he">לעיון בלבד: מפקד 1897 בתיק DAKO 384-12-155 נערך בכפר זה; אין בו קורצים. לא על המפה.</span></td>
+              <td><a href="https://uk.wikipedia.org/wiki/Ладижинка" target="_blank" rel="noopener"><span class="l-ru">Википедия</span><span class="l-en">Wikipedia</span><span class="l-he">ויקיפדיה</span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><span class="l-ru">Хижная, 1882 год, — Хижня Хижнянской волости: село на реке Тива, центр волости, около 10 км к западу от Бук. Доброе Лещиновской волости из переписи 1882 года, скорее всего, то же село, что Добра Верхняцкой волости: Лещиновская волость называется и Верхняцкой.</span><span class="l-en">Khizhnaya of 1882 is Khyzhnia of Khizhnaya volost: a village on the river Tyva, the volost centre, about 10 km west of Buki. The Dobroe of Leshchinovka volost in the census of 1882 is most likely the same village as Dobra of Verkhnyachka volost: Leshchinovka volost is also called Verkhnyachka.</span><span class="l-he">חיז'נה של 1882 היא חיז'ניה שבפלך חיז'נה: כפר על נהר טיבה, מרכז הפלך, כ־10 ק״מ מערבית לבוקי. דוברה של פלך לשצ'ינובקה במפקד 1882 היא ככל הנראה אותו כפר כמו דוברה של פלך ורחניצ'קה: פלך לשצ'ינובקה נקרא גם ורחניצ'קה.</span></p>
+    </main>
+    <footer>
+      <p><span class="l-ru">Кураторский рассказ. Мастер-дерево остаётся на MyHeritage. На сайт попадает только то, что отобрано и сверено с источником.</span><span class="l-en">A curated account. The master tree stays on MyHeritage. Only what has been selected and checked against a source goes on the site.</span><span class="l-he">גרסה ערוכה. עץ האב נשאר ב־MyHeritage. לאתר עולה רק מה שנבחר והושווה למקור.</span></p>
+    </footer>
+  </div>
+  <script src="../site-lang.js"></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var mapEl = document.getElementById("map");
+    var fail = document.getElementById("map-fail");
+    if (typeof L === "undefined") { mapEl.hidden = true; fail.classList.remove("geo-hide"); return; }
+
+    var root = document.documentElement;
+    function lang() { return root.lang === "en" || root.lang === "he" ? root.lang : "ru"; }
+    function txt(el) { var s = el.querySelector(".l-" + lang()); return ((s || el).textContent || "").trim(); }
+
+    var places = {};
+    Array.prototype.forEach.call(document.querySelectorAll("#places-table tr[data-lat]"), function (tr) {
+      places[tr.getAttribute("data-place-row")] = {
+        ll: [parseFloat(tr.getAttribute("data-lat")), parseFloat(tr.getAttribute("data-lon"))],
+        cell: tr.querySelector(".c-pname"),
+        dir: tr.getAttribute("data-label") || "right"
+      };
+    });
+    var events = Array.prototype.slice.call(document.querySelectorAll("tr[data-event]"));
+    var moves = Array.prototype.slice.call(document.querySelectorAll("tr[data-move]"));
+
+    var map = L.map(mapEl, { scrollWheelZoom: false, zoomSnap: 0.25, zoomDelta: 0.5 });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 15,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+    var bounds = [];
+    Object.keys(places).forEach(function (k) { bounds.push(places[k].ll); });
+    map.fitBounds(bounds, { paddingTopLeft: [50, 60], paddingBottomRight: [50, 60], maxZoom: 13 });
+    var layer = L.layerGroup().addTo(map);
+
+    var fSure = document.getElementById("f-sure");
+    var fDoubt = document.getElementById("f-doubt");
+    var fYear = document.getElementById("f-year");
+    var fOut = document.getElementById("f-year-out");
+
+    function visible(tr) {
+      var g = tr.getAttribute("data-group");
+      if (g === "sure" && !fSure.checked) return false;
+      if (g === "doubt" && !fDoubt.checked) return false;
+      return parseInt(tr.getAttribute("data-year"), 10) <= parseInt(fYear.value, 10);
+    }
+
+    function popupFor(key) {
+      var ul = document.createElement("ul");
+      ul.className = "geo-pop";
+      var head = document.createElement("li");
+      var b = document.createElement("strong");
+      b.innerHTML = places[key].cell.innerHTML;
+      head.appendChild(b);
+      ul.appendChild(head);
+      events.forEach(function (tr) {
+        if (tr.getAttribute("data-place") !== key || !visible(tr)) return;
+        var li = document.createElement("li");
+        if (tr.getAttribute("data-group") === "doubt") li.className = "d";
+        var y = document.createElement("strong");
+        y.innerHTML = tr.querySelector(".c-year").innerHTML;
+        li.appendChild(y);
+        li.appendChild(document.createTextNode(": "));
+        var w = document.createElement("span");
+        w.innerHTML = tr.querySelector(".c-who").innerHTML;
+        li.appendChild(w);
+        if (tr.getAttribute("data-group") === "doubt") {
+          var why = document.createElement("div");
+          why.className = "d";
+          why.innerHTML = tr.querySelector(".c-why").innerHTML;
+          li.appendChild(why);
+        }
+        var a = document.createElement("a");
+        a.href = "#" + tr.id;
+        a.innerHTML = '<span class="l-ru">к строке</span><span class="l-en">to the row</span><span class="l-he">לשורה</span>';
+        li.appendChild(document.createTextNode(" "));
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+
+    function yearText(tr) {
+      var t = txt(tr.querySelector(".c-year"));
+      var m = t.match(/(?:до |before |לפני )?\d{4}(?:–\d{4})?/);
+      return m ? m[0] : t;
+    }
+
+    function placeLabel(key) {
+      var seen = {}, list = [];
+      events.filter(function (tr) { return tr.getAttribute("data-place") === key && visible(tr); })
+        .sort(function (x, y) { return parseInt(x.getAttribute("data-year"), 10) - parseInt(y.getAttribute("data-year"), 10); })
+        .forEach(function (tr) { var y = yearText(tr); if (!seen[y]) { seen[y] = 1; list.push(y); } });
+      var box = document.createElement("div");
+      var n = document.createElement("div");
+      n.className = "n";
+      n.textContent = txt(places[key].cell);
+      box.appendChild(n);
+      var y = document.createElement("div");
+      y.className = "y";
+      y.textContent = list.join(", ");
+      box.appendChild(y);
+      return box;
+    }
+
+    function moveLabel(a, b, tr, cls) {
+      var t = parseFloat(tr.getAttribute("data-lt") || "0.5");
+      var lo = (tr.getAttribute("data-lo") || "0,0").split(",");
+      var span = document.createElement("span");
+      span.style.marginLeft = lo[0] + "px";
+      span.style.marginTop = lo[1] + "px";
+      span.textContent = txt(tr.querySelector(".c-year"));
+      var wrap = document.createElement("div");
+      wrap.appendChild(span);
+      return L.marker([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], {
+        interactive: false, keyboard: false,
+        icon: L.divIcon({ className: "geo-mv " + cls, iconSize: [0, 0], html: wrap.innerHTML })
+      });
+    }
+
+    function arrow(a, b, cls) {
+      var t = 0.78;
+      var lat = a[0] + (b[0] - a[0]) * t, lon = a[1] + (b[1] - a[1]) * t;
+      var ang = Math.atan2(b[0] - a[0], (b[1] - a[1]) * Math.cos(a[0] * Math.PI / 180)) * 180 / Math.PI;
+      return L.marker([lat, lon], {
+        interactive: false, keyboard: false,
+        icon: L.divIcon({
+          className: "geo-arrow " + cls, iconSize: [14, 14], iconAnchor: [7, 7],
+          html: '<span style="display:inline-block;transform:rotate(' + (-ang) + 'deg)">&#9654;</span>'
+        })
+      });
+    }
+
+    function render() {
+      layer.clearLayers();
+      fOut.textContent = fYear.value;
+      moves.forEach(function (tr) {
+        if (!visible(tr)) return;
+        var a = places[tr.getAttribute("data-from")], b = places[tr.getAttribute("data-to")];
+        if (!a || !b) return;
+        var d = tr.getAttribute("data-group") === "doubt";
+        var line = L.polyline([a.ll, b.ll], d
+          ? { color: "#8a6a5a", weight: 2, dashArray: "6 8", opacity: 0.9 }
+          : { color: "#6e2a24", weight: 3, opacity: 0.9 });
+        line.bindPopup(function () {
+          var p = document.createElement("div");
+          p.className = "geo-pop";
+          p.innerHTML = tr.querySelector(".c-who").innerHTML;
+          return p;
+        });
+        line.addTo(layer);
+        if (!tr.hasAttribute("data-noyear")) moveLabel(a.ll, b.ll, tr, d ? "d" : "").addTo(layer);
+        arrow(a.ll, b.ll, d ? "d" : "").addTo(layer);
+      });
+      Object.keys(places).forEach(function (k) {
+        var sure = 0, doubt = 0;
+        events.forEach(function (tr) {
+          if (tr.getAttribute("data-place") !== k || !visible(tr)) return;
+          if (tr.getAttribute("data-group") === "sure") sure++; else doubt++;
+        });
+        if (!sure && !doubt) return;
+        var m;
+        if (sure) {
+          m = L.circleMarker(places[k].ll, { radius: 9, color: "#6e2a24", weight: 2, fillColor: "#6e2a24", fillOpacity: 0.85 });
+          if (doubt) L.circleMarker(places[k].ll, { radius: 14, color: "#6e2a24", weight: 2, dashArray: "3 4", fill: false, interactive: false }).addTo(layer);
+        } else {
+          m = L.circleMarker(places[k].ll, { radius: 9, color: "#6e2a24", weight: 2, dashArray: "3 3", fillColor: "#f7f1e6", fillOpacity: 0.95 });
+        }
+        m.bindPopup(function () { return popupFor(k); }, { maxWidth: 300, maxHeight: 260 });
+        var dir = places[k].dir;
+        var off = dir === "left" ? [-10, 0] : dir === "top" ? [0, -10] : dir === "bottom" ? [0, 10] : [10, -6];
+        m.bindTooltip(placeLabel(k), { permanent: true, direction: dir, offset: off, className: "geo-label " + dir });
+        m.addTo(layer);
+      });
+    }
+
+    [fSure, fDoubt, fYear].forEach(function (el) { el.addEventListener("input", render); });
+    new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ["lang"] });
+    render();
+  });
+  </script>
+</body>
+</html>

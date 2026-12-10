@@ -124,6 +124,8 @@ main table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
 main th, main td { text-align: left; vertical-align: top; padding: 0.45rem 0.7rem 0.45rem 0; border-bottom: 1px solid var(--line); }
 main th { color: var(--muted); font-weight: 620; font-size: 0.86rem; }
 main caption { caption-side: bottom; text-align: left; color: var(--muted); font-size: 0.92rem; padding-top: 0.45rem; }
+main th.sheet-title { text-align: center; color: var(--ink); font-weight: 600; font-size: 0.92rem; line-height: 1.35; border-bottom: none; padding: 0.2rem 0 0.6rem; }
+main th.sheet-title small { display: block; margin-top: 0.2rem; color: var(--muted); font-weight: 400; font-size: 0.85rem; }
 td.d1 { padding-left: 1.5rem; }
 td.d2 { padding-left: 3rem; }
 td.d3 { padding-left: 4.5rem; }
@@ -258,6 +260,8 @@ html[dir="rtl"] table { direction: ltr; }
 html[dir="rtl"] main th,
 html[dir="rtl"] main td,
 html[dir="rtl"] main caption { text-align: left; }
+html[dir="rtl"] main th.sheet-title { text-align: center; }
+main th.sheet-title.wide, html[dir="rtl"] main th.sheet-title.wide { text-align: left; }
 
 .name-anchor { scroll-margin-top: 4.5rem; }
 

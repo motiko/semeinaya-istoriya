@@ -34,6 +34,12 @@
   document.addEventListener("DOMContentLoaded", function () {
     var lang = document.documentElement.lang;
     apply(lang === "en" || lang === "he" ? lang : "ru");
+    var nav = document.querySelector("header nav");
+    var current = nav && nav.querySelector('a[aria-current="page"]');
+    if (current) {
+      var a = current.getBoundingClientRect(), box = nav.getBoundingClientRect();
+      nav.scrollLeft += a.left + a.width / 2 - (box.left + box.width / 2);
+    }
     document.querySelectorAll(".lang-switch button").forEach(function (button) {
       button.addEventListener("click", function () {
         apply(button.getAttribute("data-lang"));

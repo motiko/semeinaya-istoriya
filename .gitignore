@@ -5,3 +5,4 @@ Thumbs.db
 .vercel
 .env*
 Архив Уманского уезда/
+__pycache__/

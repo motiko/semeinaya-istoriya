@@ -302,3 +302,17 @@ html[dir="rtl"] .gen-tree { padding-left: 0; padding-right: 1.1rem; border-left:
 /* Персоны: рассказ, затем источники и обоснование */
 .story { font-size: 1.06rem; }
 h3.basis { margin: 1.1rem 0 0.35rem; font-size: 0.95rem; font-weight: 600; color: var(--muted); }
+
+/* Памятные даты */
+.date-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0; }
+.date-filter button { scroll-margin-top: 14rem; font: inherit; font-size: 0.95rem; min-height: 2.5rem; padding: 0.3rem 0.9rem; background: transparent; color: var(--muted); border: 1px solid var(--line); cursor: pointer; }
+.date-filter button[aria-pressed="true"] { color: var(--seal); border-color: var(--seal); }
+.date-filter button:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+#soon h2 { margin-top: 0.2rem; }
+.month h3 { margin: 1.8rem 0 0.3rem; font-size: 1.15rem; font-weight: 600; color: var(--seal); }
+ul.dates, html[dir="rtl"] ul.dates { list-style: none; margin: 0; padding: 0; }
+.dates li { display: grid; grid-template-columns: 8rem 1fr; gap: 0.2rem 1rem; margin: 0; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.dates li[hidden], .month[hidden] { display: none; }
+.dates p { margin: 0; }
+.dates .hd { font-weight: 620; }
+@media (max-width: 720px) { .dates li { grid-template-columns: 1fr; } }

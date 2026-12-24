@@ -84,9 +84,9 @@ ROWS = [
 CHECK = {(1902,11,15): (28,"2"), (1904,9,4): (8,"1"), (1911,5,12): (27,"8"), (1914,1,12): (27,"4"), (1938,3,21): (18,"6b"),
          (1888,2,9): (9,"6"), (1890,1,25): (16,"5"), (1892,12,20): (13,"4"), (1903,1,11): (25,"4"), (1894,10,2): (14,"1"), (1904,1,22): (18,"5")}
 DICT = '<a href="../eisurowicz/istochniki.html#ukazatel">%s</a>'
-BORIS = ("Вероятно, это старый стиль. За: " + DICT % "американский словарь" + " называет 6 декабря, ровно на 13 дней позже. Против: год в словаре другой, 1882.",
-         "Probably it is Old Style. For: an " + DICT % "American dictionary" + " gives 6 December, exactly 13 days later. Against: the dictionary has a different year, 1882.",
-         "סביר להניח שזה הלוח הישן. בעד: " + DICT % "לקסיקון אמריקני" + " נוקב ב־6 בדצמבר, בדיוק 13 ימים מאוחר יותר. נגד: השנה בלקסיקון אחרת, 1882.")
+BORIS = ("Вероятно, это старый стиль. За: " + DICT % "американский словарь" + " называет 6 декабря: это 23 ноября плюс 13 дней, поправка XX века. Против: для 1881 года верная поправка — 12 дней, а год в словаре другой, 1882.",
+         "Probably it is Old Style. For: an " + DICT % "American dictionary" + " gives 6 December: that is 23 November plus 13 days, the 20th-century correction. Against: for 1881 the right correction is 12 days, and the dictionary has a different year, 1882.",
+         "סביר להניח שזה הלוח הישן. בעד: " + DICT % "לקסיקון אמריקני" + " נוקב ב־6 בדצמבר: אלה 23 בנובמבר ועוד 13 ימים, התיקון של המאה ה־20. נגד: לשנת 1881 התיקון הנכון הוא 12 ימים, והשנה בלקסיקון אחרת, 1882.")
 
 RU = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
 EN = "January February March April May June July August September October November December".split()

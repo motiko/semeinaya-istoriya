@@ -28,7 +28,7 @@ ROWS = [
  ("s", EI, (1909,8,28), "os", EP+"lipman", ("Липман Эйсурович","Lipman Eisurovich","ליפמן אייסורוביץ׳"), ("умер в Севастополе","died in Sevastopol","נפטר בסבסטופול"), ("семейный список","family list","רשימה משפחתית"), E+"dokumenty/semeinyi-spisok-1909-sevastopol.html"),
  ("e", EI, (1905,7,17), "os", EP+"iosif", ("Иосиф Эйсурович","Iosif Eisurovich","יוסף אייסורוביץ׳"), ("арестован за пропаганду среди солдат и матросов Кронштадта","arrested for propaganda among the soldiers and sailors of Kronstadt","נעצר בשל תעמולה בקרב חיילי קרונשטט ומלחיה"), ("«Красная летопись»","“Krasnaya Letopis”","«קרסנאיה לטופיס»"), E+"istochniki.html#letopis-1925"),
  ("s", EI, (1906,1,2), "os", EP+"iosif", ("Иосиф Эйсурович","Iosif Eisurovich","יוסף אייסורוביץ׳"), ("умер в Петербурге, ему был 21 год","died in Petersburg, aged 21","נפטר בפטרבורג, בן 21"), METR, E+"istochniki.html#smert-iosifa"),
- ("r", EI, (1881,11,23), "?", EP+"boris", ("Борис Эйсурович","Boris Eisurovich","בוריס אייסורוביץ׳"), ("родился","was born","נולד"), ("прошение о натурализации","naturalization petition","בקשת ההתאזרחות"), E+"dokumenty/naturalizatsiya-1940-1941.html"),
+ ("r", EI, (1881,11,23), "os", EP+"boris", ("Борис Эйсурович","Boris Eisurovich","בוריס אייסורוביץ׳"), ("родился","was born","נולד"), ("матрикул Бернского университета","Bern University register","ספר הרישום של אוניברסיטת ברן"), E+"dokumenty/matrikul-bern-1904.html"),
  ("s", EI, (1953,5,24), "ns", EP+"boris", ("Борис Эйсурович","Boris Eisurovich","בוריס אייסורוביץ׳"), ("умер в Нью-Йорке","died in New York","נפטר בניו יורק"), ("бюллетень ORT","ORT bulletin","ביטאון אורט"), E+"dokumenty/ort-1953.html"),
  ("r", EI, (1902,11,15), "os", EP+"genrieta", ("Генриэта, дочь Михаила","Genrieta, daughter of Mikhail","הנריאטה, בת מיכאיל"), ("родилась в Симферополе","was born in Simferopol","נולדה בסימפרופול"), METR, E+"dokumenty/metrika-1902-simferopol.html"),
  ("r", EI, (1904,9,4), "os", EP+"lev", ("Лев, сын Михаила","Lev, son of Mikhail","לב, בנו של מיכאיל"), ("родился в Симферополе","was born in Simferopol","נולד בסימפרופול"), METR, E+"dokumenty/metrika-1904-simferopol-lev.html"),
@@ -84,9 +84,9 @@ ROWS = [
 CHECK = {(1902,11,15): (28,"2"), (1904,9,4): (8,"1"), (1911,5,12): (27,"8"), (1914,1,12): (27,"4"), (1938,3,21): (18,"6b"),
          (1888,2,9): (9,"6"), (1890,1,25): (16,"5"), (1892,12,20): (13,"4"), (1903,1,11): (25,"4"), (1894,10,2): (14,"1"), (1904,1,22): (18,"5")}
 DICT = '<a href="../eisurowicz/istochniki.html#ukazatel">%s</a>'
-BORIS = ("Вероятно, это старый стиль. За: " + DICT % "американский словарь" + " называет 6 декабря: это 23 ноября плюс 13 дней, поправка XX века. Против: для 1881 года верная поправка — 12 дней, а год в словаре другой, 1882.",
-         "Probably it is Old Style. For: an " + DICT % "American dictionary" + " gives 6 December: that is 23 November plus 13 days, the 20th-century correction. Against: for 1881 the right correction is 12 days, and the dictionary has a different year, 1882.",
-         "סביר להניח שזה הלוח הישן. בעד: " + DICT % "לקסיקון אמריקני" + " נוקב ב־6 בדצמבר: אלה 23 בנובמבר ועוד 13 ימים, התיקון של המאה ה־20. נגד: לשנת 1881 התיקון הנכון הוא 12 ימים, והשנה בלקסיקון אחרת, 1882.")
+BORIS = ("Видимо, это старый стиль: 23 ноября записано уже в Берне в 1904 году, по российским бумагам, а " + DICT % "американский словарь" + " называет 6 декабря, то есть 23 ноября плюс 13 дней. Против: год в словаре другой, 1882. Если стиль новый — 1 кислева.",
+         "Apparently this is Old Style: 23 November is already written in Bern in 1904, from Russian papers, and an " + DICT % "American dictionary" + " gives 6 December, that is, 23 November plus 13 days. Against: the dictionary has a different year, 1882. If New Style: 1 Kislev.",
+         "כנראה זהו הלוח הישן: 23 בנובמבר נרשם כבר בברן ב־1904, לפי מסמכים רוסיים, ו" + DICT % "לקסיקון אמריקני" + " נוקב ב־6 בדצמבר, כלומר 23 בנובמבר ועוד 13 ימים. נגד: השנה בלקסיקון אחרת, 1882. אם זה הלוח החדש: א׳ בכסלו.")
 
 RU = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
 EN = "January February March April May June July August September October November December".split()
@@ -158,9 +158,11 @@ def row(r):
     if style == "?":
         alt = hdate(*hebrew(rd_of(ymd) + shift(ymd))[:2])
         note = '<p class="person-meta">' + spans((
-            f"По новому или старому стилю дан день, источник не говорит. Если по старому — {alt[0]}." + (" " + BORIS[0] if href.endswith("#boris") else ""),
-            f"The source does not say whether the day is New or Old Style. If Old Style: {alt[1]}." + (" " + BORIS[1] if href.endswith("#boris") else ""),
-            f"המקור אינו מציין אם היום לפי הלוח החדש או הישן. אם לפי הישן: {alt[2]}." + (" " + BORIS[2] if href.endswith("#boris") else ""))) + "</p>"
+            f"По новому или старому стилю дан день, источник не говорит. Если по старому — {alt[0]}.",
+            f"The source does not say whether the day is New or Old Style. If Old Style: {alt[1]}.",
+            f"המקור אינו מציין אם היום לפי הלוח החדש או הישן. אם לפי הישן: {alt[2]}.")) + "</p>"
+    if ymd == (1881, 11, 23):
+        note = '<p class="person-meta">' + spans(BORIS) + "</p>"
     ext = ' target="_blank" rel="noopener"' if shref.startswith("http") else ""
     c = civil(ymd, style)
     line = spans(tuple(f'<a href="{href}">{n.rstrip(",")}</a>{"," if n.endswith(",") else ""} {t if (n.endswith(",") or t.startswith(("и ", "and ", "ו")) or kind == "b") else "— " + t}' for n, t in zip(name, text)))

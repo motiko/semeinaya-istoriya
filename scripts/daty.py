@@ -69,6 +69,16 @@ ROWS = [
  ("s", BOTH, (1984,2,19), "ns", KP+"moisey", ("Моисей Корец","Moisey Korets","מויסיי קורץ"), ("умер в Москве","died in Moscow","נפטר במוסקבה"), LIFE, MK+"pages/%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C.html"),
  ("e", KO, (1852,2,27), "os", KP+"gershko", ("Гершко Корец","Gershko Korets","גרשקו קורץ"), ("и его семья перечислены из мещан в купцы","and his family were moved from townspeople to merchants","ומשפחתו הועברו ממעמד העירונים למעמד הסוחרים"), ("указ","decree","צו"), "../documents/ukaz-1852.html"),
  ("r", KO, (1866,6,1), "os", KP+"itsko-leyba", ("Ицко, вероятно, сын Лейбы и Кейлы,","Itsko, probably a son of Leyba and Keila,","איצקו, סביר להניח בנם של לייבה וקיילה,"), ("родился в Умани","was born in Uman","נולד באומן"), METR, KP+"itsko-leyba"),
+ ("r", KO, (1859, 2, 21), "os", KP+"avrum-yankel", ("Аврум-Лейб, сын Янкеля","Avrum-Leyb, son of Yankel","אברום־לייב, בנו של יענקל"), ("родился в Соколовке","was born in Sokolovka","נולד בסוקולובקה"), METR, KP+"avrum-yankel"),
+ ("r", KO, (1859, 11, 10), "os", KP+"dobresh", ("Добреш, дочь Элюкима","Dobresh, daughter of Elyukim","דוברש, בתו של אליוקים"), ("родилась в Соколовке","was born in Sokolovka","נולדה בסוקולובקה"), METR, KP+"dobresh"),
+ ("s", KO, (1845, 7, 26), "os", KP+"pesya-rivka", ("Песя-Ривка, дочь Лейбы","Pesya-Rivka, daughter of Leyba","פסיה־ריבקה, בתו של לייבה"), ("умерла в Умани, полутора лет","died in Uman, aged a year and a half","נפטרה באומן, בת שנה וחצי"), METR, KP+"pesya-rivka"),
+ ("r", KO, (1880, 2, 14), "os", KP+"yankel-srul", ("Янкель, сын Сруля","Yankel, son of Srul","יענקל, בנו של סרול"), ("родился в Маньковке","was born in Mankovka","נולד במנקובקה"), METR, KP+"yankel-srul"),
+ ("r", KO, (1885, 1, 16), "os", KP+"mikhail-yankel", ("Михаил, сын Янкеля","Mikhail, son of Yankel","מיכאיל, בנו של יענקל"), ("родился в Умани","was born in Uman","נולד באומן"), METR, KP+"mikhail-yankel"),
+ ("r", KO, (1898, 12, 5), "os", KP+"duvid-leyba", ("Иосиф, сын Дувида","Iosif, son of Duvid","יוסף, בנו של דוד"), ("родился в Умани","was born in Uman","נולד באומן"), METR, KP+"duvid-leyba"),
+ ("s", KO, (1900, 3, 22), "os", KP+"sura", ("Сура Немировская, сестра Гитли","Sura Nemirovskaya, sister of Gitlya","סורה נמירובסקיה, אחותה של גיטלה"), ("умерла в Одессе","died in Odessa","נפטרה באודסה"), METR, KP+"sura"),
+ ("r", KO, (1900, 10, 29), "os", KP+"duvid-leyba", ("Григорий, сын Дувида","Grigory, son of Duvid","גרגורי, בנו של דוד"), ("родился в Одессе","was born in Odessa","נולד באודסה"), METR, KP+"duvid-leyba"),
+ ("r", KO, (1903, 1, 27), "os", KP+"duvid-leyba", ("Любовь, дочь Дувида","Lyubov, daughter of Duvid","ליובוב, בתו של דוד"), ("родилась в Одессе","was born in Odessa","נולדה באודסה"), METR, KP+"duvid-leyba"),
+ ("r", KO, (1914, 1, 23), "os", KP+"noyakh", ("Добрыш, дочь Нояха","Dobrysh, daughter of Noyakh","דובריש, בתו של נוח"), ("родилась в Умани","was born in Uman","נולדה באומן"), METR, KP+"noyakh"),
  ("r", KO, (1909,1,9), "?", KP+"isaak", ("Исаак, сын Нехемии","Isaac, son of Nekhemia","איסאק, בנו של נחמיה"), ("родился в Буках","was born in Buki","נולד בבוקי"), TREE, K+"vetvi/drugie.html#liniya-gershko"),
  ("s", KO, (1996,7,11), "ns", KP+"isaak", ("Исаак, сын Нехемии","Isaac, son of Nekhemia","איסאק, בנו של נחמיה"), ("умер во Львове","died in Lvov","נפטר בלבוב"), TREE, K+"vetvi/drugie.html#liniya-gershko"),
  ("r", KO, (1915,6,17), "?", KP+"anna", ("Анна, дочь Нехемии","Anna, daughter of Nekhemia","אנה, בתו של נחמיה"), ("родилась в Буках","was born in Buki","נולדה בבוקי"), TREE, K+"vetvi/drugie.html#liniya-gershko"),
@@ -81,7 +91,7 @@ ROWS = [
  ("b", FL, (1904,1,22), "os", F+"hiena", ("Хиена Флейтман","Khiena Fleitman","חיינה פלייטמן"), ("и Давид Фролов поженились в Петербурге","and David Frolov were married in Petersburg","ודוד פרולוב נישאו בפטרבורג"), METR, F+"hiena"),
 ]
 # Еврейские даты, записанные в самих документах: (день, месяц от тишрея)
-CHECK = {(1902,11,15): (28,"2"), (1904,9,4): (8,"1"), (1911,5,12): (27,"8"), (1914,1,12): (27,"4"), (1938,3,21): (18,"6b"),
+CHECK = {(1900,3,22): (5,"7"), (1902,11,15): (28,"2"), (1904,9,4): (8,"1"), (1911,5,12): (27,"8"), (1914,1,12): (27,"4"), (1938,3,21): (18,"6b"),
          (1888,2,9): (9,"6"), (1890,1,25): (16,"5"), (1892,12,20): (13,"4"), (1903,1,11): (25,"4"), (1894,10,2): (14,"1"), (1904,1,22): (18,"5")}
 DICT = '<a href="../eisurowicz/istochniki.html#ukazatel">%s</a>'
 BORIS = ("Видимо, это старый стиль: 23 ноября записано уже в Берне в 1904 году, по российским бумагам, а " + DICT % "американский словарь" + " называет 6 декабря, то есть 23 ноября плюс 13 дней. Против: год в словаре другой, 1882. Если стиль новый — 1 кислева.",

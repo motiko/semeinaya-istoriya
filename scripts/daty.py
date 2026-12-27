@@ -22,6 +22,8 @@ PLATE = ("плита", "memorial plaque", "לוח הזיכרון")
 LIFE = ("«Жизнь»", "“Life”", "«חיים»")
 STONE = ("плита", "gravestone", "מצבה")
 EI, KO, FL, DR = "eisurovich", "korets", "fleitman", "dreiden"
+TZ, SA, GE = "tsitsevich", "sabgir", "gelman"
+LORE = ("семейное предание", "family tradition", "מסורת משפחתית")
 BOTH = EI + " " + KO
 
 # вид, семьи, (год, месяц, день), стиль, адрес человека, имя, текст, источник, адрес источника
@@ -103,11 +105,19 @@ ROWS = [
  ("r", DR, (1930,6,5), "ns", "../dreiden/persony.html#vladimir", ("Владимир Дрейден","Vladimir Dreiden","ולדימיר דריידן"), ("родился в Ленинграде","was born in Leningrad","נולד בלנינגרד"), STONE, "https://gravlov.com/person/94529"),
  ("s", DR, (2005,2,16), "ns", "../dreiden/persony.html#vladimir", ("Владимир Дрейден","Vladimir Dreiden","ולדימיר דריידן"), ("умер в Петербурге","died in Petersburg","נפטר בפטרבורג"), STONE, "https://gravlov.com/person/94529"),
  ("r", DR, (1941,9,14), "ns", "../dreiden/persony.html#sergey", ("Сергей Дрейден","Sergey Dreiden","סרגיי דריידן"), ("родился в Новосибирске","was born in Novosibirsk","נולד בנובוסיבירסק"), ("карточка","entry","כרטיס"), "../dreiden/persony.html#sergey"),
+ ("r", TZ, (1926,4,23), "ns", "../tsitsevich/persony.html#anna", ("Анна Цицевич","Anna Tsitsevich","אנה ציצביץ׳"), ("родилась","was born","נולדה"), LORE, "../tsitsevich/persony.html#anna-2"),
+ ("s", TZ, (1974,8,22), "ns", "../tsitsevich/persony.html#anna", ("Анна Цицевич","Anna Tsitsevich","אנה ציצביץ׳"), ("умерла в Уфе","died in Ufa","נפטרה באופה"), LORE, "../tsitsevich/persony.html#anna-2"),
+ ("r", TZ + " " + GE, (1929,4,26), "ns", "../tsitsevich/persony.html#lidiya", ("Лидия Гельман, урождённая Цицевич","Lidia Gelman, née Tsitsevich","לידיה גלמן, לבית ציצביץ׳"), ("родилась в Витебске","was born in Vitebsk","נולדה בוויטבסק"), LORE, "../tsitsevich/persony.html#lidiya-3"),
+ ("s", TZ + " " + GE, (2024,5,28), "ns", "../tsitsevich/persony.html#lidiya", ("Лидия Гельман, урождённая Цицевич","Lidia Gelman, née Tsitsevich","לידיה גלמן, לבית ציצביץ׳"), ("умерла в Израиле","died in Israel","נפטרה בישראל"), LORE, "../tsitsevich/persony.html#lidiya-3"),
+ ("s", SA, (1942,11,5), "ns", "../sabgir/persony.html#motke", ("Мотке (Макс) Сабгир","Motke (Max) Sabgir","מוטקה (מקס) סבגיר"), ("погиб на войне у хутора Репище","was killed in the war near Repishche","נהרג במלחמה ליד רפישצ׳ה"), ("извещение","notice of death","הודעה"), "../sabgir/istochniki.html#motke-doc"),
+ ("s", SA, (1944,7,14), "ns", "../sabgir/persony.html#naum", ("Наум Сабгир","Naum Sabgir","נחום סבגיר"), ("погиб на войне в Литве","was killed in the war in Lithuania","נהרג במלחמה בליטא"), ("военные документы","war records","מסמכי מלחמה"), "../sabgir/istochniki.html#naum-doc"),
+ ("r", GE, (1925,8,25), "ns", "../gelman/persony.html#anatoliy", ("Анатолий (Кальман) Гельман","Anatoly (Kalman) Gelman","אנטולי (קלמן) גלמן"), ("родился в Умани","was born in Uman","נולד באומן"), LORE, "../gelman/persony.html#anatoliy-1"),
+ ("s", GE, (2015,10,16), "ns", "../gelman/persony.html#anatoliy", ("Анатолий (Кальман) Гельман","Anatoly (Kalman) Gelman","אנטולי (קלמן) גלמן"), ("умер в Израиле","died in Israel","נפטר בישראל"), LORE, "../gelman/persony.html#anatoliy-1"),
 ]
 # Еврейские даты, записанные в самих документах: (день, месяц от тишрея)
 CHECK = {(1919,6,15): (17,"9"), (1900,3,22): (5,"7"), (1902,11,15): (28,"2"), (1904,9,4): (8,"1"), (1911,5,12): (27,"8"), (1914,1,12): (27,"4"), (1938,3,21): (18,"6b"),
          (1888,2,9): (9,"6"), (1890,1,25): (16,"5"), (1892,12,20): (13,"4"), (1903,1,11): (25,"4"), (1894,10,2): (14,"1"), (1904,1,22): (18,"5"),
-         (1905,12,19): (4,"4"), (1910,4,14): (18,"7")}
+         (1974,8,22): (4,"12"), (2015,10,16): (3,"2"), (1905,12,19): (4,"4"), (1910,4,14): (18,"7")}
 DICT = '<a href="../eisurowicz/istochniki.html#ukazatel">%s</a>'
 BORIS = ("Видимо, это старый стиль: 23 ноября записано уже в Берне в 1904 году, по российским бумагам, а " + DICT % "американский словарь" + " называет 6 декабря, то есть 23 ноября плюс 13 дней. Против: год в словаре другой, 1882. Если стиль новый — 1 кислева.",
          "Apparently this is Old Style: 23 November is already written in Bern in 1904, from Russian papers, and an " + DICT % "American dictionary" + " gives 6 December, that is, 23 November plus 13 days. Against: the dictionary has a different year, 1882. If New Style: 1 Kislev.",

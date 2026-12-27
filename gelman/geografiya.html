@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-ru="География: Гельман — Семейная история" data-en="Geography: Gelman — Family history" data-he="גאוגרפיה: גלמן — היסטוריה משפחתית">География: Гельман — Семейная история</title>
+  <meta name="description" content="Где жили Гельманы с 1925 по 2015 год: Умань, Биробиджан, Вильнюс, Израиль." data-ru="Где жили Гельманы с 1925 по 2015 год: Умань, Биробиджан, Вильнюс, Израиль." data-en="Where the Gelmans lived from 1925 to 2015: Uman, Birobidzhan, Vilnius, Israel." data-he="היכן גרו בני גלמן מ־1925 עד 2015: אומן, בירוביג׳ן, וילנה, ישראל.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Семейная история">
+  <meta property="og:title" content="География: Гельман — Семейная история">
+  <meta property="og:description" content="Где жили Гельманы с 1925 по 2015 год: Умань, Биробиджан, Вильнюс, Израиль.">
+  <meta property="og:url" content="https://semeinaya-istoriya.vercel.app/gelman/geografiya.html">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://semeinaya-istoriya.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,620;1,7..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    .geo-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; align-items: center; margin: 1rem 0 0.5rem; font-size: 0.95rem; }
+    .geo-controls label { white-space: nowrap; cursor: pointer; }
+    .geo-controls input[type="range"] { vertical-align: middle; width: 11rem; }
+    .geo-map { --geo-w: min(94vw, 88rem); width: var(--geo-w); max-width: none; margin: 0.6rem calc(50% - var(--geo-w) / 2) 0.4rem; height: min(90vh, 51rem); min-height: 22rem; border: 1px solid var(--line); direction: ltr; background: #efe7d8; }
+    .geo-map.leaflet-container { font-family: inherit; }
+    .geo-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; font-size: 0.9rem; color: var(--muted); margin: 0 0 1.2rem; }
+    .geo-legend svg { vertical-align: middle; margin-inline-end: 0.3rem; }
+    .geo-label { background: rgba(247, 241, 230, 0.93); border: 1px solid var(--line); color: var(--ink); box-shadow: none; padding: 0.05rem 0.4rem; font-size: 0.85rem; line-height: 1.25; white-space: normal; width: max-content; max-width: 13rem; direction: ltr; text-align: left; }
+    .geo-label .n { font-weight: 700; }
+    .geo-label .y { color: var(--seal); font-size: 0.8rem; font-variant-numeric: lining-nums; }
+    .geo-label.top::before, .geo-label.bottom::before, .geo-label.left::before, .geo-label.right::before { display: none; }
+    .geo-mv { position: relative; width: 0; height: 0; }
+    .geo-mv span { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; direction: ltr; font-size: 0.75rem; line-height: 1.1; color: var(--seal); background: rgba(247, 241, 230, 0.8); padding: 0 0.25rem; border-radius: 2px; }
+    .geo-mv.d span { color: #6b5246; font-style: italic; }
+    .geo-pop { margin: 0; padding: 0; list-style: none; max-width: 17rem; font-size: 0.86rem; line-height: 1.4; }
+    .geo-pop li { margin: 0.35rem 0; padding-top: 0.3rem; border-top: 1px solid var(--line); }
+    .geo-pop li:first-child { border-top: 0; padding-top: 0; }
+    .geo-pop .d { color: var(--seal); font-style: italic; }
+    .geo-arrow { color: var(--seal); font-size: 0.8rem; line-height: 1; text-align: center; }
+    .geo-arrow.d { opacity: 0.7; }
+    .geo-fail { margin: 1rem 0; }
+    td.c-year { white-space: nowrap; }
+    #places-docs td.c-grp { font-weight: 600; }
+    #places-docs tr.grp-start > td { border-top: 2px solid var(--line); }
+    td.c-coord, td.c-dist { white-space: nowrap; }
+    tr[id] { scroll-margin-top: 5rem; }
+    .geo-hide { display: none; }
+    .leaflet-popup-content a { color: var(--seal); }
+  </style>
+  <script src="../site-lang-boot.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content"><span class="l-ru">К тексту</span><span class="l-en">To the text</span><span class="l-he">אל הטקסט</span></a>
+  <div class="sheet">
+    <header>
+      <div class="mast">
+      <a class="brand" href="../index.html"><span class="l-ru">Семейная история</span><span class="l-en">Family history</span><span class="l-he">היסטוריה משפחתית</span></a>
+      <div class="lang-switch" role="group" aria-label="Язык" data-ru="Язык" data-en="Language" data-he="שפה">
+        <button type="button" data-lang="ru">рус</button>
+        <button type="button" data-lang="en">en</button>
+        <button type="button" data-lang="he">עב</button>
+      </div>
+      </div>
+      <nav aria-label="Разделы" data-ru="Разделы" data-en="Sections" data-he="מדורים">
+      <a href="../semyi/" aria-current="page"><span class="l-ru">Семьи</span><span class="l-en">Families</span><span class="l-he">משפחות</span></a>
+      <a href="../places/"><span class="l-ru">Места</span><span class="l-en">Places</span><span class="l-he">מקומות</span></a>
+      <a href="../topics/"><span class="l-ru">Темы</span><span class="l-en">Topics</span><span class="l-he">נושאים</span></a>
+      <a href="../dna/"><span class="l-ru">ДНК</span><span class="l-en">DNA</span><span class="l-he">דנ״א</span></a>
+      <a href="../sources/"><span class="l-ru">Источники</span><span class="l-en">Sources</span><span class="l-he">מקורות</span></a>
+      <a href="../documents/"><span class="l-ru">Документы</span><span class="l-en">Documents</span><span class="l-he">מסמכים</span></a>
+      </nav>
+    </header>
+    <main id="content">
+      <nav class="local-nav" aria-label="Гельман" data-ru="Гельман" data-en="Gelman" data-he="גלמן">
+        <span class="local-nav-label"><span class="l-ru">Гельман →</span><span class="l-en">Gelman →</span><span class="l-he">גלמן ←</span></span>
+        <a href="./"><span class="l-ru">Обзор</span><span class="l-en">Overview</span><span class="l-he">סקירה</span></a>
+        <a href="istoriya.html"><span class="l-ru">История</span><span class="l-en">History</span><span class="l-he">היסטוריה</span></a>
+        <a href="vetvi.html"><span class="l-ru">Ветви</span><span class="l-en">Branches</span><span class="l-he">ענפים</span></a>
+        <a href="pokoleniya.html"><span class="l-ru">Поколения</span><span class="l-en">Generations</span><span class="l-he">דורות</span></a>
+        <a href="geografiya.html" aria-current="page"><span class="l-ru">География</span><span class="l-en">Geography</span><span class="l-he">גאוגרפיה</span></a>
+        <a href="persony.html"><span class="l-ru">Персоны</span><span class="l-en">People</span><span class="l-he">אנשים</span></a>
+        <a href="istochniki.html"><span class="l-ru">Источники</span><span class="l-en">Sources</span><span class="l-he">מקורות</span></a>
+      </nav>
+      <h1><span class="l-ru">География семьи</span><span class="l-en">Where the family lived and moved</span><span class="l-he"><bdi dir="rtl">הגאוגרפיה של המשפחה</bdi></span></h1>
+      <p class="lede"><span class="l-ru">Где жили Гельманы с 1925 по 2015 год: Умань, Биробиджан, Вильнюс, Израиль.</span><span class="l-en">Where the Gelmans lived from 1925 to 2015: Uman, Birobidzhan, Vilnius, Israel.</span><span class="l-he"><bdi dir="rtl">היכן גרו בני גלמן מ־1925 עד 2015: אומן, בירוביג׳ן, וילנה, ישראל.</bdi></span></p>
+      <p><span class="l-ru">Все места названы по семейному преданию.</span><span class="l-en">All the places are given by family tradition.</span><span class="l-he"><bdi dir="rtl">כל המקומות נקובים לפי המסורת המשפחתית.</bdi></span></p>
+
+      <div class="geo-controls" id="geo-controls">
+        <label><input type="checkbox" id="f-sure" checked> <span class="l-ru">Точно</span><span class="l-en">Certain</span><span class="l-he">בוודאות</span></label>
+        <label><input type="checkbox" id="f-doubt" checked> <span class="l-ru">Сомнительно</span><span class="l-en">Doubtful</span><span class="l-he">בספק</span></label>
+        <label><span class="l-ru">По год:</span><span class="l-en">Up to year:</span><span class="l-he">עד שנה:</span> <input type="range" id="f-year" min="1925" max="2015" value="2015" step="1"> <output id="f-year-out">2015</output></label>
+      </div>
+      <div id="map" class="geo-map" role="region" aria-label="Карта" data-ru="Карта передвижений" data-en="Map of moves" data-he="מפת מעברים"></div>
+      <p class="geo-fail geo-hide" id="map-fail"><span class="l-ru">Карта не загрузилась. Те же сведения даны в таблицах ниже.</span><span class="l-en">The map did not load. The same information is in the tables below.</span><span class="l-he">המפה לא נטענה. אותם נתונים מופיעים בטבלאות שלהלן.</span></p>
+      <div class="geo-legend" aria-hidden="true">
+        <span><svg width="26" height="14"><circle cx="13" cy="7" r="6" fill="#6e2a24" stroke="#6e2a24"/></svg><span class="l-ru">место, точно</span><span class="l-en">place, certain</span><span class="l-he">מקום, בוודאות</span></span>
+        <span><svg width="26" height="14"><circle cx="13" cy="7" r="6" fill="#f7f1e6" stroke="#6e2a24" stroke-width="2" stroke-dasharray="3 3"/></svg><span class="l-ru">место, сомнительно</span><span class="l-en">place, doubtful</span><span class="l-he">מקום, בספק</span></span>
+        <span><svg width="34" height="14"><line x1="1" y1="7" x2="33" y2="7" stroke="#6e2a24" stroke-width="3"/></svg><span class="l-ru">переезд, точно</span><span class="l-en">move, certain</span><span class="l-he">מעבר, בוודאות</span></span>
+        <span><svg width="34" height="14"><line x1="1" y1="7" x2="33" y2="7" stroke="#8a6a5a" stroke-width="2" stroke-dasharray="6 6"/></svg><span class="l-ru">переезд, сомнительно</span><span class="l-en">move, doubtful</span><span class="l-he">מעבר, בספק</span></span>
+      </div>
+      <p><span class="l-ru">Стрелка идёт от места приписки или прежнего места к месту, где документ застаёт человека. Линия показывает связь двух мест в документе, а не дорогу. Рядом с названием места подписаны годы записей, у линии — годы переезда; на карте видны только записи, которые выбраны фильтрами. Нажмите на метку, чтобы увидеть людей.</span><span class="l-en">An arrow runs from the place of registration or the earlier place to the place where the document finds the person. A line shows the tie of two places in a document, not a road. Next to a place name are the years of its entries, and next to a line the years of the move; the map shows only the entries selected by the filters. Click a marker to see the people.</span><span class="l-he">החץ יוצא ממקום הרישום או מהמקום הקודם אל המקום שבו המסמך מוצא את האדם. הקו מראה קשר בין שני מקומות במסמך, לא דרך. ליד שם המקום מצוינות שנות הרשומות, ליד הקו — שנות המעבר; במפה מופיעות רק הרשומות שנבחרו במסננים. לחצו על סמן כדי לראות את האנשים.</span></p>
+
+      <h2 id="tochno"><span class="l-ru">Точно</span><span class="l-en">Certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></h2>
+      <div class="table-wrap">
+        <table id="events-sure">
+          <thead><tr><th><span class="l-ru">Год</span><span class="l-en">Year</span><span class="l-he"><bdi dir="rtl">שנה</bdi></span></th><th><span class="l-ru">Место</span><span class="l-en">Place</span><span class="l-he"><bdi dir="rtl">מקום</bdi></span></th><th><span class="l-ru">Кто</span><span class="l-en">Who</span><span class="l-he"><bdi dir="rtl">מי</bdi></span></th><th><span class="l-ru">Что говорит документ</span><span class="l-en">What the document says</span><span class="l-he"><bdi dir="rtl">מה אומר המסמך</bdi></span></th><th><span class="l-ru">Источник</span><span class="l-en">Source</span><span class="l-he"><bdi dir="rtl">מקור</bdi></span></th></tr></thead>
+          <tbody>
+            <tr id="e-1925" data-event data-group="sure" data-place="uma" data-year="1925">
+              <td class="c-year"><span class="l-ru">1925</span><span class="l-en">1925</span><span class="l-he"><bdi dir="rtl">1925</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Умань</span><span class="l-en">Uman</span><span class="l-he"><bdi dir="rtl">אומן</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#fayvel">Файвел</a>, <a href="persony.html#doba">Доба</a>, <a href="persony.html#anatoliy">Анатолий</a></span><span class="l-en"><a href="persony.html#fayvel">Faivel</a>, <a href="persony.html#doba">Doba</a>, <a href="persony.html#anatoliy">Anatoly</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#fayvel">פייבל</a>, <a href="persony.html#doba">דובה</a>, <a href="persony.html#anatoliy">אנטולי</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Здесь родился Анатолий.</span><span class="l-en">Here Anatoly was born.</span><span class="l-he"><bdi dir="rtl">כאן נולד אנטולי.</bdi></span></td>
+              <td class="c-src"><a href="persony.html#anatoliy-1"><span class="l-ru">примечание</span><span class="l-en">note</span><span class="l-he"><bdi dir="rtl">הערה</bdi></span></a></td>
+            </tr>
+            <tr id="e-1930" data-event data-group="sure" data-place="bir" data-year="1930">
+              <td class="c-year"><span class="l-ru">позже</span><span class="l-en">later</span><span class="l-he"><bdi dir="rtl">אחר כך</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Биробиджан</span><span class="l-en">Birobidzhan</span><span class="l-he"><bdi dir="rtl">בירוביג׳ן</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#fayvel">Файвел</a> с семьёй</span><span class="l-en"><a href="persony.html#fayvel">Faivel</a> and family</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#fayvel">פייבל</a> ומשפחתו</bdi></span></td>
+              <td class="c-what"><span class="l-ru">Переехали из Умани.</span><span class="l-en">Moved from Uman.</span><span class="l-he"><bdi dir="rtl">עברו מאומן.</bdi></span></td>
+              <td class="c-src"><a href="persony.html#fayvel-1"><span class="l-ru">примечание</span><span class="l-en">note</span><span class="l-he"><bdi dir="rtl">הערה</bdi></span></a></td>
+            </tr>
+            <tr id="e-1960" data-event data-group="sure" data-place="vil" data-year="1960">
+              <td class="c-year"><span class="l-ru">после войны</span><span class="l-en">after the war</span><span class="l-he"><bdi dir="rtl">אחרי המלחמה</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Вильнюс</span><span class="l-en">Vilnius</span><span class="l-he"><bdi dir="rtl">וילנה</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#anatoliy">Анатолий</a>, <a href="persony.html#shulya">Шуля</a></span><span class="l-en"><a href="persony.html#anatoliy">Anatoly</a>, <a href="persony.html#shulya">Shulya</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#anatoliy">אנטולי</a>, <a href="persony.html#shulya">שוליה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Жили здесь до Израиля.</span><span class="l-en">Lived here before Israel.</span><span class="l-he"><bdi dir="rtl">גרו כאן לפני ישראל.</bdi></span></td>
+              <td class="c-src"><a href="persony.html#anatoliy-1"><span class="l-ru">примечание</span><span class="l-en">note</span><span class="l-he"><bdi dir="rtl">הערה</bdi></span></a></td>
+            </tr>
+            <tr id="e-1981" data-event data-group="sure" data-place="bne" data-year="1981">
+              <td class="c-year"><span class="l-ru">1981</span><span class="l-en">1981</span><span class="l-he"><bdi dir="rtl">1981</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Бней-Брак</span><span class="l-en">Bnei Brak</span><span class="l-he"><bdi dir="rtl">בני ברק</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#shulya">Шуля</a></span><span class="l-en"><a href="persony.html#shulya">Shulya</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#shulya">שוליה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Умерла.</span><span class="l-en">Died.</span><span class="l-he"><bdi dir="rtl">נפטרה.</bdi></span></td>
+              <td class="c-src"><a href="persony.html#shulya-1"><span class="l-ru">примечание</span><span class="l-en">note</span><span class="l-he"><bdi dir="rtl">הערה</bdi></span></a></td>
+            </tr>
+            <tr id="e-2015" data-event data-group="sure" data-place="ged" data-year="2015">
+              <td class="c-year"><span class="l-ru">2015</span><span class="l-en">2015</span><span class="l-he"><bdi dir="rtl">2015</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Гедера</span><span class="l-en">Gedera</span><span class="l-he"><bdi dir="rtl">גדרה</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#anatoliy">Анатолий</a></span><span class="l-en"><a href="persony.html#anatoliy">Anatoly</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#anatoliy">אנטולי</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Могила.</span><span class="l-en">The grave.</span><span class="l-he"><bdi dir="rtl">הקבר.</bdi></span></td>
+              <td class="c-src"><a href="persony.html#anatoliy-1"><span class="l-ru">примечание</span><span class="l-en">note</span><span class="l-he"><bdi dir="rtl">הערה</bdi></span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="somnitelno"><span class="l-ru">Сомнительно</span><span class="l-en">Doubtful</span><span class="l-he"><bdi dir="rtl">בספק</bdi></span></h2>
+      <div class="table-wrap">
+        <table id="events-doubt">
+          <thead><tr><th><span class="l-ru">Год</span><span class="l-en">Year</span><span class="l-he"><bdi dir="rtl">שנה</bdi></span></th><th><span class="l-ru">Место</span><span class="l-en">Place</span><span class="l-he"><bdi dir="rtl">מקום</bdi></span></th><th><span class="l-ru">Кто</span><span class="l-en">Who</span><span class="l-he"><bdi dir="rtl">מי</bdi></span></th><th><span class="l-ru">Что говорит документ</span><span class="l-en">What the document says</span><span class="l-he"><bdi dir="rtl">מה אומר המסמך</bdi></span></th><th><span class="l-ru">Почему сомнительно</span><span class="l-en">Why it is doubtful</span><span class="l-he"><bdi dir="rtl">מדוע בספק</bdi></span></th><th><span class="l-ru">Источник</span><span class="l-en">Source</span><span class="l-he"><bdi dir="rtl">מקור</bdi></span></th></tr></thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="pereezdy"><span class="l-ru">Переезды на карте</span><span class="l-en">Moves on the map</span><span class="l-he"><bdi dir="rtl">מעברים במפה</bdi></span></h2>
+      <div class="table-wrap">
+        <table id="moves">
+          <thead><tr><th><span class="l-ru">Год</span><span class="l-en">Year</span><span class="l-he"><bdi dir="rtl">שנה</bdi></span></th><th><span class="l-ru">Откуда → куда</span><span class="l-en">From → to</span><span class="l-he"><bdi dir="rtl">מאיפה ← לאן</bdi></span></th><th><span class="l-ru">Кто</span><span class="l-en">Who</span><span class="l-he"><bdi dir="rtl">מי</bdi></span></th><th><span class="l-ru">Основание</span><span class="l-en">Basis</span><span class="l-he"><bdi dir="rtl">יסוד</bdi></span></th></tr></thead>
+          <tbody>
+            <tr data-move data-group="sure" data-from="uma" data-to="bir" data-year="1930" data-noyear data-ev="e-1930">
+              <td class="c-year"><span class="l-ru">после 1925</span><span class="l-en">after 1925</span><span class="l-he"><bdi dir="rtl">אחרי 1925</bdi></span></td>
+              <td><span class="l-ru">Умань</span><span class="l-en">Uman</span><span class="l-he"><bdi dir="rtl">אומן</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Биробиджан</span><span class="l-en">Birobidzhan</span><span class="l-he"><bdi dir="rtl">בירוביג׳ן</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#fayvel">Файвел</a> с семьёй</span><span class="l-en"><a href="persony.html#fayvel">Faivel</a> and family</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#fayvel">פייבל</a> ומשפחתו</bdi></span></td>
+              <td><a href="#e-1930"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="bir" data-to="vil" data-year="1960" data-noyear data-ev="e-1960">
+              <td class="c-year"><span class="l-ru">после войны</span><span class="l-en">after the war</span><span class="l-he"><bdi dir="rtl">אחרי המלחמה</bdi></span></td>
+              <td><span class="l-ru">Биробиджан</span><span class="l-en">Birobidzhan</span><span class="l-he"><bdi dir="rtl">בירוביג׳ן</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Вильнюс</span><span class="l-en">Vilnius</span><span class="l-he"><bdi dir="rtl">וילנה</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#anatoliy">Анатолий</a></span><span class="l-en"><a href="persony.html#anatoliy">Anatoly</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#anatoliy">אנטולי</a></bdi></span></td>
+              <td><a href="#e-1960"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="mesta"><span class="l-ru">Места, годы и координаты</span><span class="l-en">Places, years and coordinates</span><span class="l-he"><bdi dir="rtl">מקומות, שנים וקואורדינטות</bdi></span></h2>
+      <p><span class="l-ru">Координаты приблизительные, по центру нынешнего города.</span><span class="l-en">The coordinates are approximate, for the centre of the present-day town.</span><span class="l-he"><bdi dir="rtl">הקואורדינטות משוערות, לפי מרכז העיר כיום.</bdi></span></p>
+      <div class="table-wrap">
+        <table id="places-table">
+          <thead><tr><th><span class="l-ru">В документах</span><span class="l-en">In the documents</span><span class="l-he"><bdi dir="rtl">במסמכים</bdi></span></th><th><span class="l-ru">Сейчас</span><span class="l-en">Today</span><span class="l-he"><bdi dir="rtl">כיום</bdi></span></th><th><span class="l-ru">Годы</span><span class="l-en">Years</span><span class="l-he"><bdi dir="rtl">שנים</bdi></span></th><th><span class="l-ru">Координаты</span><span class="l-en">Coordinates</span><span class="l-he"><bdi dir="rtl">קואורדינטות</bdi></span></th></tr></thead>
+          <tbody>
+            <tr data-place-row="uma" data-label="bottom" data-lat="48.75" data-lon="30.22">
+              <td class="c-pname"><span class="l-ru">Умань</span><span class="l-en">Uman</span><span class="l-he"><bdi dir="rtl">אומן</bdi></span></td>
+              <td><span class="l-ru">Умань, Украина</span><span class="l-en">Uman, Ukraine</span><span class="l-he"><bdi dir="rtl">אומן, אוקראינה</bdi></span></td>
+              <td><a href="#e-1925"><span class="l-ru">1925</span><span class="l-en">1925</span><span class="l-he"><bdi dir="rtl">1925</bdi></span></a></td>
+              <td class="c-coord">48.75, 30.22</td>
+            </tr>
+            <tr data-place-row="bir" data-label="top" data-lat="48.79" data-lon="132.92">
+              <td class="c-pname"><span class="l-ru">Биробиджан</span><span class="l-en">Birobidzhan</span><span class="l-he"><bdi dir="rtl">בירוביג׳ן</bdi></span></td>
+              <td><span class="l-ru">Биробиджан</span><span class="l-en">Birobidzhan</span><span class="l-he"><bdi dir="rtl">בירוביג׳ן</bdi></span></td>
+              <td><a href="#e-1930"><span class="l-ru">позже</span><span class="l-en">later</span><span class="l-he"><bdi dir="rtl">אחר כך</bdi></span></a></td>
+              <td class="c-coord">48.79, 132.92</td>
+            </tr>
+            <tr data-place-row="vil" data-label="top" data-lat="54.69" data-lon="25.28">
+              <td class="c-pname"><span class="l-ru">Вильнюс</span><span class="l-en">Vilnius</span><span class="l-he"><bdi dir="rtl">וילנה</bdi></span></td>
+              <td><span class="l-ru">Вильнюс, Литва</span><span class="l-en">Vilnius, Lithuania</span><span class="l-he"><bdi dir="rtl">וילנה, ליטא</bdi></span></td>
+              <td><a href="#e-1960"><span class="l-ru">после войны</span><span class="l-en">after the war</span><span class="l-he"><bdi dir="rtl">אחרי המלחמה</bdi></span></a></td>
+              <td class="c-coord">54.69, 25.28</td>
+            </tr>
+            <tr data-place-row="bne" data-label="left" data-lat="32.08" data-lon="34.83">
+              <td class="c-pname"><span class="l-ru">Бней-Брак</span><span class="l-en">Bnei Brak</span><span class="l-he"><bdi dir="rtl">בני ברק</bdi></span></td>
+              <td><span class="l-ru">Бней-Брак, Израиль</span><span class="l-en">Bnei Brak, Israel</span><span class="l-he"><bdi dir="rtl">בני ברק, ישראל</bdi></span></td>
+              <td><a href="#e-1981"><span class="l-ru">1981</span><span class="l-en">1981</span><span class="l-he"><bdi dir="rtl">1981</bdi></span></a></td>
+              <td class="c-coord">32.08, 34.83</td>
+            </tr>
+            <tr data-place-row="ged" data-label="right" data-lat="31.81" data-lon="34.78">
+              <td class="c-pname"><span class="l-ru">Гедера</span><span class="l-en">Gedera</span><span class="l-he"><bdi dir="rtl">גדרה</bdi></span></td>
+              <td><span class="l-ru">Гедера, Израиль</span><span class="l-en">Gedera, Israel</span><span class="l-he"><bdi dir="rtl">גדרה, ישראל</bdi></span></td>
+              <td><a href="#e-2015"><span class="l-ru">2015</span><span class="l-en">2015</span><span class="l-he"><bdi dir="rtl">2015</bdi></span></a></td>
+              <td class="c-coord">31.81, 34.78</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+    <footer>
+      <p><span class="l-ru">Кураторский рассказ. На сайт попадает только то, что отобрано и сверено с источником.</span><span class="l-en">A curated account. Only what has been selected and checked against a source goes on the site.</span><span class="l-he">גרסה ערוכה. לאתר עולה רק מה שנבחר והושווה למקור.</span></p>
+      <p class="contact"><span class="l-ru">Вопросы, поправки, воспоминания: <a href="mailto:michaelk.jerusalem@gmail.com">michaelk.jerusalem@gmail.com</a> · WhatsApp <a href="https://wa.me/972547673994" target="_blank" rel="noopener"><bdi dir="ltr" style="white-space:nowrap">+972 54-767-3994</bdi></a></span><span class="l-en">Questions, corrections, memories: <a href="mailto:michaelk.jerusalem@gmail.com">michaelk.jerusalem@gmail.com</a> · WhatsApp <a href="https://wa.me/972547673994" target="_blank" rel="noopener"><bdi dir="ltr" style="white-space:nowrap">+972 54-767-3994</bdi></a></span><span class="l-he">שאלות, תיקונים, זיכרונות: <a href="mailto:michaelk.jerusalem@gmail.com">michaelk.jerusalem@gmail.com</a> · WhatsApp <a href="https://wa.me/972547673994" target="_blank" rel="noopener"><bdi dir="ltr" style="white-space:nowrap">+972 54-767-3994</bdi></a></span></p>
+    </footer>
+  </div>
+  <script src="../site-lang.js"></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var mapEl = document.getElementById("map");
+    var fail = document.getElementById("map-fail");
+    if (typeof L === "undefined") { mapEl.hidden = true; fail.classList.remove("geo-hide"); return; }
+
+    var root = document.documentElement;
+    function lang() { return root.lang === "en" || root.lang === "he" ? root.lang : "ru"; }
+    function txt(el) { var s = el.querySelector(".l-" + lang()); return ((s || el).textContent || "").trim(); }
+
+    var places = {};
+    Array.prototype.forEach.call(document.querySelectorAll("#places-table tr[data-lat]"), function (tr) {
+      places[tr.getAttribute("data-place-row")] = {
+        ll: [parseFloat(tr.getAttribute("data-lat")), parseFloat(tr.getAttribute("data-lon"))],
+        cell: tr.querySelector(".c-pname"),
+        dir: tr.getAttribute("data-label") || "right"
+      };
+    });
+    var events = Array.prototype.slice.call(document.querySelectorAll("tr[data-event]"));
+    var moves = Array.prototype.slice.call(document.querySelectorAll("tr[data-move]"));
+
+    var map = L.map(mapEl, { scrollWheelZoom: false, zoomSnap: 0.25, zoomDelta: 0.5 });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 15,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+    var bounds = [];
+    Object.keys(places).forEach(function (k) { bounds.push(places[k].ll); });
+    map.fitBounds(bounds, { paddingTopLeft: [50, 60], paddingBottomRight: [50, 60], maxZoom: 13 });
+    var layer = L.layerGroup().addTo(map);
+    var narrow = mapEl.clientWidth < 700;
+
+    var fSure = document.getElementById("f-sure");
+    var fDoubt = document.getElementById("f-doubt");
+    var fYear = document.getElementById("f-year");
+    var fOut = document.getElementById("f-year-out");
+
+    function visible(tr) {
+      var g = tr.getAttribute("data-group");
+      if (g === "sure" && !fSure.checked) return false;
+      if (g === "doubt" && !fDoubt.checked) return false;
+      return parseInt(tr.getAttribute("data-year"), 10) <= parseInt(fYear.value, 10);
+    }
+
+    function popupFor(key) {
+      var ul = document.createElement("ul");
+      ul.className = "geo-pop";
+      var head = document.createElement("li");
+      var b = document.createElement("strong");
+      b.innerHTML = places[key].cell.innerHTML;
+      head.appendChild(b);
+      ul.appendChild(head);
+      events.forEach(function (tr) {
+        if (tr.getAttribute("data-place") !== key || !visible(tr)) return;
+        var li = document.createElement("li");
+        if (tr.getAttribute("data-group") === "doubt") li.className = "d";
+        var y = document.createElement("strong");
+        y.innerHTML = tr.querySelector(".c-year").innerHTML;
+        li.appendChild(y);
+        li.appendChild(document.createTextNode(": "));
+        var w = document.createElement("span");
+        w.innerHTML = tr.querySelector(".c-who").innerHTML;
+        li.appendChild(w);
+        if (tr.getAttribute("data-group") === "doubt") {
+          var why = document.createElement("div");
+          why.className = "d";
+          why.innerHTML = tr.querySelector(".c-why").innerHTML;
+          li.appendChild(why);
+        }
+        var a = document.createElement("a");
+        a.href = "#" + tr.id;
+        a.innerHTML = '<span class="l-ru">к строке</span><span class="l-en">to the row</span><span class="l-he">לשורה</span>';
+        li.appendChild(document.createTextNode(" "));
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+
+    function yearText(tr) {
+      var t = txt(tr.querySelector(".c-year"));
+      var m = t.match(/(?:до |before |לפני )?\d{4}(?:–\d{4})?/);
+      return m ? m[0] : t;
+    }
+
+    function placeLabel(key) {
+      var seen = {}, list = [];
+      events.filter(function (tr) { return tr.getAttribute("data-place") === key && visible(tr); })
+        .sort(function (x, y) { return parseInt(x.getAttribute("data-year"), 10) - parseInt(y.getAttribute("data-year"), 10); })
+        .forEach(function (tr) { (tr.querySelector(".c-year .l-ru").textContent.match(/\d{4}/g) || []).forEach(function (y) { if (!seen[y]) { seen[y] = 1; list.push(y); } }); });
+      list.sort();
+      if (list.length > 1) list = [list[0] + "–" + list[list.length - 1]];
+      var box = document.createElement("div");
+      var n = document.createElement("div");
+      n.className = "n";
+      n.textContent = txt(places[key].cell);
+      box.appendChild(n);
+      var y = document.createElement("div");
+      y.className = "y";
+      y.textContent = list.join(", ");
+      box.appendChild(y);
+      return box;
+    }
+
+    function moveLabel(a, b, tr, cls) {
+      var t = parseFloat(tr.getAttribute("data-lt") || "0.5");
+      var lo = (tr.getAttribute("data-lo") || "0,0").split(",");
+      var span = document.createElement("span");
+      span.style.marginLeft = lo[0] + "px";
+      span.style.marginTop = lo[1] + "px";
+      span.textContent = txt(tr.querySelector(".c-year"));
+      var wrap = document.createElement("div");
+      wrap.appendChild(span);
+      return L.marker([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], {
+        interactive: false, keyboard: false,
+        icon: L.divIcon({ className: "geo-mv " + cls, iconSize: [0, 0], html: wrap.innerHTML })
+      });
+    }
+
+    function arrow(a, b, cls) {
+      var t = 0.78;
+      var lat = a[0] + (b[0] - a[0]) * t, lon = a[1] + (b[1] - a[1]) * t;
+      var ang = Math.atan2(b[0] - a[0], (b[1] - a[1]) * Math.cos(a[0] * Math.PI / 180)) * 180 / Math.PI;
+      return L.marker([lat, lon], {
+        interactive: false, keyboard: false,
+        icon: L.divIcon({
+          className: "geo-arrow " + cls, iconSize: [14, 14], iconAnchor: [7, 7],
+          html: '<span style="display:inline-block;transform:rotate(' + (-ang) + 'deg)">&#9654;</span>'
+        })
+      });
+    }
+
+    function render() {
+      layer.clearLayers();
+      fOut.textContent = fYear.value;
+      moves.forEach(function (tr) {
+        if (!visible(tr)) return;
+        var a = places[tr.getAttribute("data-from")], b = places[tr.getAttribute("data-to")];
+        if (!a || !b) return;
+        var d = tr.getAttribute("data-group") === "doubt";
+        var line = L.polyline([a.ll, b.ll], d
+          ? { color: "#8a6a5a", weight: 2, dashArray: "6 8", opacity: 0.9 }
+          : { color: "#6e2a24", weight: 3, opacity: 0.9 });
+        line.bindPopup(function () {
+          var p = document.createElement("div");
+          p.className = "geo-pop";
+          p.innerHTML = tr.querySelector(".c-who").innerHTML;
+          return p;
+        });
+        line.addTo(layer);
+        if (!narrow && !tr.hasAttribute("data-noyear")) moveLabel(a.ll, b.ll, tr, d ? "d" : "").addTo(layer);
+        arrow(a.ll, b.ll, d ? "d" : "").addTo(layer);
+      });
+      Object.keys(places).forEach(function (k) {
+        var sure = 0, doubt = 0;
+        events.forEach(function (tr) {
+          if (tr.getAttribute("data-place") !== k || !visible(tr)) return;
+          if (tr.getAttribute("data-group") === "sure") sure++; else doubt++;
+        });
+        if (!sure && !doubt) return;
+        var m;
+        if (sure) {
+          m = L.circleMarker(places[k].ll, { radius: 9, color: "#6e2a24", weight: 2, fillColor: "#6e2a24", fillOpacity: 0.85 });
+          if (doubt) L.circleMarker(places[k].ll, { radius: 14, color: "#6e2a24", weight: 2, dashArray: "3 4", fill: false, interactive: false }).addTo(layer);
+        } else {
+          m = L.circleMarker(places[k].ll, { radius: 9, color: "#6e2a24", weight: 2, dashArray: "3 3", fillColor: "#f7f1e6", fillOpacity: 0.95 });
+        }
+        m.bindPopup(function () { return popupFor(k); }, { maxWidth: 300, maxHeight: 260 });
+        var dir = places[k].dir;
+        var off = dir === "left" ? [-10, 0] : dir === "top" ? [0, -10] : dir === "bottom" ? [0, 10] : [10, -6];
+        m.bindTooltip(placeLabel(k), { permanent: !narrow, direction: dir, offset: off, className: "geo-label " + dir });
+        m.addTo(layer);
+      });
+    }
+
+    [fSure, fDoubt, fYear].forEach(function (el) { el.addEventListener("input", render); });
+    new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ["lang"] });
+    render();
+  });
+  </script>
+</body>
+</html>

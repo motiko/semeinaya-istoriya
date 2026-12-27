@@ -15,12 +15,13 @@ PAGE = os.path.join(ROOT, "daty", "index.html")
 E, K, F = "../eisurowicz/", "../korets/", "../fleitman/istochniki.html#fleitman-"
 EP, KP = E + "persony.html#", K + "persony/#"
 MK = "https://moisey.koretz.space/"
-TREE = ("семейное дерево", "family tree", "אילן היוחסין")
+NET = ("из сети, источник уточняется", "from the internet, source being established", "מן הרשת, המקור בבירור")
 METR = ("метрика", "metric record", "רישום מטריקה")
 CARD = ("карточка", "card", "כרטיס")
 PLATE = ("плита", "memorial plaque", "לוח הזיכרון")
 LIFE = ("«Жизнь»", "“Life”", "«חיים»")
-EI, KO, FL = "eisurovich", "korets", "fleitman"
+STONE = ("плита", "gravestone", "מצבה")
+EI, KO, FL, DR = "eisurovich", "korets", "fleitman", "dreiden"
 BOTH = EI + " " + KO
 
 # вид, семьи, (год, месяц, день), стиль, адрес человека, имя, текст, источник, адрес источника
@@ -33,18 +34,18 @@ ROWS = [
  ("r", EI, (1902,11,15), "os", EP+"genrieta", ("Генриэта, дочь Михаила","Genrieta, daughter of Mikhail","הנריאטה, בת מיכאיל"), ("родилась в Симферополе","was born in Simferopol","נולדה בסימפרופול"), METR, E+"dokumenty/metrika-1902-simferopol.html"),
  ("r", EI, (1904,9,4), "os", EP+"lev", ("Лев, сын Михаила","Lev, son of Mikhail","לב, בנו של מיכאיל"), ("родился в Симферополе","was born in Simferopol","נולד בסימפרופול"), METR, E+"dokumenty/metrika-1904-simferopol-lev.html"),
  ("r", EI, (1915,1,7), "?", EP+"grisha", ("Гриша, сын Михаила","Grisha, son of Mikhail","גרישה, בנו של מיכאיל"), ("родился в Мелитополе","was born in Melitopol","נולד במליטופול"), ("база социального страхования США","US Social Security index","מאגר הביטוח הלאומי של ארה״ב"), E+"istochniki.html#ssa-numident"),
- ("s", EI, (1990,12,3), "ns", EP+"grisha", ("Гриша, сын Михаила","Grisha, son of Mikhail","גרישה, בנו של מיכאיל"), ("умер в Нью-Йорке","died in New York","נפטר בניו יורק"), TREE, E+"mikhail.html#analiz"),
+ ("s", EI, (1990,12,3), "ns", EP+"grisha", ("Гриша, сын Михаила","Grisha, son of Mikhail","גרישה, בנו של מיכאיל"), ("умер в Нью-Йорке","died in New York","נפטר בניו יורק"), NET, E+"mikhail.html#analiz"),
  ("r", EI, (1888,1,9), "?", EP+"solomon", ("Соломон Эйсурович","Solomon Eisurovich","סולומון אייסורוביץ׳"), ("родился","was born","נולד"), PLATE, E+"dokumenty/nadgrobiya.html"),
  ("s", EI, (1937,7,14), "ns", EP+"solomon", ("Соломон Эйсурович","Solomon Eisurovich","סולומון אייסורוביץ׳"), ("умер","died","נפטר"), PLATE, E+"dokumenty/nadgrobiya.html"),
- ("r", EI, (1911,4,30), "?", EP+"anna-solomonovna", ("Анна, дочь Соломона","Anna, daughter of Solomon","אנה, בתו של סולומון"), ("родилась","was born","נולדה"), TREE, E+"solomon.html#analiz"),
+ ("r", EI, (1911,4,30), "?", EP+"anna-solomonovna", ("Анна, дочь Соломона","Anna, daughter of Solomon","אנה, בתו של סולומון"), ("родилась","was born","נולדה"), NET, E+"solomon.html#analiz"),
  ("r", EI, (1915,3,17), "os", EP+"leopold", ("Леопольд, сын Соломона","Leopold, son of Solomon","ליאופולד, בנו של סולומון"), ("родился в Феодосии","was born in Feodosia","נולד בפאודוסיה"), METR, E+"istochniki.html#metrika-1915-feodosiya"),
- ("s", EI, (1992,2,20), "ns", EP+"leopold", ("Леопольд, сын Соломона","Leopold, son of Solomon","ליאופולד, בנו של סולומון"), ("умер в Москве","died in Moscow","נפטר במוסקבה"), TREE, E+"solomon.html#analiz"),
- ("s", EI, (2006,5,10), "ns", EP+"aleksandr-labinskiy", ("Александр Лабинский, внук Леопольда","Aleksandr Labinsky, grandson of Leopold","אלכסנדר לבינסקי, נכדו של ליאופולד"), ("умер в Москве","died in Moscow","נפטר במוסקבה"), TREE, E+"solomon.html#analiz"),
+ ("s", EI, (1992,2,20), "ns", EP+"leopold", ("Леопольд, сын Соломона","Leopold, son of Solomon","ליאופולד, בנו של סולומון"), ("умер в Москве","died in Moscow","נפטר במוסקבה"), NET, E+"solomon.html#analiz"),
+ ("s", EI, (2006,5,10), "ns", EP+"aleksandr-labinskiy", ("Александр Лабинский, внук Леопольда","Aleksandr Labinsky, grandson of Leopold","אלכסנדר לבינסקי, נכדו של ליאופולד"), ("умер в Москве","died in Moscow","נפטר במוסקבה"), NET, E+"solomon.html#analiz"),
  ("e", EI, (1939,12,19), "ns", EP+"izrail", ("Израиль Эйсурович","Izrail Eisurovich","ישראל אייסורוביץ׳"), ("арестован","arrested","נעצר"), ("справка по делу","case summary","תמצית התיק"), E+"dokumenty/spravka-1939-baku.html"),
  ("r", EI, (1897,11,23), "?", EP+"evgeniya", ("Евгения Захаровна, жена Израиля","Evgenia Zakharovna, wife of Izrail","יבגניה זכרובנה, אשת ישראל"), ("родилась","was born","נולדה"), PLATE, E+"dokumenty/nadgrobiya.html"),
  ("s", EI, (1963,2,24), "ns", EP+"evgeniya", ("Евгения Захаровна, жена Израиля","Evgenia Zakharovna, wife of Izrail","יבגניה זכרובנה, אשת ישראל"), ("умерла","died","נפטרה"), PLATE, E+"dokumenty/nadgrobiya.html"),
  ("e", EI, (1946,3,18), "ns", EP+"aleksandr", ("Александр, сын Израиля","Aleksandr, son of Izrail","אלכסנדר, בנו של ישראל"), ("арестован; потом лагерь в Воркуте","arrested; later in a camp in Vorkuta","נעצר; אחר כך היה במחנה בוורקוטה"), ("источники","sources","מקורות"), E+"istochniki.html#aleksandr-1946"),
- ("s", EI, (2013,10,9), "ns", EP+"raisa-balcheva", ("Раиса Бальчева, жена Александра, сына Давида","Raisa Balcheva, wife of Aleksandr, son of David","ראיסה בלצ׳בה, אשת אלכסנדר בן דוד"), ("умерла","died","נפטרה"), TREE, E+"david.html#analiz"),
+ ("s", EI, (2013,10,9), "ns", EP+"raisa-balcheva", ("Раиса Бальчева, жена Александра, сына Давида","Raisa Balcheva, wife of Aleksandr, son of David","ראיסה בלצ׳בה, אשת אלכסנדר בן דוד"), ("умерла","died","נפטרה"), NET, E+"david.html#analiz"),
  ("r", EI, (1910,7,15), "?", EP+"lida-feldman", ("Лидия Фельдман, дочь Анны","Lidia Feldman, daughter of Anna","לידיה פלדמן, בתה של אנה"), ("родилась в Севастополе","was born in Sevastopol","נולדה בסבסטופול"), CARD, EP+"lida-feldman"),
  ("s", EI, (1985,10,6), "ns", EP+"lida-feldman", ("Лидия Фельдман, дочь Анны","Lidia Feldman, daughter of Anna","לידיה פלדמן, בתה של אנה"), ("умерла в Москве","died in Moscow","נפטרה במוסקבה"), CARD, EP+"lida-feldman"),
  ("r", EI, (1911,5,12), "os", EP+"sasha-feldman", ("Александр Фельдман, сын Анны","Aleksandr Feldman, son of Anna","אלכסנדר פלדמן, בנה של אנה"), ("родился в Симферополе","was born in Simferopol","נולד בסימפרופול"), METR, EP+"sasha-feldman"),
@@ -59,9 +60,9 @@ ROWS = [
  ("s", EI, (1938,3,21), "ns", EP+"gershon-aaron", ("Гершон, сын Аарона","Gershon, son of Aaron","גרשון, בנו של אהרון"), ("умер в Вильне, студентом","died in Vilna, still a student","נפטר בווילנה, בעודו סטודנט"), ("запись о смерти","death record","רישום הפטירה"), EP+"gershon-aaron"),
  ("s", EI, (1941,11,15), "ns", EP+"ester-aaron", ("Эстер (Эмма), жена Аарона","Ester (Emma), wife of Aaron","אסתר (אמה), אשת אהרון"), ("погибла в Вороново","was killed in Voronovo","נרצחה בוורונובו"), ("Яд Вашем","Yad Vashem","יד ושם"), E+"istochniki.html#vilna-aaron"),
  ("s", EI, (1944,7,5), "ns", EP+"eva-aaron", ("Ева, дочь Аарона","Eva, daughter of Aaron","אווה, בתו של אהרון"), ("погибла в Вильне, в лагере HKP; в том же месяце погиб и её муж Леон Шелубский","was killed in Vilna, in the HKP camp; her husband Leon Shelubsky was killed the same month","נרצחה בווילנה, במחנה HKP; באותו חודש נרצח גם בעלה, לאון שלובסקי"), ("Яд Вашем","Yad Vashem","יד ושם"), E+"istochniki.html#vilna-aaron"),
- ("s", BOTH, (1957,9,30), "ns", EP+"slava", ("Слава Корец (Эйсурович)","Slava Korets (Eisurovich)","סלבה קורץ (אייסורוביץ׳)"), ("умерла в Воронеже","died in Voronezh","נפטרה בוורונז׳"), ("семейное дерево; год есть и на надгробии","family tree; the year is also on the gravestone","אילן היוחסין; השנה מופיעה גם על המצבה"), E+"slava.html#analiz"),
- ("s", KO, (1964,3,8), "ns", KP+"avram", ("Аврам-Ицко Корец","Avram-Itsko Korets","אברם־איצקו קורץ"), ("умер и похоронен в Воронеже","died and is buried in Voronezh","נפטר ונקבר בוורונז׳"), TREE, E+"slava.html#analiz"),
- ("s", BOTH, (1985,12,7), "ns", KP+"tatiana", ("Татьяна, дочь Аврама-Ицко и Славы","Tatiana, daughter of Avram-Itsko and Slava","טטיאנה, בתם של אברם־איצקו וסלבה"), ("умерла","died","נפטרה"), TREE, E+"slava.html#analiz"),
+ ("s", BOTH, (1957,9,30), "ns", EP+"slava", ("Слава Корец (Эйсурович)","Slava Korets (Eisurovich)","סלבה קורץ (אייסורוביץ׳)"), ("умерла в Воронеже","died in Voronezh","נפטרה בוורונז׳"), ("из сети, источник уточняется; год есть и на надгробии","family tree; the year is also on the gravestone","אילן היוחסין; השנה מופיעה גם על המצבה"), E+"slava.html#analiz"),
+ ("s", KO, (1964,3,8), "ns", KP+"avram", ("Аврам-Ицко Корец","Avram-Itsko Korets","אברם־איצקו קורץ"), ("умер и похоронен в Воронеже","died and is buried in Voronezh","נפטר ונקבר בוורונז׳"), NET, E+"slava.html#analiz"),
+ ("s", BOTH, (1985,12,7), "ns", KP+"tatiana", ("Татьяна, дочь Аврама-Ицко и Славы","Tatiana, daughter of Avram-Itsko and Slava","טטיאנה, בתם של אברם־איצקו וסלבה"), ("умерла","died","נפטרה"), NET, E+"slava.html#analiz"),
  ("r", BOTH, (1908,10,12), "ns", KP+"moisey", ("Моисей Корец","Moisey Korets","מויסיי קורץ"), ("родился в Севастополе","was born in Sevastopol","נולד בסבסטופול"), LIFE, MK+"pages/%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C.html"),
  ("e", BOTH, (1935,11,28), "ns", KP+"moisey", ("Моисей Корец","Moisey Korets","מויסיי קורץ"), ("арестован в первый раз","arrested for the first time","נעצר בפעם הראשונה"), LIFE, MK+"pages/%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C.html"),
  ("e", BOTH, (1938,4,27), "ns", KP+"moisey", ("Моисей Корец","Moisey Korets","מויסיי קורץ"), ("арестован вместе с Ландау и Юрием Румером","arrested together with Landau and Yuri Rumer","נעצר יחד עם לנדאו ויורי רומר"), LIFE, MK+"pages/%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C.html"),
@@ -79,9 +80,9 @@ ROWS = [
  ("r", KO, (1900, 10, 29), "os", KP+"duvid-leyba", ("Григорий, сын Дувида","Grigory, son of Duvid","גרגורי, בנו של דוד"), ("родился в Одессе","was born in Odessa","נולד באודסה"), METR, KP+"duvid-leyba"),
  ("r", KO, (1903, 1, 27), "os", KP+"duvid-leyba", ("Любовь, дочь Дувида","Lyubov, daughter of Duvid","ליובוב, בתו של דוד"), ("родилась в Одессе","was born in Odessa","נולדה באודסה"), METR, KP+"duvid-leyba"),
  ("r", KO, (1914, 1, 23), "os", KP+"noyakh", ("Добрыш, дочь Нояха","Dobrysh, daughter of Noyakh","דובריש, בתו של נוח"), ("родилась в Умани","was born in Uman","נולדה באומן"), METR, KP+"noyakh"),
- ("r", KO, (1909,1,9), "?", KP+"isaak", ("Исаак, сын Нехемии","Isaac, son of Nekhemia","איסאק, בנו של נחמיה"), ("родился в Буках","was born in Buki","נולד בבוקי"), TREE, K+"vetvi/drugie.html#liniya-gershko"),
- ("s", KO, (1996,7,11), "ns", KP+"isaak", ("Исаак, сын Нехемии","Isaac, son of Nekhemia","איסאק, בנו של נחמיה"), ("умер во Львове","died in Lvov","נפטר בלבוב"), TREE, K+"vetvi/drugie.html#liniya-gershko"),
- ("r", KO, (1915,6,17), "?", KP+"anna", ("Анна, дочь Нехемии","Anna, daughter of Nekhemia","אנה, בתו של נחמיה"), ("родилась в Буках","was born in Buki","נולדה בבוקי"), TREE, K+"vetvi/drugie.html#liniya-gershko"),
+ ("r", KO, (1909,1,9), "?", KP+"isaak", ("Исаак, сын Нехемии","Isaac, son of Nekhemia","איסאק, בנו של נחמיה"), ("родился в Буках","was born in Buki","נולד בבוקי"), NET, K+"vetvi/drugie.html#liniya-gershko"),
+ ("s", KO, (1996,7,11), "ns", KP+"isaak", ("Исаак, сын Нехемии","Isaac, son of Nekhemia","איסאק, בנו של נחמיה"), ("умер во Львове","died in Lvov","נפטר בלבוב"), NET, K+"vetvi/drugie.html#liniya-gershko"),
+ ("r", KO, (1915,6,17), "?", KP+"anna", ("Анна, дочь Нехемии","Anna, daughter of Nekhemia","אנה, בתו של נחמיה"), ("родилась в Буках","was born in Buki","נולדה בבוקי"), NET, K+"vetvi/drugie.html#liniya-gershko"),
  ("s", KO, (1920,11,11), "ns", KP+"sura-gdal", ("Сура, жена Гдаля из Хижны","Sura, wife of Gdal of Khizhna","סורה, אשת גדל מחיז׳נה"), ("убита в погроме в Буках; день — видимо","killed in the pogrom in Buki; the day is “apparently”","נרצחה בפוגרום בבוקי; היום – כנראה"), ("«Свиток резни»","“Scroll of Slaughter”","«מגילת הטבח»"), KP+"sura-buki"),
  ("s", KO, (1919,6,15), "ns", KP+"elyukim-gdal", ("Элиоким, сын Гдаля","Eliokim, son of Gdal","אליוקים, בנו של גדל"), ("убит в погроме в Дубове","killed in the pogrom in Dubovo","נרצח בפוגרום בדובובו"), ("«Свиток резни»","“Scroll of Slaughter”","«מגילת הטבח»"), KP+"elyukim-gdal"),
  ("s", KO, (1919,8,6), "ns", KP+"gdal-moshko", ("Гдаль Корецкий и его жена Гися","Gdal Koretsky and his wife Gisya","גדל קורצקי ואשתו גיסיה"), ("убиты в погроме в Дубове 6–8 августа","killed in the pogrom in Dubovo, 6–8 August","נרצחו בפוגרום בדובובו, 6–8 באוגוסט"), ("книга Файгенберг","Faygenberg’s book","ספרה של פייגנברג"), K+"gedaliy-dubovo.html"),
@@ -91,12 +92,22 @@ ROWS = [
  ("r", FL, (1903,1,11), "os", F+"david", ("Давид Флейтман","David Fleitman","דוד פלייטמן"), ("родился в Петербурге","was born in Petersburg","נולד בפטרבורג"), METR, F+"david"),
  ("r", FL, (1894,10,2), "os", F+"avigdor", ("Сара, дочь Авигдора Флейтмана","Sara, daughter of Avigdor Fleitman","שרה, בתו של אביגדור פלייטמן"), ("родилась в Петербурге","was born in Petersburg","נולדה בפטרבורג"), METR, F+"avigdor"),
  ("b", FL, (1904,1,22), "os", F+"hiena", ("Хиена Флейтман","Khiena Fleitman","חיינה פלייטמן"), ("и Давид Фролов поженились в Петербурге","and David Frolov were married in Petersburg","ודוד פרולוב נישאו בפטרבורג"), METR, F+"hiena"),
- ("s", FL, (1938,5,21), "ns", F+"ilya", ("Илья (Эли) Флейтман","Ilya (Eli) Fleitman","איליה (אלי) פלייטמן"), ("умер в Ленинграде","died in Leningrad","נפטר בלנינגרד"), TREE, "../fleitman/istochniki.html#mogily"),
- ("s", FL, (1938,10,12), "ns", F+"ilya", ("Дора (Добра) Флейтман, жена Ильи","Dora (Dobra) Fleitman, wife of Ilya","דורה (דוברה) פלייטמן, אשת איליה"), ("умерла в Ленинграде","died in Leningrad","נפטרה בלנינגרד"), TREE, "../fleitman/istochniki.html#mogily"),
+ ("s", FL, (1938,5,21), "ns", F+"ilya", ("Илья (Эли) Флейтман","Ilya (Eli) Fleitman","איליה (אלי) פלייטמן"), ("умер в Ленинграде","died in Leningrad","נפטר בלנינגרד"), STONE, "../fleitman/istochniki.html#plita-ilya"),
+ ("s", FL, (1938,10,12), "ns", F+"ilya", ("Дора (Добра) Флейтман, жена Ильи","Dora (Dobra) Fleitman, wife of Ilya","דורה (דוברה) פלייטמן, אשת איליה"), ("умерла в Ленинграде","died in Leningrad","נפטרה בלנינגרד"), STONE, "../fleitman/istochniki.html#plita-ilya"),
+ ("s", FL, (1969,5,31), "ns", "../fleitman/#abram", ("Ольга (Голда) Флейтман, жена Абрама","Olga (Golda) Fleitman, wife of Abram","אולגה (גולדה) פלייטמן, אשת אברם"), ("умерла","died","נפטרה"), NET, "../fleitman/#abram-3"),
+ ("r", DR, (1905,12,19), "os", "../dreiden/persony.html#simon", ("Симон Дрейден","Simon Dreiden","סימון דריידן"), ("родился в Петербурге","was born in Petersburg","נולד בפטרבורג"), METR, "../dreiden/persony.html#simon-1"),
+ ("s", DR, (1991,12,4), "ns", "../dreiden/persony.html#simon", ("Симон Дрейден","Simon Dreiden","סימון דריידן"), ("умер в Москве","died in Moscow","נפטר במוסקבה"), ("карточка","entry","כרטיס"), "../dreiden/persony.html#simon"),
+ ("r", DR, (1910,4,14), "os", "../dreiden/persony.html#aleksandr", ("Александр Дрейден","Aleksandr Dreiden","אלכסנדר דריידן"), ("родился в Петербурге","was born in Petersburg","נולד בפטרבורג"), METR, "../dreiden/persony.html#aleksandr-1"),
+ ("s", DR, (1971,9,23), "ns", "../dreiden/persony.html#grigoriy", ("Григорий Дрейден","Grigory Dreiden","גריגורי דריידן"), ("умер в Ленинграде","died in Leningrad","נפטר בלנינגרד"), STONE, "https://gravlov.com/person/94529"),
+ ("s", DR, (1972,5,11), "ns", "../dreiden/persony.html#bella", ("Белла Миникес, жена Григория","Bella Minikes, wife of Grigory","בלה מיניקס, אשת גריגורי"), ("умерла в Ленинграде","died in Leningrad","נפטרה בלנינגרד"), STONE, "https://gravlov.com/person/94529"),
+ ("r", DR, (1930,6,5), "ns", "../dreiden/persony.html#vladimir", ("Владимир Дрейден","Vladimir Dreiden","ולדימיר דריידן"), ("родился в Ленинграде","was born in Leningrad","נולד בלנינגרד"), STONE, "https://gravlov.com/person/94529"),
+ ("s", DR, (2005,2,16), "ns", "../dreiden/persony.html#vladimir", ("Владимир Дрейден","Vladimir Dreiden","ולדימיר דריידן"), ("умер в Петербурге","died in Petersburg","נפטר בפטרבורג"), STONE, "https://gravlov.com/person/94529"),
+ ("r", DR, (1941,9,14), "ns", "../dreiden/persony.html#sergey", ("Сергей Дрейден","Sergey Dreiden","סרגיי דריידן"), ("родился в Новосибирске","was born in Novosibirsk","נולד בנובוסיבירסק"), ("карточка","entry","כרטיס"), "../dreiden/persony.html#sergey"),
 ]
 # Еврейские даты, записанные в самих документах: (день, месяц от тишрея)
 CHECK = {(1919,6,15): (17,"9"), (1900,3,22): (5,"7"), (1902,11,15): (28,"2"), (1904,9,4): (8,"1"), (1911,5,12): (27,"8"), (1914,1,12): (27,"4"), (1938,3,21): (18,"6b"),
-         (1888,2,9): (9,"6"), (1890,1,25): (16,"5"), (1892,12,20): (13,"4"), (1903,1,11): (25,"4"), (1894,10,2): (14,"1"), (1904,1,22): (18,"5")}
+         (1888,2,9): (9,"6"), (1890,1,25): (16,"5"), (1892,12,20): (13,"4"), (1903,1,11): (25,"4"), (1894,10,2): (14,"1"), (1904,1,22): (18,"5"),
+         (1905,12,19): (4,"4"), (1910,4,14): (18,"7")}
 DICT = '<a href="../eisurowicz/istochniki.html#ukazatel">%s</a>'
 BORIS = ("Видимо, это старый стиль: 23 ноября записано уже в Берне в 1904 году, по российским бумагам, а " + DICT % "американский словарь" + " называет 6 декабря, то есть 23 ноября плюс 13 дней. Против: год в словаре другой, 1882. Если стиль новый — 1 кислева.",
          "Apparently this is Old Style: 23 November is already written in Bern in 1904, from Russian papers, and an " + DICT % "American dictionary" + " gives 6 December, that is, 23 November plus 13 days. Against: the dictionary has a different year, 1882. If New Style: 1 Kislev.",
@@ -175,6 +186,8 @@ def row(r):
             f"По новому или старому стилю дан день, источник не говорит. Если по старому — {alt[0]}.",
             f"The source does not say whether the day is New or Old Style. If Old Style: {alt[1]}.",
             f"המקור אינו מציין אם היום לפי הלוח החדש או הישן. אם לפי הישן: {alt[2]}.")) + "</p>"
+    if ymd == (1938, 5, 21):
+        note = '<p class="person-meta">' + spans(("На иврите на плите стоит другой день, 10 ияра.", "The Hebrew on the stone gives another day, 10 Iyar.", "בעברית על המצבה כתוב יום אחר, י׳ באייר.")) + "</p>"
     if ymd == (1881, 11, 23):
         note = '<p class="person-meta">' + spans(BORIS) + "</p>"
     ext = ' target="_blank" rel="noopener"' if shref.startswith("http") else ""

@@ -86,7 +86,7 @@
     });
   }
 
-  function fromHash() { return ["eisurovich", "korets", "fleitman"].indexOf(location.hash.slice(1)) < 0 ? "" : location.hash.slice(1); }
+  function fromHash() { return ["eisurovich", "korets", "fleitman", "dreiden"].indexOf(location.hash.slice(1)) < 0 ? "" : location.hash.slice(1); }
   filter.addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b) return;

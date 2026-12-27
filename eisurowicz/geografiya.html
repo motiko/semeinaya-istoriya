@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-ru="География Эйсуровичей — Семейная история" data-en="Eisurowicz geography — Family history" data-he="הגאוגרפיה של משפחת אייסורוביץ׳ — היסטוריה משפחתית">География Эйсуровичей — Семейная история</title>
+  <meta name="description" content="Карта и таблицы: где жили Эйсуровичи с 1816 по 1957 год, от Купишкиса и Севастополя до Баку, Вильны и Нью-Йорка, и по каким документам это известно." data-ru="Карта и таблицы: где жили Эйсуровичи с 1816 по 1957 год, от Купишкиса и Севастополя до Баку, Вильны и Нью-Йорка, и по каким документам это известно." data-en="A map and tables: where the Eisurowicz family lived from 1816 to 1957, from Kupiškis and Sevastopol to Baku, Vilna and New York, and by which documents we know it." data-he="מפה וטבלאות: היכן גרו בני אייסורוביץ׳ מ־1816 עד 1957, מקופישקיס וסבסטופול ועד באקו, וילנה וניו יורק, ולפי אילו מסמכים הדבר ידוע.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Семейная история">
+  <meta property="og:title" content="География Эйсуровичей — Семейная история">
+  <meta property="og:description" content="Карта и таблицы: где жили Эйсуровичи с 1816 по 1957 год, от Купишкиса и Севастополя до Баку, Вильны и Нью-Йорка, и по каким документам это известно.">
+  <meta property="og:url" content="https://semeinaya-istoriya.vercel.app/eisurowicz/geografiya.html">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://semeinaya-istoriya.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,620;1,7..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    .geo-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; align-items: center; margin: 1rem 0 0.5rem; font-size: 0.95rem; }
+    .geo-controls label { white-space: nowrap; cursor: pointer; }
+    .geo-controls input[type="range"] { vertical-align: middle; width: 11rem; }
+    .geo-map { --geo-w: min(94vw, 88rem); width: var(--geo-w); max-width: none; margin: 0.6rem calc(50% - var(--geo-w) / 2) 0.4rem; height: min(90vh, 51rem); min-height: 22rem; border: 1px solid var(--line); direction: ltr; background: #efe7d8; }
+    .geo-map.leaflet-container { font-family: inherit; }
+    .geo-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; font-size: 0.9rem; color: var(--muted); margin: 0 0 1.2rem; }
+    .geo-legend svg { vertical-align: middle; margin-inline-end: 0.3rem; }
+    .geo-label { background: rgba(247, 241, 230, 0.93); border: 1px solid var(--line); color: var(--ink); box-shadow: none; padding: 0.05rem 0.4rem; font-size: 0.85rem; line-height: 1.25; white-space: normal; width: max-content; max-width: 13rem; direction: ltr; text-align: left; }
+    .geo-label .n { font-weight: 700; }
+    .geo-label .y { color: var(--seal); font-size: 0.8rem; font-variant-numeric: lining-nums; }
+    .geo-label.top::before, .geo-label.bottom::before, .geo-label.left::before, .geo-label.right::before { display: none; }
+    .geo-mv { position: relative; width: 0; height: 0; }
+    .geo-mv span { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; direction: ltr; font-size: 0.75rem; line-height: 1.1; color: var(--seal); background: rgba(247, 241, 230, 0.8); padding: 0 0.25rem; border-radius: 2px; }
+    .geo-mv.d span { color: #6b5246; font-style: italic; }
+    .geo-pop { margin: 0; padding: 0; list-style: none; max-width: 17rem; font-size: 0.86rem; line-height: 1.4; }
+    .geo-pop li { margin: 0.35rem 0; padding-top: 0.3rem; border-top: 1px solid var(--line); }
+    .geo-pop li:first-child { border-top: 0; padding-top: 0; }
+    .geo-pop .d { color: var(--seal); font-style: italic; }
+    .geo-arrow { color: var(--seal); font-size: 0.8rem; line-height: 1; text-align: center; }
+    .geo-arrow.d { opacity: 0.7; }
+    .geo-fail { margin: 1rem 0; }
+    td.c-year { white-space: nowrap; }
+    #places-docs td.c-grp { font-weight: 600; }
+    #places-docs tr.grp-start > td { border-top: 2px solid var(--line); }
+    td.c-coord, td.c-dist { white-space: nowrap; }
+    tr[id] { scroll-margin-top: 5rem; }
+    .geo-hide { display: none; }
+    .leaflet-popup-content a { color: var(--seal); }
+  </style>
+  <script src="../site-lang-boot.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content"><span class="l-ru">К тексту</span><span class="l-en">To the text</span><span class="l-he">אל הטקסט</span></a>
+  <div class="sheet">
+    <header>
+      <div class="mast">
+      <a class="brand" href="../index.html"><span class="l-ru">Семейная история</span><span class="l-en">Family history</span><span class="l-he">היסטוריה משפחתית</span></a>
+      <div class="lang-switch" role="group" aria-label="Язык" data-ru="Язык" data-en="Language" data-he="שפה">
+        <button type="button" data-lang="ru">рус</button>
+        <button type="button" data-lang="en">en</button>
+        <button type="button" data-lang="he">עב</button>
+      </div>
+      </div>
+      <nav aria-label="Разделы" data-ru="Разделы" data-en="Sections" data-he="מדורים">
+      <a href="../semyi/" aria-current="page"><span class="l-ru">Семьи</span><span class="l-en">Families</span><span class="l-he">משפחות</span></a>
+      <a href="../places/"><span class="l-ru">Места</span><span class="l-en">Places</span><span class="l-he">מקומות</span></a>
+      <a href="../topics/"><span class="l-ru">Темы</span><span class="l-en">Topics</span><span class="l-he">נושאים</span></a>
+      <a href="../dna/"><span class="l-ru">ДНК</span><span class="l-en">DNA</span><span class="l-he">דנ״א</span></a>
+      <a href="../sources/"><span class="l-ru">Источники</span><span class="l-en">Sources</span><span class="l-he">מקורות</span></a>
+      <a href="../documents/"><span class="l-ru">Документы</span><span class="l-en">Documents</span><span class="l-he">מסמכים</span></a>
+      </nav>
+    </header>
+    <main id="content">
+      <nav class="local-nav" aria-label="Эйсурович" data-ru="Эйсурович" data-en="Eisurovich" data-he="אייסורוביץ'">
+        <span class="local-nav-label"><span class="l-ru">Эйсурович →</span><span class="l-en">Eisurovich →</span><span class="l-he">אייסורוביץ' ←</span></span>
+        <a href="./"><span class="l-ru">Обзор</span><span class="l-en">Overview</span><span class="l-he">סקירה</span></a>
+        <a href="istoriya.html"><span class="l-ru">История</span><span class="l-en">History</span><span class="l-he">היסטוריה</span></a>
+        <a href="vetvi.html"><span class="l-ru">Ветви</span><span class="l-en">Branches</span><span class="l-he">ענפים</span></a>
+        <a href="pokoleniya.html"><span class="l-ru">Поколения</span><span class="l-en">Generations</span><span class="l-he">דורות</span></a>
+        <a href="geografiya.html" aria-current="page"><span class="l-ru">География</span><span class="l-en">Geography</span><span class="l-he">גאוגרפיה</span></a>
+        <a href="persony.html"><span class="l-ru">Персоны</span><span class="l-en">People</span><span class="l-he">אנשים</span></a>
+        <a href="familiya.html"><span class="l-ru">Фамилия</span><span class="l-en">Surname</span><span class="l-he">שם המשפחה</span></a>
+        <a href="istochniki.html"><span class="l-ru">Источники</span><span class="l-en">Sources</span><span class="l-he">מקורות</span></a>
+      </nav>
+      <p class="kicker"><span class="l-ru">Линия 1</span><span class="l-en">Line 1</span><span class="l-he"><bdi dir="rtl">קו 1</bdi></span></p>
+      <h1><span class="l-ru">География семьи</span><span class="l-en">Where the family lived and moved</span><span class="l-he"><bdi dir="rtl">הגאוגרפיה של המשפחה</bdi></span></h1>
+      <p class="lede"><span class="l-ru">Где документы застают Эйсуровичей с 1816 по 1957 год и какие переезды из этого видны. К каждой строке дана ссылка на документ, источник или карточку человека.</span><span class="l-en">Where the documents find the Eisurowicz family from 1816 to 1957, and which moves can be seen from this. Each row links to a document, a source or the person’s card.</span><span class="l-he"><bdi dir="rtl">היכן המסמכים מוצאים את בני אייסורוביץ׳ מ־1816 עד 1957, ואילו מעברים עולים מכך. בכל שורה קישור למסמך, למקור או לכרטיס האדם.</bdi></span></p>
+      <p><span class="l-ru"><strong>Точно</strong>: известно, о ком речь и где он жил. <strong>Сомнительно</strong>: человек или год определены по косвенным доводам, причина указана в строке. Поездки <a href="boris.html#ort">Бориса</a> по миру и короткие остановки на карту не вынесены.</span><span class="l-en"><strong>Certain</strong>: it is known who is meant and where he lived. <strong>Doubtful</strong>: the person or the year is established by indirect arguments; the reason is given in the row. <a href="boris.html#ort">Boris</a>’s travels round the world and short stays are not on the map.</span><span class="l-he"><bdi dir="rtl"><strong>בוודאות</strong>: ידוע במי מדובר והיכן גר. <strong>בספק</strong>: האדם או השנה נקבעו לפי נימוקים עקיפים, והסיבה מצוינת בשורה. מסעותיו של <a href="boris.html#ort">בוריס</a> בעולם ושהיות קצרות אינם במפה.</bdi></span></p>
+
+      <div class="geo-controls" id="geo-controls">
+        <label><input type="checkbox" id="f-sure" checked> <span class="l-ru">Точно</span><span class="l-en">Certain</span><span class="l-he">בוודאות</span></label>
+        <label><input type="checkbox" id="f-doubt" checked> <span class="l-ru">Сомнительно</span><span class="l-en">Doubtful</span><span class="l-he">בספק</span></label>
+        <label><span class="l-ru">По год:</span><span class="l-en">Up to year:</span><span class="l-he">עד שנה:</span> <input type="range" id="f-year" min="1816" max="1957" value="1957" step="1"> <output id="f-year-out">1957</output></label>
+      </div>
+      <div id="map" class="geo-map" role="region" aria-label="Карта" data-ru="Карта передвижений" data-en="Map of moves" data-he="מפת מעברים"></div>
+      <p class="geo-fail geo-hide" id="map-fail"><span class="l-ru">Карта не загрузилась. Те же сведения даны в таблицах ниже.</span><span class="l-en">The map did not load. The same information is in the tables below.</span><span class="l-he">המפה לא נטענה. אותם נתונים מופיעים בטבלאות שלהלן.</span></p>
+      <div class="geo-legend" aria-hidden="true">
+        <span><svg width="26" height="14"><circle cx="13" cy="7" r="6" fill="#6e2a24" stroke="#6e2a24"/></svg><span class="l-ru">место, точно</span><span class="l-en">place, certain</span><span class="l-he">מקום, בוודאות</span></span>
+        <span><svg width="26" height="14"><circle cx="13" cy="7" r="6" fill="#f7f1e6" stroke="#6e2a24" stroke-width="2" stroke-dasharray="3 3"/></svg><span class="l-ru">место, сомнительно</span><span class="l-en">place, doubtful</span><span class="l-he">מקום, בספק</span></span>
+        <span><svg width="34" height="14"><line x1="1" y1="7" x2="33" y2="7" stroke="#6e2a24" stroke-width="3"/></svg><span class="l-ru">переезд, точно</span><span class="l-en">move, certain</span><span class="l-he">מעבר, בוודאות</span></span>
+        <span><svg width="34" height="14"><line x1="1" y1="7" x2="33" y2="7" stroke="#8a6a5a" stroke-width="2" stroke-dasharray="6 6"/></svg><span class="l-ru">переезд, сомнительно</span><span class="l-en">move, doubtful</span><span class="l-he">מעבר, בספק</span></span>
+      </div>
+      <p><span class="l-ru">Стрелка идёт от места приписки или прежнего места к месту, где документ застаёт человека. Линия показывает связь двух мест в документе, а не дорогу. Рядом с названием места подписаны годы записей, у линии — годы переезда; на карте видны только записи, которые выбраны фильтрами. Нажмите на метку, чтобы увидеть людей.</span><span class="l-en">An arrow runs from the place of registration or the earlier place to the place where the document finds the person. A line shows the tie of two places in a document, not a road. Next to a place name are the years of its entries, and next to a line the years of the move; the map shows only the entries selected by the filters. Click a marker to see the people.</span><span class="l-he">החץ יוצא ממקום הרישום או מהמקום הקודם אל המקום שבו המסמך מוצא את האדם. הקו מראה קשר בין שני מקומות במסמך, לא דרך. ליד שם המקום מצוינות שנות הרשומות, ליד הקו — שנות המעבר; במפה מופיעות רק הרשומות שנבחרו במסננים. לחצו על סמן כדי לראות את האנשים.</span></p>
+
+      <h2 id="tochno"><span class="l-ru">Точно</span><span class="l-en">Certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></h2>
+      <div class="table-wrap">
+        <table id="events-sure">
+          <thead><tr><th><span class="l-ru">Год</span><span class="l-en">Year</span><span class="l-he"><bdi dir="rtl">שנה</bdi></span></th><th><span class="l-ru">Место</span><span class="l-en">Place</span><span class="l-he"><bdi dir="rtl">מקום</bdi></span></th><th><span class="l-ru">Кто</span><span class="l-en">Who</span><span class="l-he"><bdi dir="rtl">מי</bdi></span></th><th><span class="l-ru">Что говорит документ</span><span class="l-en">What the document says</span><span class="l-he"><bdi dir="rtl">מה אומר המסמך</bdi></span></th><th><span class="l-ru">Источник</span><span class="l-en">Source</span><span class="l-he"><bdi dir="rtl">מקור</bdi></span></th></tr></thead>
+          <tbody>
+            <tr id="e-1816" data-event data-group="sure" data-place="kup" data-year="1816">
+              <td class="c-year"><span class="l-ru">1816</span><span class="l-en">1816</span><span class="l-he"><bdi dir="rtl">1816</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Купишкис</span><span class="l-en">Kupiškis</span><span class="l-he"><bdi dir="rtl">קופישקיס</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#leyba">Лейба</a>, сын <a href="persony.html#shmuel">Шмуэля</a>, глава семьи из шести человек</span><span class="l-en"><a href="persony.html#leyba">Leyba</a>, son of <a href="persony.html#shmuel">Shmuel</a>, head of a family of six</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#leyba">לייבה</a> בן <a href="persony.html#shmuel">שמואל</a>, ראש משפחה בת שש נפשות</bdi></span></td>
+              <td class="c-what"><span class="l-ru">Список: семья живёт в Купишкисе.</span><span class="l-en">A list: the family lives in Kupiškis.</span><span class="l-he"><bdi dir="rtl">רשימה: המשפחה גרה בקופישקיס.</bdi></span></td>
+              <td class="c-src"><a href="dokumenty/reviziya-1816-kupishkis.html"><span class="l-ru">текст списка</span><span class="l-en">text of the list</span><span class="l-he"><bdi dir="rtl">נוסח הרשימה</bdi></span></a></td>
+            </tr>
+            <tr id="e-1858" data-event data-group="sure" data-place="kup" data-year="1858">
+              <td class="c-year"><span class="l-ru">1858</span><span class="l-en">1858</span><span class="l-he"><bdi dir="rtl">1858</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Купишкис</span><span class="l-en">Kupiškis</span><span class="l-he"><bdi dir="rtl">קופישקיס</bdi></span></td>
+              <td class="c-who"><span class="l-ru">Братья <a href="persony.html#itsko">Ицко</a> и <a href="persony.html#izrail-yankel">Израиль Янкель</a> с жёнами <a href="persony.html#leya">Леей</a> и <a href="persony.html#basya">Басей</a></span><span class="l-en">The brothers <a href="persony.html#itsko">Itsko</a> and <a href="persony.html#izrail-yankel">Izrail Yankel</a> with their wives <a href="persony.html#leya">Leya</a> and <a href="persony.html#basya">Basya</a></span><span class="l-he"><bdi dir="rtl">האחים <a href="persony.html#itsko">איצקו</a> ו<a href="persony.html#izrail-yankel">ישראל יענקל</a> עם נשותיהם <a href="persony.html#leya">לאה</a> ו<a href="persony.html#basya">בסיה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Ревизская сказка: живут одним домом. Третий брат, <a href="persony.html#khaim">Хаим</a>, и дядя, <a href="persony.html#abram">Абрам</a>, с 1856 года «въ неизвѣстной отлучкѣ».</span><span class="l-en">Revision list: they share one house. The third brother, <a href="persony.html#khaim">Khaim</a>, and their uncle <a href="persony.html#abram">Abram</a> have been away, whereabouts unknown, since 1856.</span><span class="l-he"><bdi dir="rtl">רשימת מפקד: גרים בבית אחד. האח השלישי, <a href="persony.html#khaim">חיים</a>, והדוד <a href="persony.html#abram">אברם</a> נעדרים מאז 1856, ומקומם אינו ידוע.</bdi></span></td>
+              <td class="c-src"><a href="dokumenty/reviziya-1858-kupishkis.html"><span class="l-ru">текст сказки</span><span class="l-en">text of the list</span><span class="l-he"><bdi dir="rtl">נוסח הרשימה</bdi></span></a></td>
+            </tr>
+            <tr id="e-1875" data-event data-group="sure" data-place="sev" data-year="1875">
+              <td class="c-year"><span class="l-ru">1875</span><span class="l-en">1875</span><span class="l-he"><bdi dir="rtl">1875</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Севастополь</span><span class="l-en">Sevastopol</span><span class="l-he"><bdi dir="rtl">סבסטופול</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#mikhail">Михаил</a>, старший сын <a href="persony.html#lipman">Липмана</a></span><span class="l-en"><a href="persony.html#mikhail">Mikhail</a>, <a href="persony.html#lipman">Lipman</a>’s eldest son</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#mikhail">מיכאיל</a>, בנו הבכור של <a href="persony.html#lipman">ליפמן</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Личное дело: «1875, Севастополь».</span><span class="l-en">Personal file: born 1875, Sevastopol.</span><span class="l-he"><bdi dir="rtl">תיק אישי: נולד ב־1875, סבסטופול.</bdi></span></td>
+              <td class="c-src"><a href="dokumenty/svodka-2014.html#gaark-p150"><span class="l-ru">текст выписки</span><span class="l-en">text of the extract</span><span class="l-he"><bdi dir="rtl">נוסח התמצית</bdi></span></a></td>
+            </tr>
+            <tr id="e-1877" data-event data-group="sure" data-place="kup" data-year="1877">
+              <td class="c-year"><span class="l-ru">1877</span><span class="l-en">1877</span><span class="l-he"><bdi dir="rtl">1877</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Купишкис</span><span class="l-en">Kupiškis</span><span class="l-he"><bdi dir="rtl">קופישקיס</bdi></span></td>
+              <td class="c-who"><span class="l-ru">Братья <a href="persony.html#lipman">Липман</a> и <a href="persony.html#movsha-leyba">Мовша Лейба</a></span><span class="l-en">The brothers <a href="persony.html#lipman">Lipman</a> and <a href="persony.html#movsha-leyba">Movsha Leyba</a></span><span class="l-he"><bdi dir="rtl">האחים <a href="persony.html#lipman">ליפמן</a> ו<a href="persony.html#movsha-leyba">מובשה לייבה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Список плательщиков сбора: оба не бедные, у обоих есть дом. <a href="persony.html#lipman">Липман</a> приписан к Купишкису, хотя сын его родился уже в Севастополе.</span><span class="l-en">List of taxpayers: neither is poor, each has a house. <a href="persony.html#lipman">Lipman</a> is registered in Kupiškis, though his son had already been born in Sevastopol.</span><span class="l-he"><bdi dir="rtl">רשימת משלמי מס: שניהם אינם עניים, ולכל אחד בית. <a href="persony.html#lipman">ליפמן</a> רשום בקופישקיס, אף שבנו כבר נולד בסבסטופול.</bdi></span></td>
+              <td class="c-src"><a href="dokumenty/korobochnyi-1877-kupishkis.html"><span class="l-ru">текст списка</span><span class="l-en">text of the list</span><span class="l-he"><bdi dir="rtl">נוסח הרשימה</bdi></span></a></td>
+            </tr>
+            <tr id="e-1880" data-event data-group="sure" data-place="mel" data-year="1880">
+              <td class="c-year"><span class="l-ru">5 мая 1880</span><span class="l-en">5 May 1880</span><span class="l-he"><bdi dir="rtl">5 במאי 1880</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Мелитополь</span><span class="l-en">Melitopol</span><span class="l-he"><bdi dir="rtl">מליטופול</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#aaron-moiseevich">Аарон</a>, племянник <a href="persony.html#lipman">Липмана</a></span><span class="l-en"><a href="persony.html#aaron-moiseevich">Aaron</a>, <a href="persony.html#lipman">Lipman</a>’s nephew</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#aaron-moiseevich">אהרן</a>, אחיינו של <a href="persony.html#lipman">ליפמן</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Заявление на паспорт, Вильна, 1923 год: родился в Мелитополе.</span><span class="l-en">Passport application, Vilna, 1923: born in Melitopol.</span><span class="l-he"><bdi dir="rtl">בקשה לדרכון, וילנה, 1923: נולד במליטופול.</bdi></span></td>
+              <td class="c-src"><a href="persony.html#aaron-moiseevich"><span class="l-ru">карточка</span><span class="l-en">card</span><span class="l-he"><bdi dir="rtl">כרטיס</bdi></span></a></td>
+            </tr>
+            <tr id="e-1890" data-event data-group="sure" data-place="sev" data-year="1890">
+              <td class="c-year"><span class="l-ru">1890–1909</span><span class="l-en">1890–1909</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1890–1909</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Севастополь</span><span class="l-en">Sevastopol</span><span class="l-he"><bdi dir="rtl">סבסטופול</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#lipman">Липман</a> с семьёй</span><span class="l-en"><a href="persony.html#lipman">Lipman</a> and his family</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#lipman">ליפמן</a> ומשפחתו</bdi></span></td>
+              <td class="c-what"><span class="l-ru">Купец, земский избиратель, присяжный; в 1895 году среди владельцев <a href="dokumenty/vsya-rossiya-1895.html">известковых заводов</a>. Здесь родились <a href="persony.html#izrail">Израиль</a> (1890) и <a href="persony.html#david">Давид</a> (1893). <a href="persony.html#lipman">Липман</a> умер в Севастополе 28 августа 1909 года.</span><span class="l-en">Merchant, zemstvo voter, juror; in 1895 among the owners of <a href="dokumenty/vsya-rossiya-1895.html">lime works</a>. <a href="persony.html#izrail">Izrail</a> (1890) and <a href="persony.html#david">David</a> (1893) were born here. <a href="persony.html#lipman">Lipman</a> died in Sevastopol on 28 August 1909.</span><span class="l-he"><bdi dir="rtl">סוחר, בוחר לזמסטבו, מושבע; ב־1895 בין בעלי <a href="dokumenty/vsya-rossiya-1895.html">מפעלי הסיד</a>. כאן נולדו <a href="persony.html#izrail">ישראל</a> (1890) ו<a href="persony.html#david">דוד</a> (1893). <a href="persony.html#lipman">ליפמן</a> נפטר בסבסטופול ב־28 באוגוסט 1909.</bdi></span></td>
+              <td class="c-src"><a href="dokumenty/svodka-2014.html#god-1890"><span class="l-ru">текст в «сводке»</span><span class="l-en">text in the digest</span><span class="l-he"><bdi dir="rtl">הנוסח ב«לקט»</bdi></span></a></td>
+            </tr>
+            <tr id="e-1892" data-event data-group="sure" data-place="kup" data-year="1892">
+              <td class="c-year"><span class="l-ru">1892</span><span class="l-en">1892</span><span class="l-he"><bdi dir="rtl">1892</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Купишкис</span><span class="l-en">Kupiškis</span><span class="l-he"><bdi dir="rtl">קופישקיס</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#izrail-yankel">Израиль Янкель</a>, его сыновья <a href="persony.html#manel-izrailya">Манель</a> и <a href="persony.html#eliash-rubin">Элиаш Рубин</a>, племянники <a href="persony.html#manko">Манко</a> и <a href="persony.html#berko">Берко</a></span><span class="l-en"><a href="persony.html#izrail-yankel">Izrail Yankel</a>, his sons <a href="persony.html#manel-izrailya">Manel</a> and <a href="persony.html#eliash-rubin">Eliash Rubin</a>, his nephews <a href="persony.html#manko">Manko</a> and <a href="persony.html#berko">Berko</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#izrail-yankel">ישראל יענקל</a>, בניו <a href="persony.html#manel-izrailya">מנל</a> ו<a href="persony.html#eliash-rubin">אליאש רובין</a>, אחייניו <a href="persony.html#manko">מנקו</a> ו<a href="persony.html#berko">ברקו</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Список плательщиков сбора: все пятеро отсутствуют в местечке. Куда они уехали, не сказано.</span><span class="l-en">List of taxpayers: all five are absent from the town. Where they went is not said.</span><span class="l-he"><bdi dir="rtl">רשימת משלמי מס: כל החמישה נעדרים מן העיירה. לאן עברו לא נאמר.</bdi></span></td>
+              <td class="c-src"><a href="dokumenty/korobochnyi-1892-kupishkis.html"><span class="l-ru">текст списка</span><span class="l-en">text of the list</span><span class="l-he"><bdi dir="rtl">נוסח הרשימה</bdi></span></a></td>
+            </tr>
+            <tr id="e-1899" data-event data-group="sure" data-place="sim" data-year="1899">
+              <td class="c-year"><span class="l-ru">1899</span><span class="l-en">1899</span><span class="l-he"><bdi dir="rtl">1899</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Симферополь</span><span class="l-en">Simferopol</span><span class="l-he"><bdi dir="rtl">סימפרופול</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#lipman">Липман</a></span><span class="l-en"><a href="persony.html#lipman">Lipman</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#lipman">ליפמן</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Семейный список мещан-евреев Симферополя.</span><span class="l-en">Family list of the Jewish townspeople of Simferopol.</span><span class="l-he"><bdi dir="rtl">רשימת המשפחות של העירונים היהודים בסימפרופול.</bdi></span></td>
+              <td class="c-src"><a href="dokumenty/svodka-2014.html#god-1909"><span class="l-ru">текст в «сводке»</span><span class="l-en">text in the digest</span><span class="l-he"><bdi dir="rtl">הנוסח ב«לקט»</bdi></span></a></td>
+            </tr>
+            <tr id="e-1902" data-event data-group="sure" data-place="sim" data-year="1902">
+              <td class="c-year"><span class="l-ru">1902–1904</span><span class="l-en">1902–1904</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1902–1904</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Симферополь</span><span class="l-en">Simferopol</span><span class="l-he"><bdi dir="rtl">סימפרופול</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#mikhail">Михаил</a> и <a href="persony.html#elizaveta">Елизавета</a>, их дети <a href="persony.html#genrieta">Генриэта</a> и <a href="persony.html#lev">Лев</a></span><span class="l-en"><a href="persony.html#mikhail">Mikhail</a> and <a href="persony.html#elizaveta">Elizaveta</a>, their children <a href="persony.html#genrieta">Genrieta</a> and <a href="persony.html#lev">Lev</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#mikhail">מיכאיל</a> ו<a href="persony.html#elizaveta">יליזבטה</a>, ילדיהם <a href="persony.html#genrieta">הנרייטה</a> ו<a href="persony.html#lev">לב</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Метрические книги: рождение дочери, 15 ноября 1902 года, и <a href="dokumenty/metrika-1904-simferopol-lev.html">сына</a>, 4 сентября 1904 года. Отец — «симферопольскій мѣщанинъ».</span><span class="l-en">Metric books: the birth of a daughter, 15 November 1902, and of a <a href="dokumenty/metrika-1904-simferopol-lev.html">son</a>, 4 September 1904. The father is a Simferopol townsman.</span><span class="l-he"><bdi dir="rtl">ספרי המטריקות: לידת בת, 15 בנובמבר 1902, ו<a href="dokumenty/metrika-1904-simferopol-lev.html">בן</a>, 4 בספטמבר 1904. האב הוא עירוני של סימפרופול.</bdi></span></td>
+              <td class="c-src"><a href="dokumenty/metrika-1902-simferopol.html"><span class="l-ru">текст записи</span><span class="l-en">text of the entry</span><span class="l-he"><bdi dir="rtl">נוסח הרישום</bdi></span></a></td>
+            </tr>
+            <tr id="e-1904b" data-event data-group="sure" data-place="ber" data-year="1904">
+              <td class="c-year"><span class="l-ru">1904–1905</span><span class="l-en">1904–1905</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1904–1905</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Берн</span><span class="l-en">Bern</span><span class="l-he"><bdi dir="rtl">ברן</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#boris">Борис</a></span><span class="l-en"><a href="persony.html#boris">Boris</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#boris">בוריס</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Матрикул Бернского университета: принят на философский факультет 30 ноября 1904 года, отчислен 28 октября 1905 года.</span><span class="l-en">Matriculation register of the University of Bern: admitted to the philosophy faculty on 30 November 1904, struck off on 28 October 1905.</span><span class="l-he"><bdi dir="rtl">ספר הרישום של אוניברסיטת ברן: התקבל לפקולטה לפילוסופיה ב־30 בנובמבר 1904, נמחק ב־28 באוקטובר 1905.</bdi></span></td>
+              <td class="c-src"><a href="dokumenty/matrikul-bern-1904.html"><span class="l-ru">текст записи</span><span class="l-en">text of the entry</span><span class="l-he"><bdi dir="rtl">נוסח הרישום</bdi></span></a></td>
+            </tr>
+            <tr id="e-1905s" data-event data-group="sure" data-place="sim" data-year="1905">
+              <td class="c-year"><span class="l-ru">1905–1912</span><span class="l-en">1905–1912</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1905–1912</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Симферополь</span><span class="l-en">Simferopol</span><span class="l-he"><bdi dir="rtl">סימפרופול</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#slava">Слава</a> с мужем, <a href="../korets/persony/#avram">Аврамом-Ицко Корецким</a>, и детьми</span><span class="l-en"><a href="persony.html#slava">Slava</a> with her husband, <a href="../korets/persony/#avram">Avram-Itsko Koretsky</a>, and children</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#slava">סלבה</a> עם בעלה, <a href="../korets/persony/#avram">אברם־איצקו קורצקי</a>, וילדיהם</bdi></span></td>
+              <td class="c-what"><span class="l-ru">Здесь родились <a href="../korets/persony/#tatiana">Татьяна</a> (1905) и <a href="../korets/persony/#lipa-lyubov">Липа</a> (1912). <a href="../korets/persony/#moisey">Моисей</a> родился в Севастополе 12 октября 1908 года.</span><span class="l-en"><a href="../korets/persony/#tatiana">Tatiana</a> (1905) and <a href="../korets/persony/#lipa-lyubov">Lipa</a> (1912) were born here. <a href="../korets/persony/#moisey">Moisey</a> was born in Sevastopol on 12 October 1908.</span><span class="l-he"><bdi dir="rtl">כאן נולדו <a href="../korets/persony/#tatiana">טטיאנה</a> (1905) ו<a href="../korets/persony/#lipa-lyubov">ליפה</a> (1912). <a href="../korets/persony/#moisey">משה</a> נולד בסבסטופול ב־12 באוקטובר 1908.</bdi></span></td>
+              <td class="c-src"><a href="slava.html"><span class="l-ru">страница Славы</span><span class="l-en">Slava’s page</span><span class="l-he"><bdi dir="rtl">העמוד של סלבה</bdi></span></a></td>
+            </tr>
+            <tr id="e-1905i" data-event data-group="sure" data-place="pet" data-year="1905">
+              <td class="c-year"><span class="l-ru">1905–1906</span><span class="l-en">1905–1906</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1905–1906</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#iosif">Иосиф</a> с женой, <a href="persony.html#dora-vasilevskaya">Дорой Василевской</a></span><span class="l-en"><a href="persony.html#iosif">Iosif</a> with his wife, <a href="persony.html#dora-vasilevskaya">Dora Vasilevskaya</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#iosif">יוסף</a> עם אשתו, <a href="persony.html#dora-vasilevskaya">דורה וסילבסקיה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Студент Горного института. В июле 1905 года арестован за пропаганду в Кронштадте; умер в Петербурге 2 января 1906 года.</span><span class="l-en">Student of the Mining Institute. Arrested in July 1905 for propaganda in Kronstadt; died in Petersburg on 2 January 1906.</span><span class="l-he"><bdi dir="rtl">סטודנט במכון המכרות. נעצר ביולי 1905 על תעמולה בקרונשטט; נפטר בפטרבורג ב־2 בינואר 1906.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#smert-iosifa"><span class="l-ru">текст записи</span><span class="l-en">text of the entry</span><span class="l-he"><bdi dir="rtl">נוסח הרישום</bdi></span></a></td>
+            </tr>
+            <tr id="e-1906" data-event data-group="sure" data-place="pet" data-year="1906">
+              <td class="c-year"><span class="l-ru">1906–1907</span><span class="l-en">1906–1907</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1906–1907</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#boris">Борис</a></span><span class="l-en"><a href="persony.html#boris">Boris</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#boris">בוריס</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Работал в Железнодорожном районе, в организации меньшевистской фракции РСДРП.</span><span class="l-en">Worked in the Railway district, in the organisation of the Menshevik faction of the RSDRP.</span><span class="l-he"><bdi dir="rtl">פעל ברובע הרכבת, בארגון הסיעה המנשביקית של הרסד״ר.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#garvi-1906"><span class="l-ru">источники</span><span class="l-en">sources</span><span class="l-he"><bdi dir="rtl">מקורות</bdi></span></a></td>
+            </tr>
+            <tr id="e-1910" data-event data-group="sure" data-place="pet" data-year="1910">
+              <td class="c-year"><span class="l-ru">1910</span><span class="l-en">1910</span><span class="l-he"><bdi dir="rtl">1910</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#mikhail">Михаил</a></span><span class="l-en"><a href="persony.html#mikhail">Mikhail</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#mikhail">מיכאיל</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Справочник «Весь Петербург», с. 975: Разъезжая, 36.</span><span class="l-en">The directory “Ves Peterburg”, p. 975: 36 Razyezzhaya Street.</span><span class="l-he"><bdi dir="rtl">המדריך «וס פטרבורג», עמ׳ 975: רחוב רזייזז׳איה 36.</bdi></span></td>
+              <td class="c-src"><a href="persony.html#mikhail"><span class="l-ru">карточка</span><span class="l-en">card</span><span class="l-he"><bdi dir="rtl">כרטיס</bdi></span></a></td>
+            </tr>
+            <tr id="e-1911" data-event data-group="sure" data-place="sim" data-year="1911">
+              <td class="c-year"><span class="l-ru">1911</span><span class="l-en">1911</span><span class="l-he"><bdi dir="rtl">1911</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Симферополь</span><span class="l-en">Simferopol</span><span class="l-he"><bdi dir="rtl">סימפרופול</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#anna">Анна</a> и её муж, <a href="persony.html#aron-feldman">Арон Фельдман</a></span><span class="l-en"><a href="persony.html#anna">Anna</a> and her husband, <a href="persony.html#aron-feldman">Aron Feldman</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#anna">אנה</a> ובעלה, <a href="persony.html#aron-feldman">אהרן פלדמן</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Метрическая запись о рождении сына <a href="persony.html#sasha-feldman">Александра</a>: мать — «Юта (она же Анна) Липмановна».</span><span class="l-en">Metric entry of the birth of their son <a href="persony.html#sasha-feldman">Aleksandr</a>: the mother is “Yuta (that is, Anna), daughter of Lipman”.</span><span class="l-he"><bdi dir="rtl">רישום לידת הבן <a href="persony.html#sasha-feldman">אלכסנדר</a>: האם היא «יוטא (היא אנה), בת ליפמן».</bdi></span></td>
+              <td class="c-src"><a href="persony.html#anna"><span class="l-ru">карточка</span><span class="l-en">card</span><span class="l-he"><bdi dir="rtl">כרטיס</bdi></span></a></td>
+            </tr>
+            <tr id="e-1913" data-event data-group="sure" data-place="pet" data-year="1913">
+              <td class="c-year"><span class="l-ru">1913–1914</span><span class="l-en">1913–1914</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1913–1914</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#boris">Борис</a></span><span class="l-en"><a href="persony.html#boris">Boris</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#boris">בוריס</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Слушатель Психоневрологического института. Отсюда весной 1913 года отправился <a href="dokumenty/kunstkamera-1913.html">в Индию и Японию</a>.</span><span class="l-en">Student of the Psychoneurological Institute. From here he set out in spring 1913 <a href="dokumenty/kunstkamera-1913.html">for India and Japan</a>.</span><span class="l-he"><bdi dir="rtl">שומע במכון הפסיכונוירולוגי. מכאן יצא באביב 1913 <a href="dokumenty/kunstkamera-1913.html">להודו וליפן</a>.</bdi></span></td>
+              <td class="c-src"><a href="dokumenty/zhizn-studentov-1913-1914.html"><span class="l-ru">текст заметок</span><span class="l-en">text of the notices</span><span class="l-he"><bdi dir="rtl">נוסח הידיעות</bdi></span></a></td>
+            </tr>
+            <tr id="e-1914" data-event data-group="sure" data-place="mel" data-year="1914">
+              <td class="c-year"><span class="l-ru">1914</span><span class="l-en">1914</span><span class="l-he"><bdi dir="rtl">1914</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Мелитополь</span><span class="l-en">Melitopol</span><span class="l-he"><bdi dir="rtl">מליטופול</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#mikhail">Михаил</a></span><span class="l-en"><a href="persony.html#mikhail">Mikhail</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#mikhail">מיכאיל</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Секретарь общества любителей сценического искусства. В <a href="dokumenty/anketa-gazo-r3345.html">анкете</a> после революции адрес — Воронцовская, 9.</span><span class="l-en">Secretary of the society of amateurs of the stage. In a <a href="dokumenty/anketa-gazo-r3345.html">questionnaire</a> after the revolution his address is 9 Vorontsovskaya Street.</span><span class="l-he"><bdi dir="rtl">מזכיר אגודת חובבי אמנות הבמה. ב<a href="dokumenty/anketa-gazo-r3345.html">שאלון</a> שלאחר המהפכה כתובתו רחוב וורונצובסקיה 9.</bdi></span></td>
+              <td class="c-src"><a href="dokumenty/svodka-2014.html#god-1914"><span class="l-ru">текст в «сводке»</span><span class="l-en">text in the digest</span><span class="l-he"><bdi dir="rtl">הנוסח ב«לקט»</bdi></span></a></td>
+            </tr>
+            <tr id="e-1915" data-event data-group="sure" data-place="feo" data-year="1915">
+              <td class="c-year"><span class="l-ru">1915–1917</span><span class="l-en">1915–1917</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1915–1917</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Феодосия</span><span class="l-en">Feodosia</span><span class="l-he"><bdi dir="rtl">פאודוסיה</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#solomon">Соломон</a>, его жена <a href="persony.html#ganna">Ганна</a>, сын <a href="persony.html#leopold">Леопольд</a></span><span class="l-en"><a href="persony.html#solomon">Solomon</a>, his wife <a href="persony.html#ganna">Ganna</a>, their son <a href="persony.html#leopold">Leopold</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#solomon">שלמה</a>, אשתו <a href="persony.html#ganna">גאנה</a>, בנם <a href="persony.html#leopold">לאופולד</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Метрика сына, 17 (30) марта 1915 года. В апреле 1917 года <a href="persony.html#solomon">Соломона</a> выбрали <a href="solomon.html#profsoyuz-1917">председателем профсоюза хлебных приказчиков</a>.</span><span class="l-en">Their son’s birth entry, 17 (30) March 1915. In April 1917 <a href="persony.html#solomon">Solomon</a> was elected <a href="solomon.html#profsoyuz-1917">chairman of the union of grain clerks</a>.</span><span class="l-he"><bdi dir="rtl">רישום לידת הבן, 17 (30) במרץ 1915. באפריל 1917 נבחר <a href="persony.html#solomon">שלמה</a> <a href="solomon.html#profsoyuz-1917">ליושב ראש איגוד פקידי התבואה</a>.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#metrika-1915-feodosiya"><span class="l-ru">источники</span><span class="l-en">sources</span><span class="l-he"><bdi dir="rtl">מקורות</bdi></span></a></td>
+            </tr>
+            <tr id="e-1917s" data-event data-group="sure" data-place="sim" data-year="1917">
+              <td class="c-year"><span class="l-ru">Ноябрь 1917</span><span class="l-en">November 1917</span><span class="l-he"><bdi dir="rtl">נובמבר 1917</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Симферополь</span><span class="l-en">Simferopol</span><span class="l-he"><bdi dir="rtl">סימפרופול</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#solomon">Соломон</a></span><span class="l-en"><a href="persony.html#solomon">Solomon</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#solomon">שלמה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Председатель Союза служащих губернской продовольственной управы.</span><span class="l-en">Chairman of the union of employees of the provincial food board.</span><span class="l-he"><bdi dir="rtl">יושב ראש איגוד עובדי מועצת המזון של הפלך.</bdi></span></td>
+              <td class="c-src"><a href="dokumenty/svodka-2014.html#god-1917"><span class="l-ru">текст в «сводке»</span><span class="l-en">text in the digest</span><span class="l-he"><bdi dir="rtl">הנוסח ב«לקט»</bdi></span></a></td>
+            </tr>
+            <tr id="e-1917b" data-event data-group="sure" data-place="bak" data-year="1917">
+              <td class="c-year"><span class="l-ru">1917–1921</span><span class="l-en">1917–1921</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1917–1921</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Баку</span><span class="l-en">Baku</span><span class="l-he"><bdi dir="rtl">באקו</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#izrail">Израиль</a>; в 1918 году родился сын <a href="persony.html#aleksandr">Александр</a></span><span class="l-en"><a href="persony.html#izrail">Izrail</a>; his son <a href="persony.html#aleksandr">Aleksandr</a> was born in 1918</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#izrail">ישראל</a>; ב־1918 נולד בנו <a href="persony.html#aleksandr">אלכסנדר</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Член правления профсоюзов, потом работник <a href="istochniki.html#baku-1919-1921">союза пищевиков</a>. В 1921 году его арестовала новая власть.</span><span class="l-en">Member of the board of the trade unions, then an official of <a href="istochniki.html#baku-1919-1921">the food workers’ union</a>. In 1921 the new authorities arrested him.</span><span class="l-he"><bdi dir="rtl">חבר הנהלת האיגודים המקצועיים, אחר כך פעיל ב<a href="istochniki.html#baku-1919-1921">איגוד עובדי המזון</a>. ב־1921 עצר אותו השלטון החדש.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#baku-1917"><span class="l-ru">источники</span><span class="l-en">sources</span><span class="l-he"><bdi dir="rtl">מקורות</bdi></span></a></td>
+            </tr>
+            <tr id="e-1917k" data-event data-group="sure" data-place="kie" data-year="1917">
+              <td class="c-year"><span class="l-ru">1917–1920</span><span class="l-en">1917–1920</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1917–1920</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Киев</span><span class="l-en">Kiev</span><span class="l-he"><bdi dir="rtl">קייב</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#boris">Борис</a></span><span class="l-en"><a href="persony.html#boris">Boris</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#boris">בוריס</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Уполномоченный Киевского комитета помощи евреям: ездил в Луцк, Тарнополь, Кременец, Чернигов.</span><span class="l-en">Agent of the Kiev committee for aid to Jews: travelled to Lutsk, Tarnopol, Kremenets, Chernigov.</span><span class="l-he"><bdi dir="rtl">שליח ועד קייב לעזרת היהודים: נסע ללוצק, טרנופול, קרמניץ וצ׳רניגוב.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#boris-kiev-1917"><span class="l-ru">источники</span><span class="l-en">sources</span><span class="l-he"><bdi dir="rtl">מקורות</bdi></span></a></td>
+            </tr>
+            <tr id="e-1920" data-event data-group="sure" data-place="mos" data-year="1920">
+              <td class="c-year"><span class="l-ru">1920–1921</span><span class="l-en">1920–1921</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1920–1921</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Москва</span><span class="l-en">Moscow</span><span class="l-he"><bdi dir="rtl">מוסקבה</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#boris">Борис</a></span><span class="l-en"><a href="persony.html#boris">Boris</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#boris">בוריס</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Представитель «Джойнта». 3 марта 1921 года уехал в Минск и бежал в Польшу.</span><span class="l-en">Representative of the Joint. On 3 March 1921 he left for Minsk and escaped to Poland.</span><span class="l-he"><bdi dir="rtl">נציג הג׳וינט. ב־3 במרץ 1921 נסע למינסק ונמלט לפולין.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#joint-1920"><span class="l-ru">источники</span><span class="l-en">sources</span><span class="l-he"><bdi dir="rtl">מקורות</bdi></span></a></td>
+            </tr>
+            <tr id="e-1921" data-event data-group="sure" data-place="war" data-year="1921">
+              <td class="c-year"><span class="l-ru">1921–1933</span><span class="l-en">1921–1933</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1921–1933</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Варшава</span><span class="l-en">Warsaw</span><span class="l-he"><bdi dir="rtl">ורשה</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#boris">Борис</a></span><span class="l-en"><a href="persony.html#boris">Boris</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#boris">בוריס</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Один из основателей «Культур-Лиги», потом работал в еврейских школах и ездил по Польше <a href="istochniki.html#lektsii-polsha">с лекциями</a>.</span><span class="l-en">One of the founders of the Kultur-Lige; later worked in Jewish schools and toured Poland <a href="istochniki.html#lektsii-polsha">with lectures</a>.</span><span class="l-he"><bdi dir="rtl">ממייסדי «קולטור־ליגע»; אחר כך עבד בבתי ספר יהודיים ונסע ברחבי פולין <a href="istochniki.html#lektsii-polsha">עם הרצאות</a>.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#kultur-liga-1921"><span class="l-ru">источники</span><span class="l-en">sources</span><span class="l-he"><bdi dir="rtl">מקורות</bdi></span></a></td>
+            </tr>
+            <tr id="e-1923" data-event data-group="sure" data-place="vil" data-year="1923">
+              <td class="c-year"><span class="l-ru">1923–1941</span><span class="l-en">1923–1941</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1923–1941</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Вильна</span><span class="l-en">Vilna</span><span class="l-he"><bdi dir="rtl">וילנה</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#aaron-moiseevich">Аарон</a>, его жена <a href="persony.html#ester-aaron">Эстер</a>, дети <a href="persony.html#gershon-aaron">Гершон</a> и <a href="persony.html#eva-aaron">Ева</a></span><span class="l-en"><a href="persony.html#aaron-moiseevich">Aaron</a>, his wife <a href="persony.html#ester-aaron">Ester</a>, their children <a href="persony.html#gershon-aaron">Gershon</a> and <a href="persony.html#eva-aaron">Eva</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#aaron-moiseevich">אהרן</a>, אשתו <a href="persony.html#ester-aaron">אסתר</a>, ילדיהם <a href="persony.html#gershon-aaron">גרשון</a> ו<a href="persony.html#eva-aaron">חוה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Купец, держал техническую контору. <a href="persony.html#aaron-moiseevich">Аарон</a> и <a href="persony.html#ester-aaron">Эстер</a> погибли в 1941 году, <a href="persony.html#eva-aaron">Ева</a> — в июле 1944 года.</span><span class="l-en">A merchant, he ran a technical office. <a href="persony.html#aaron-moiseevich">Aaron</a> and <a href="persony.html#ester-aaron">Ester</a> perished in 1941, <a href="persony.html#eva-aaron">Eva</a> in July 1944.</span><span class="l-he"><bdi dir="rtl">סוחר, ניהל משרד טכני. <a href="persony.html#aaron-moiseevich">אהרן</a> ו<a href="persony.html#ester-aaron">אסתר</a> נספו ב־1941, <a href="persony.html#eva-aaron">חוה</a> — ביולי 1944.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#vilna-aaron"><span class="l-ru">источники</span><span class="l-en">sources</span><span class="l-he"><bdi dir="rtl">מקורות</bdi></span></a></td>
+            </tr>
+            <tr id="e-1925" data-event data-group="sure" data-place="mos" data-year="1925">
+              <td class="c-year"><span class="l-ru">1925–1939</span><span class="l-en">1925–1939</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1925–1939</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Москва</span><span class="l-en">Moscow</span><span class="l-he"><bdi dir="rtl">מוסקבה</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#izrail">Израиль</a></span><span class="l-en"><a href="persony.html#izrail">Izrail</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#izrail">ישראל</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Справочники «Вся Москва»: Климентовский переулок, 6. В декабре 1939 года <a href="dokumenty/spravka-1939-baku.html">арестован</a>.</span><span class="l-en">The “Vsya Moskva” directories: 6 Klimentovsky Lane. <a href="dokumenty/spravka-1939-baku.html">Arrested</a> in December 1939.</span><span class="l-he"><bdi dir="rtl">מדריכי «וסיה מוסקבה»: סמטת קלימנטובסקי 6. <a href="dokumenty/spravka-1939-baku.html">נעצר</a> בדצמבר 1939.</bdi></span></td>
+              <td class="c-src"><a href="persony.html#izrail-moskva-1927"><span class="l-ru">снимок и разбор</span><span class="l-en">image and analysis</span><span class="l-he"><bdi dir="rtl">תצלום וניתוח</bdi></span></a></td>
+            </tr>
+            <tr id="e-1935" data-event data-group="sure" data-place="ny" data-year="1935">
+              <td class="c-year"><span class="l-ru">1935–1953</span><span class="l-en">1935–1953</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1935–1953</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Нью-Йорк</span><span class="l-en">New York</span><span class="l-he"><bdi dir="rtl">ניו יורק</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#boris">Борис</a></span><span class="l-en"><a href="persony.html#boris">Boris</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#boris">בוריס</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Поселился в Нью-Йорке, отсюда ездил по делам ORT <a href="boris.html#ort">по разным странам</a>. Умер здесь в мае 1953 года.</span><span class="l-en">Settled in New York and from here travelled for ORT <a href="boris.html#ort">to many countries</a>. Died here in May 1953.</span><span class="l-he"><bdi dir="rtl">השתקע בניו יורק, ומכאן נסע בשליחות ORT <a href="boris.html#ort">לארצות רבות</a>. נפטר כאן במאי 1953.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#vezd-1935"><span class="l-ru">источники</span><span class="l-en">sources</span><span class="l-he"><bdi dir="rtl">מקורות</bdi></span></a></td>
+            </tr>
+            <tr id="e-1937" data-event data-group="sure" data-place="sev" data-year="1937">
+              <td class="c-year"><span class="l-ru">1937</span><span class="l-en">1937</span><span class="l-he"><bdi dir="rtl">1937</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Севастополь</span><span class="l-en">Sevastopol</span><span class="l-he"><bdi dir="rtl">סבסטופול</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#mikhail">Михаил</a></span><span class="l-en"><a href="persony.html#mikhail">Mikhail</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#mikhail">מיכאיל</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Умер в 1937 году, похоронен на еврейском кладбище Севастополя.</span><span class="l-en">Died in 1937, buried in the Jewish cemetery of Sevastopol.</span><span class="l-he"><bdi dir="rtl">נפטר ב־1937, נקבר בבית הקברות היהודי בסבסטופול.</bdi></span></td>
+              <td class="c-src"><a href="persony.html#mikhail"><span class="l-ru">карточка</span><span class="l-en">card</span><span class="l-he"><bdi dir="rtl">כרטיס</bdi></span></a></td>
+            </tr>
+            <tr id="e-1942k" data-event data-group="sure" data-place="kaz" data-year="1942">
+              <td class="c-year"><span class="l-ru">1942</span><span class="l-en">1942</span><span class="l-he"><bdi dir="rtl">1942</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Казань</span><span class="l-en">Kazan</span><span class="l-he"><bdi dir="rtl">קאזאן</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#david">Давид</a> с женой, <a href="persony.html#ekaterina">Екатериной</a></span><span class="l-en"><a href="persony.html#david">David</a> with his wife, <a href="persony.html#ekaterina">Yekaterina</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#david">דוד</a> עם אשתו, <a href="persony.html#ekaterina">יקטרינה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Список эвакуированных: приехали из Москвы.</span><span class="l-en">List of evacuees: they came from Moscow.</span><span class="l-he"><bdi dir="rtl">רשימת מפונים: הגיעו ממוסקבה.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#evakuatsiya-1942"><span class="l-ru">источники</span><span class="l-en">sources</span><span class="l-he"><bdi dir="rtl">מקורות</bdi></span></a></td>
+            </tr>
+            <tr id="e-1942s" data-event data-group="sure" data-place="sve" data-year="1942">
+              <td class="c-year"><span class="l-ru">1942</span><span class="l-en">1942</span><span class="l-he"><bdi dir="rtl">1942</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Свердловск</span><span class="l-en">Sverdlovsk</span><span class="l-he"><bdi dir="rtl">סברדלובסק</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#leopold">Леопольд</a> с женой, <a href="persony.html#galina-kuznetsova">Галиной</a></span><span class="l-en"><a href="persony.html#leopold">Leopold</a> with his wife, <a href="persony.html#galina-kuznetsova">Galina</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#leopold">לאופולד</a> עם אשתו, <a href="persony.html#galina-kuznetsova">גלינה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Список эвакуированных: инженер, из Вешняков под Москвой.</span><span class="l-en">List of evacuees: an engineer, from Veshnyaki near Moscow.</span><span class="l-he"><bdi dir="rtl">רשימת מפונים: מהנדס, מוושניאקי שליד מוסקבה.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#evakuatsiya-1942"><span class="l-ru">источники</span><span class="l-en">sources</span><span class="l-he"><bdi dir="rtl">מקורות</bdi></span></a></td>
+            </tr>
+            <tr id="e-1944" data-event data-group="sure" data-place="bak" data-year="1944">
+              <td class="c-year"><span class="l-ru">1940-е</span><span class="l-en">1940s</span><span class="l-he"><bdi dir="rtl">שנות ה־40</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Баку</span><span class="l-en">Baku</span><span class="l-he"><bdi dir="rtl">באקו</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#sofya">Софья</a></span><span class="l-en"><a href="persony.html#sofya">Sofya</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#sofya">סופיה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Автобиография <a href="persony.html#david">Давида</a>: «Софья в Баку», служит в Баксовете.</span><span class="l-en"><a href="persony.html#david">David</a>’s autobiography: Sofya is in Baku, employed by the Baku Soviet.</span><span class="l-he"><bdi dir="rtl">האוטוביוגרפיה של <a href="persony.html#david">דוד</a>: סופיה בבאקו, עובדת במועצת העיר.</bdi></span></td>
+              <td class="c-src"><a href="dokumenty/lichnye-dela-1944-1949.html#delo-391-avtobiografiya"><span class="l-ru">текст выписки</span><span class="l-en">text of the extract</span><span class="l-he"><bdi dir="rtl">נוסח התמצית</bdi></span></a></td>
+            </tr>
+            <tr id="e-1946" data-event data-group="sure" data-place="kui" data-year="1946">
+              <td class="c-year"><span class="l-ru">1946</span><span class="l-en">1946</span><span class="l-he"><bdi dir="rtl">1946</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Куйбышев</span><span class="l-en">Kuibyshev</span><span class="l-he"><bdi dir="rtl">קויבישב</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#aleksandr">Александр</a>, сын <a href="persony.html#izrail">Израиля</a></span><span class="l-en"><a href="persony.html#aleksandr">Aleksandr</a>, son of <a href="persony.html#izrail">Izrail</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#aleksandr">אלכסנדר</a>, בנו של <a href="persony.html#izrail">ישראל</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Начальник радиоузла завода. Арестован 18 марта 1946 года.</span><span class="l-en">Head of a factory radio station. Arrested on 18 March 1946.</span><span class="l-he"><bdi dir="rtl">מנהל תחנת הרדיו של מפעל. נעצר ב־18 במרץ 1946.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#aleksandr-1946"><span class="l-ru">источники</span><span class="l-en">sources</span><span class="l-he"><bdi dir="rtl">מקורות</bdi></span></a></td>
+            </tr>
+            <tr id="e-1949" data-event data-group="sure" data-place="vor" data-year="1949">
+              <td class="c-year"><span class="l-ru">1949–1957</span><span class="l-en">1949–1957</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1949–1957</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Воркута</span><span class="l-en">Vorkuta</span><span class="l-he"><bdi dir="rtl">וורקוטה</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#aleksandr">Александр</a></span><span class="l-en"><a href="persony.html#aleksandr">Aleksandr</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#aleksandr">אלכסנדר</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Лагеря Воркуты; с марта 1954 года на свободе, но без права уехать.</span><span class="l-en">The camps of Vorkuta; free from March 1954, but not allowed to leave.</span><span class="l-he"><bdi dir="rtl">מחנות וורקוטה; ממרץ 1954 חופשי, אך בלי רשות לעזוב.</bdi></span></td>
+              <td class="c-src"><a href="persony.html#aleksandr"><span class="l-ru">карточка</span><span class="l-en">card</span><span class="l-he"><bdi dir="rtl">כרטיס</bdi></span></a></td>
+            </tr>
+            <tr id="e-1957" data-event data-group="sure" data-place="vrn" data-year="1957">
+              <td class="c-year"><span class="l-ru">1940-е – 1957</span><span class="l-en">1940s – 1957</span><span class="l-he"><bdi dir="rtl">שנות ה־40 – 1957</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Воронеж</span><span class="l-en">Voronezh</span><span class="l-he"><bdi dir="rtl">וורונז׳</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#slava">Слава</a> с дочерью, <a href="../korets/persony/#tatiana">Татьяной</a></span><span class="l-en"><a href="persony.html#slava">Slava</a> with her daughter, <a href="../korets/persony/#tatiana">Tatiana</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#slava">סלבה</a> עם בתה, <a href="../korets/persony/#tatiana">טטיאנה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">После войны жила в Воронеже; умерла здесь 30 сентября 1957 года.</span><span class="l-en">Lived in Voronezh after the war; died here on 30 September 1957.</span><span class="l-he"><bdi dir="rtl">גרה בוורונז׳ אחרי המלחמה; נפטרה כאן ב־30 בספטמבר 1957.</bdi></span></td>
+              <td class="c-src"><a href="slava.html"><span class="l-ru">страница Славы</span><span class="l-en">Slava’s page</span><span class="l-he"><bdi dir="rtl">העמוד של סלבה</bdi></span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="somnitelno"><span class="l-ru">Сомнительно</span><span class="l-en">Doubtful</span><span class="l-he"><bdi dir="rtl">בספק</bdi></span></h2>
+      <div class="table-wrap">
+        <table id="events-doubt">
+          <thead><tr><th><span class="l-ru">Год</span><span class="l-en">Year</span><span class="l-he"><bdi dir="rtl">שנה</bdi></span></th><th><span class="l-ru">Место</span><span class="l-en">Place</span><span class="l-he"><bdi dir="rtl">מקום</bdi></span></th><th><span class="l-ru">Кто</span><span class="l-en">Who</span><span class="l-he"><bdi dir="rtl">מי</bdi></span></th><th><span class="l-ru">Что говорит документ</span><span class="l-en">What the document says</span><span class="l-he"><bdi dir="rtl">מה אומר המסמך</bdi></span></th><th><span class="l-ru">Почему сомнительно</span><span class="l-en">Why it is doubtful</span><span class="l-he"><bdi dir="rtl">מדוע בספק</bdi></span></th><th><span class="l-ru">Источник</span><span class="l-en">Source</span><span class="l-he"><bdi dir="rtl">מקור</bdi></span></th></tr></thead>
+          <tbody>
+            <tr id="e-1904s" data-event data-group="doubt" data-place="sta" data-year="1904">
+              <td class="c-year"><span class="l-ru">1904</span><span class="l-en">1904</span><span class="l-he"><bdi dir="rtl">1904</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Ставрополь</span><span class="l-en">Stavropol</span><span class="l-he"><bdi dir="rtl">סטברופול</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#boris">Борис</a></span><span class="l-en"><a href="persony.html#boris">Boris</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#boris">בוריס</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">«Б. Эйсурович», солдат 249-го Майкопского батальона: при обыске нашли книгу Ленина.</span><span class="l-en">“B. Eisurovich”, a soldier of the 249th Maikop battalion: a book by Lenin was found in a search.</span><span class="l-he"><bdi dir="rtl">«ב. אייסורוביץ׳», חייל בגדוד מאיקופ ה־249: בחיפוש נמצא ספר של לנין.</bdi></span></td>
+              <td class="c-why"><span class="l-ru">Видимо, он: фамилия редкая, но назван только инициал.</span><span class="l-en">Apparently he: the surname is rare, but only an initial is given.</span><span class="l-he"><bdi dir="rtl">כנראה הוא: שם המשפחה נדיר, אבל ניתנה רק אות ראשונה.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#stavropol-1904"><span class="l-ru">источники</span><span class="l-en">sources</span><span class="l-he"><bdi dir="rtl">מקורות</bdi></span></a></td>
+            </tr>
+            <tr id="e-1905v" data-event data-group="doubt" data-place="sev" data-year="1905">
+              <td class="c-year"><span class="l-ru">1905</span><span class="l-en">1905</span><span class="l-he"><bdi dir="rtl">1905</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Севастополь</span><span class="l-en">Sevastopol</span><span class="l-he"><bdi dir="rtl">סבסטופול</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#solomon">Соломон</a></span><span class="l-en"><a href="persony.html#solomon">Solomon</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#solomon">שלמה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru"><a href="persony.html#david">Давид</a> пишет: «арестован в Севаст[ополе] во время Шмидта».</span><span class="l-en"><a href="persony.html#david">David</a> writes that he was arrested in Sevastopol “in Schmidt’s time”.</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#david">דוד</a> כותב שנעצר בסבסטופול «בימי שמידט».</bdi></span></td>
+              <td class="c-why"><span class="l-ru">Год выведен из слов о восстании лейтенанта Шмидта; документа об аресте нет.</span><span class="l-en">The year is inferred from the mention of Lieutenant Schmidt’s mutiny; there is no document on the arrest.</span><span class="l-he"><bdi dir="rtl">השנה הוסקה מאזכור מרד לוטננט שמידט; אין מסמך על המעצר.</bdi></span></td>
+              <td class="c-src"><a href="dokumenty/lichnye-dela-1944-1949.html#delo-391-avtobiografiya"><span class="l-ru">текст выписки</span><span class="l-en">text of the extract</span><span class="l-he"><bdi dir="rtl">נוסח התמצית</bdi></span></a></td>
+            </tr>
+            <tr id="e-1913f" data-event data-group="doubt" data-place="feo" data-year="1913">
+              <td class="c-year"><span class="l-ru">2 февраля 1913</span><span class="l-en">2 February 1913</span><span class="l-he"><bdi dir="rtl">2 בפברואר 1913</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Феодосия</span><span class="l-en">Feodosia</span><span class="l-he"><bdi dir="rtl">פאודוסיה</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#solomon">Соломон</a></span><span class="l-en"><a href="persony.html#solomon">Solomon</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#solomon">שלמה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">«Г. Эйсурович» сделал доклад о десяти годах общества приказчиков.</span><span class="l-en">“Mr Eisurovich” gave a report on ten years of the shop assistants’ society.</span><span class="l-he"><bdi dir="rtl">«מר אייסורוביץ׳» הרצה על עשר שנות אגודת הזבנים.</bdi></span></td>
+              <td class="c-why"><span class="l-ru">Вероятно, он: имени нет, а в правлении общества был и «М. Эйсурович».</span><span class="l-en">Probably he: no first name is given, and the society’s board also had an “M. Eisurovich”.</span><span class="l-he"><bdi dir="rtl">סביר להניח שהוא: אין שם פרטי, ובהנהלת האגודה היה גם «מ. אייסורוביץ׳».</bdi></span></td>
+              <td class="c-src"><a href="solomon.html#doklad-1913"><span class="l-ru">цитаты и разбор</span><span class="l-en">quotations and analysis</span><span class="l-he"><bdi dir="rtl">ציטוטים וניתוח</bdi></span></a></td>
+            </tr>
+            <tr id="e-1916" data-event data-group="doubt" data-place="mel" data-year="1916">
+              <td class="c-year"><span class="l-ru">8 января 1916</span><span class="l-en">8 January 1916</span><span class="l-he"><bdi dir="rtl">8 בינואר 1916</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Мелитополь</span><span class="l-en">Melitopol</span><span class="l-he"><bdi dir="rtl">מליטופול</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#boris">Борис</a></span><span class="l-en"><a href="persony.html#boris">Boris</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#boris">בוריס</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">«Эйсурович — представитель ОЗЕ» выступил на собрании общества помощи евреям.</span><span class="l-en">“Eisurovich, representative of OZE” spoke at a meeting of the Jewish aid society.</span><span class="l-he"><bdi dir="rtl">«אייסורוביץ׳, נציג אז״ע» נאם באספת אגודת העזרה היהודית.</bdi></span></td>
+              <td class="c-why"><span class="l-ru">Видимо, он: в 1915 году <a href="persony.html#boris">Борис</a> был уполномоченным ОЗЕ в этой губернии. Но инициалов нет, а в Мелитополе жил <a href="persony.html#mikhail">Михаил</a>.</span><span class="l-en">Apparently he: in 1915 <a href="persony.html#boris">Boris</a> was OZE’s agent in this province. But no initials are given, and <a href="persony.html#mikhail">Mikhail</a> lived in Melitopol.</span><span class="l-he"><bdi dir="rtl">כנראה הוא: ב־1915 היה <a href="persony.html#boris">בוריס</a> שליח אז״ע בפלך זה. אבל אין ראשי תיבות, ו<a href="persony.html#mikhail">מיכאיל</a> גר במליטופול.</bdi></span></td>
+              <td class="c-src"><a href="dokumenty/svodka-2014.html#god-1916"><span class="l-ru">текст в «сводке»</span><span class="l-en">text in the digest</span><span class="l-he"><bdi dir="rtl">הנוסח ב«לקט»</bdi></span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="pereezdy"><span class="l-ru">Переезды на карте</span><span class="l-en">Moves on the map</span><span class="l-he"><bdi dir="rtl">מעברים במפה</bdi></span></h2>
+      <div class="table-wrap">
+        <table id="moves">
+          <thead><tr><th><span class="l-ru">Год</span><span class="l-en">Year</span><span class="l-he"><bdi dir="rtl">שנה</bdi></span></th><th><span class="l-ru">Откуда → куда</span><span class="l-en">From → to</span><span class="l-he"><bdi dir="rtl">מאיפה ← לאן</bdi></span></th><th><span class="l-ru">Кто</span><span class="l-en">Who</span><span class="l-he"><bdi dir="rtl">מי</bdi></span></th><th><span class="l-ru">Основание</span><span class="l-en">Basis</span><span class="l-he"><bdi dir="rtl">יסוד</bdi></span></th></tr></thead>
+          <tbody>
+            <tr data-move data-group="doubt" data-from="kup" data-to="sev" data-year="1875" data-lt="0.45" data-lo="-34,0" data-ev="e-1875">
+              <td class="c-year"><span class="l-ru">до 1875</span><span class="l-en">before 1875</span><span class="l-he"><bdi dir="rtl">לפני 1875</bdi></span></td>
+              <td><span class="l-ru">Купишкис</span><span class="l-en">Kupiškis</span><span class="l-he"><bdi dir="rtl">קופישקיס</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Севастополь</span><span class="l-en">Sevastopol</span><span class="l-he"><bdi dir="rtl">סבסטופול</bdi></span><br><small><span class="l-ru">сомнительно</span><span class="l-en">doubtful</span><span class="l-he"><bdi dir="rtl">בספק</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#lipman">Липман</a> и <a href="persony.html#esfir">Эсфирь</a>. Что <a href="persony.html#lipman">Липман</a> из Купишкиса и <a href="persony.html#lipman">Липман</a> из Севастополя — один человек, видимо: <a href="versii.html">разбор</a></span><span class="l-en"><a href="persony.html#lipman">Lipman</a> and <a href="persony.html#esfir">Esfir</a>. That <a href="persony.html#lipman">Lipman</a> of Kupiškis and <a href="persony.html#lipman">Lipman</a> of Sevastopol are one man is apparent, not proven: <a href="versii.html">analysis</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#lipman">ליפמן</a> ו<a href="persony.html#esfir">אסתר</a>. ש<a href="persony.html#lipman">ליפמן</a> מקופישקיס ו<a href="persony.html#lipman">ליפמן</a> מסבסטופול הם אדם אחד — כנראה: <a href="versii.html">ניתוח</a></bdi></span></td>
+              <td><a href="#e-1875"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="sev" data-to="sim" data-year="1899" data-noyear data-ev="e-1899">
+              <td class="c-year"><span class="l-ru">к 1899</span><span class="l-en">by 1899</span><span class="l-he"><bdi dir="rtl">עד 1899</bdi></span></td>
+              <td><span class="l-ru">Севастополь</span><span class="l-en">Sevastopol</span><span class="l-he"><bdi dir="rtl">סבסטופול</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Симферополь</span><span class="l-en">Simferopol</span><span class="l-he"><bdi dir="rtl">סימפרופול</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#lipman">Липман</a> с семьёй; в Севастополе у него осталась недвижимость, там он и умер</span><span class="l-en"><a href="persony.html#lipman">Lipman</a> and his family; he kept property in Sevastopol and died there</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#lipman">ליפמן</a> ומשפחתו; נכסיו נשארו בסבסטופול, ושם נפטר</bdi></span></td>
+              <td><a href="#e-1899"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="sev" data-to="ber" data-year="1904" data-lt="0.5" data-lo="0,-12" data-ev="e-1904b">
+              <td class="c-year"><span class="l-ru">1904</span><span class="l-en">1904</span><span class="l-he"><bdi dir="rtl">1904</bdi></span></td>
+              <td><span class="l-ru">Севастополь</span><span class="l-en">Sevastopol</span><span class="l-he"><bdi dir="rtl">סבסטופול</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Берн</span><span class="l-en">Bern</span><span class="l-he"><bdi dir="rtl">ברן</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#boris">Борис</a>: учиться</span><span class="l-en"><a href="persony.html#boris">Boris</a>: to study</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#boris">בוריס</a>: ללימודים</bdi></span></td>
+              <td><a href="#e-1904b"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="sev" data-to="pet" data-year="1905" data-lt="0.72" data-lo="-30,0" data-ev="e-1905i">
+              <td class="c-year"><span class="l-ru">к 1905</span><span class="l-en">by 1905</span><span class="l-he"><bdi dir="rtl">עד 1905</bdi></span></td>
+              <td><span class="l-ru">Севастополь</span><span class="l-en">Sevastopol</span><span class="l-he"><bdi dir="rtl">סבסטופול</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#iosif">Иосиф</a>: учиться в Горном институте</span><span class="l-en"><a href="persony.html#iosif">Iosif</a>: to study at the Mining Institute</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#iosif">יוסף</a>: ללימודים במכון המכרות</bdi></span></td>
+              <td><a href="#e-1905i"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="ber" data-to="pet" data-year="1906" data-lt="0.5" data-lo="-10,-12" data-ev="e-1906">
+              <td class="c-year"><span class="l-ru">1905 → 1906</span><span class="l-en">1905 → 1906</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1905 → 1906</bdi></bdi></span></td>
+              <td><span class="l-ru">Берн</span><span class="l-en">Bern</span><span class="l-he"><bdi dir="rtl">ברן</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#boris">Борис</a></span><span class="l-en"><a href="persony.html#boris">Boris</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#boris">בוריס</a></bdi></span></td>
+              <td><a href="#e-1906"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="pet" data-to="mel" data-year="1914" data-lt="0.45" data-lo="44,0" data-ev="e-1914">
+              <td class="c-year"><span class="l-ru">1910 → 1914</span><span class="l-en">1910 → 1914</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1910 → 1914</bdi></bdi></span></td>
+              <td><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Мелитополь</span><span class="l-en">Melitopol</span><span class="l-he"><bdi dir="rtl">מליטופול</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#mikhail">Михаил</a>; прежде, до 1904 года, он жил в Симферополе, а после Мелитополя вернулся в Севастополь</span><span class="l-en"><a href="persony.html#mikhail">Mikhail</a>; earlier, until 1904, he lived in Simferopol, and after Melitopol he returned to Sevastopol</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#mikhail">מיכאיל</a>; קודם, עד 1904, גר בסימפרופול, ואחרי מליטופול חזר לסבסטופול</bdi></span></td>
+              <td><a href="#e-1914"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="sev" data-to="bak" data-year="1917" data-lt="0.6" data-lo="10,-12" data-ev="e-1917b">
+              <td class="c-year"><span class="l-ru">к 1917</span><span class="l-en">by 1917</span><span class="l-he"><bdi dir="rtl">עד 1917</bdi></span></td>
+              <td><span class="l-ru">Севастополь</span><span class="l-en">Sevastopol</span><span class="l-he"><bdi dir="rtl">סבסטופול</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Баку</span><span class="l-en">Baku</span><span class="l-he"><bdi dir="rtl">באקו</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#izrail">Израиль</a>; позже в Баку жила и <a href="persony.html#sofya">Софья</a></span><span class="l-en"><a href="persony.html#izrail">Izrail</a>; later <a href="persony.html#sofya">Sofya</a> lived in Baku too</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#izrail">ישראל</a>; מאוחר יותר גרה בבאקו גם <a href="persony.html#sofya">סופיה</a></bdi></span></td>
+              <td><a href="#e-1917b"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="kie" data-to="mos" data-year="1920" data-lt="0.5" data-lo="26,8" data-ev="e-1920">
+              <td class="c-year"><span class="l-ru">1920</span><span class="l-en">1920</span><span class="l-he"><bdi dir="rtl">1920</bdi></span></td>
+              <td><span class="l-ru">Киев</span><span class="l-en">Kiev</span><span class="l-he"><bdi dir="rtl">קייב</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Москва</span><span class="l-en">Moscow</span><span class="l-he"><bdi dir="rtl">מוסקבה</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#boris">Борис</a></span><span class="l-en"><a href="persony.html#boris">Boris</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#boris">בוריס</a></bdi></span></td>
+              <td><a href="#e-1920"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="mos" data-to="war" data-year="1921" data-lt="0.35" data-lo="0,-12" data-ev="e-1921">
+              <td class="c-year"><span class="l-ru">1921</span><span class="l-en">1921</span><span class="l-he"><bdi dir="rtl">1921</bdi></span></td>
+              <td><span class="l-ru">Москва</span><span class="l-en">Moscow</span><span class="l-he"><bdi dir="rtl">מוסקבה</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Варшава</span><span class="l-en">Warsaw</span><span class="l-he"><bdi dir="rtl">ורשה</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#boris">Борис</a>: бегство через Минск</span><span class="l-en"><a href="persony.html#boris">Boris</a>: escape by way of Minsk</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#boris">בוריס</a>: בריחה דרך מינסק</bdi></span></td>
+              <td><a href="#e-1921"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="mel" data-to="vil" data-year="1923" data-lt="0.3" data-lo="-40,6" data-ev="e-1923">
+              <td class="c-year"><span class="l-ru">1880 → 1923</span><span class="l-en">1880 → 1923</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1880 → 1923</bdi></bdi></span></td>
+              <td><span class="l-ru">Мелитополь</span><span class="l-en">Melitopol</span><span class="l-he"><bdi dir="rtl">מליטופול</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Вильна</span><span class="l-en">Vilna</span><span class="l-he"><bdi dir="rtl">וילנה</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#aaron-moiseevich">Аарон</a>: родился в Мелитополе, взрослым жил в Вильне</span><span class="l-en"><a href="persony.html#aaron-moiseevich">Aaron</a>: born in Melitopol, lived in Vilna as an adult</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#aaron-moiseevich">אהרן</a>: נולד במליטופול, כמבוגר גר בווילנה</bdi></span></td>
+              <td><a href="#e-1923"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="bak" data-to="mos" data-year="1925" data-lt="0.5" data-lo="44,0" data-ev="e-1925">
+              <td class="c-year"><span class="l-ru">1921 → 1925</span><span class="l-en">1921 → 1925</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1921 → 1925</bdi></bdi></span></td>
+              <td><span class="l-ru">Баку</span><span class="l-en">Baku</span><span class="l-he"><bdi dir="rtl">באקו</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Москва</span><span class="l-en">Moscow</span><span class="l-he"><bdi dir="rtl">מוסקבה</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#izrail">Израиль</a> с семьёй</span><span class="l-en"><a href="persony.html#izrail">Izrail</a> and his family</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#izrail">ישראל</a> ומשפחתו</bdi></span></td>
+              <td><a href="#e-1925"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="kui" data-to="vor" data-year="1949" data-lt="0.5" data-lo="44,0" data-ev="e-1949">
+              <td class="c-year"><span class="l-ru">1946 → 1949</span><span class="l-en">1946 → 1949</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1946 → 1949</bdi></bdi></span></td>
+              <td><span class="l-ru">Куйбышев</span><span class="l-en">Kuibyshev</span><span class="l-he"><bdi dir="rtl">קויבישב</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Воркута</span><span class="l-en">Vorkuta</span><span class="l-he"><bdi dir="rtl">וורקוטה</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#aleksandr">Александр</a>, заключённый</span><span class="l-en"><a href="persony.html#aleksandr">Aleksandr</a>, a prisoner</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#aleksandr">אלכסנדר</a>, אסיר</bdi></span></td>
+              <td><a href="#e-1949"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="mesta"><span class="l-ru">Места, годы и координаты</span><span class="l-en">Places, years and coordinates</span><span class="l-he"><bdi dir="rtl">מקומות, שנים וקואורדינטות</bdi></span></h2>
+      <p><span class="l-ru">Координаты приблизительные, по центру нынешнего города.</span><span class="l-en">The coordinates are approximate, for the centre of the present-day town.</span><span class="l-he"><bdi dir="rtl">הקואורדינטות משוערות, לפי מרכז העיר כיום.</bdi></span></p>
+      <div class="table-wrap">
+        <table id="places-table">
+          <thead><tr><th><span class="l-ru">В документах</span><span class="l-en">In the documents</span><span class="l-he"><bdi dir="rtl">במסמכים</bdi></span></th><th><span class="l-ru">Сейчас</span><span class="l-en">Today</span><span class="l-he"><bdi dir="rtl">כיום</bdi></span></th><th><span class="l-ru">Годы</span><span class="l-en">Years</span><span class="l-he"><bdi dir="rtl">שנים</bdi></span></th><th><span class="l-ru">Координаты</span><span class="l-en">Coordinates</span><span class="l-he"><bdi dir="rtl">קואורדינטות</bdi></span></th></tr></thead>
+          <tbody>
+            <tr data-place-row="kup" data-label="top" data-lat="55.84" data-lon="24.98">
+              <td class="c-pname"><span class="l-ru">Купишкис</span><span class="l-en">Kupiškis</span><span class="l-he"><bdi dir="rtl">קופישקיס</bdi></span></td>
+              <td><span class="l-ru">Купишкис, Литва</span><span class="l-en">Kupiškis, Lithuania</span><span class="l-he"><bdi dir="rtl">קופישקיס, ליטא</bdi></span></td>
+              <td><a href="#e-1816"><span class="l-ru">1816</span><span class="l-en">1816</span><span class="l-he"><bdi dir="rtl">1816</bdi></span></a>, <a href="#e-1858"><span class="l-ru">1858</span><span class="l-en">1858</span><span class="l-he"><bdi dir="rtl">1858</bdi></span></a>, <a href="#e-1877"><span class="l-ru">1877</span><span class="l-en">1877</span><span class="l-he"><bdi dir="rtl">1877</bdi></span></a>, <a href="#e-1892"><span class="l-ru">1892</span><span class="l-en">1892</span><span class="l-he"><bdi dir="rtl">1892</bdi></span></a></td>
+              <td class="c-coord">55.84, 24.98</td>
+            </tr>
+            <tr data-place-row="sev" data-label="left" data-lat="44.6" data-lon="33.52">
+              <td class="c-pname"><span class="l-ru">Севастополь</span><span class="l-en">Sevastopol</span><span class="l-he"><bdi dir="rtl">סבסטופול</bdi></span></td>
+              <td><span class="l-ru">Севастополь</span><span class="l-en">Sevastopol</span><span class="l-he"><bdi dir="rtl">סבסטופול</bdi></span></td>
+              <td><a href="#e-1875"><span class="l-ru">1875</span><span class="l-en">1875</span><span class="l-he"><bdi dir="rtl">1875</bdi></span></a>, <a href="#e-1890"><span class="l-ru">1890–1909</span><span class="l-en">1890–1909</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1890–1909</bdi></bdi></span></a>, <a href="#e-1905v"><span class="l-ru">1905</span><span class="l-en">1905</span><span class="l-he"><bdi dir="rtl">1905</bdi></span></a>, <a href="#e-1937"><span class="l-ru">1937</span><span class="l-en">1937</span><span class="l-he"><bdi dir="rtl">1937</bdi></span></a></td>
+              <td class="c-coord">44.60, 33.52</td>
+            </tr>
+            <tr data-place-row="sim" data-label="bottom" data-lat="44.95" data-lon="34.1">
+              <td class="c-pname"><span class="l-ru">Симферополь</span><span class="l-en">Simferopol</span><span class="l-he"><bdi dir="rtl">סימפרופול</bdi></span></td>
+              <td><span class="l-ru">Симферополь</span><span class="l-en">Simferopol</span><span class="l-he"><bdi dir="rtl">סימפרופול</bdi></span></td>
+              <td><a href="#e-1899"><span class="l-ru">1899</span><span class="l-en">1899</span><span class="l-he"><bdi dir="rtl">1899</bdi></span></a>, <a href="#e-1902"><span class="l-ru">1902–1904</span><span class="l-en">1902–1904</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1902–1904</bdi></bdi></span></a>, <a href="#e-1905s"><span class="l-ru">1905–1912</span><span class="l-en">1905–1912</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1905–1912</bdi></bdi></span></a>, <a href="#e-1911"><span class="l-ru">1911</span><span class="l-en">1911</span><span class="l-he"><bdi dir="rtl">1911</bdi></span></a>, <a href="#e-1917s"><span class="l-ru">Ноябрь 1917</span><span class="l-en">November 1917</span><span class="l-he"><bdi dir="rtl">נובמבר 1917</bdi></span></a></td>
+              <td class="c-coord">44.95, 34.10</td>
+            </tr>
+            <tr data-place-row="feo" data-label="right" data-lat="45.03" data-lon="35.38">
+              <td class="c-pname"><span class="l-ru">Феодосия</span><span class="l-en">Feodosia</span><span class="l-he"><bdi dir="rtl">פאודוסיה</bdi></span></td>
+              <td><span class="l-ru">Феодосия</span><span class="l-en">Feodosia</span><span class="l-he"><bdi dir="rtl">פאודוסיה</bdi></span></td>
+              <td><a href="#e-1913f"><span class="l-ru">2 февраля 1913</span><span class="l-en">2 February 1913</span><span class="l-he"><bdi dir="rtl">2 בפברואר 1913</bdi></span></a>, <a href="#e-1915"><span class="l-ru">1915–1917</span><span class="l-en">1915–1917</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1915–1917</bdi></bdi></span></a></td>
+              <td class="c-coord">45.03, 35.38</td>
+            </tr>
+            <tr data-place-row="mel" data-label="right" data-lat="46.85" data-lon="35.37">
+              <td class="c-pname"><span class="l-ru">Мелитополь</span><span class="l-en">Melitopol</span><span class="l-he"><bdi dir="rtl">מליטופול</bdi></span></td>
+              <td><span class="l-ru">Мелитополь</span><span class="l-en">Melitopol</span><span class="l-he"><bdi dir="rtl">מליטופול</bdi></span></td>
+              <td><a href="#e-1880"><span class="l-ru">5 мая 1880</span><span class="l-en">5 May 1880</span><span class="l-he"><bdi dir="rtl">5 במאי 1880</bdi></span></a>, <a href="#e-1914"><span class="l-ru">1914</span><span class="l-en">1914</span><span class="l-he"><bdi dir="rtl">1914</bdi></span></a>, <a href="#e-1916"><span class="l-ru">8 января 1916</span><span class="l-en">8 January 1916</span><span class="l-he"><bdi dir="rtl">8 בינואר 1916</bdi></span></a></td>
+              <td class="c-coord">46.85, 35.37</td>
+            </tr>
+            <tr data-place-row="sta" data-label="bottom" data-lat="45.04" data-lon="41.97">
+              <td class="c-pname"><span class="l-ru">Ставрополь</span><span class="l-en">Stavropol</span><span class="l-he"><bdi dir="rtl">סטברופול</bdi></span></td>
+              <td><span class="l-ru">Ставрополь</span><span class="l-en">Stavropol</span><span class="l-he"><bdi dir="rtl">סטברופול</bdi></span></td>
+              <td><a href="#e-1904s"><span class="l-ru">1904</span><span class="l-en">1904</span><span class="l-he"><bdi dir="rtl">1904</bdi></span></a></td>
+              <td class="c-coord">45.04, 41.97</td>
+            </tr>
+            <tr data-place-row="ber" data-label="right" data-lat="46.95" data-lon="7.45">
+              <td class="c-pname"><span class="l-ru">Берн</span><span class="l-en">Bern</span><span class="l-he"><bdi dir="rtl">ברן</bdi></span></td>
+              <td><span class="l-ru">Берн, Швейцария</span><span class="l-en">Bern, Switzerland</span><span class="l-he"><bdi dir="rtl">ברן, שווייץ</bdi></span></td>
+              <td><a href="#e-1904b"><span class="l-ru">1904–1905</span><span class="l-en">1904–1905</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1904–1905</bdi></bdi></span></a></td>
+              <td class="c-coord">46.95, 7.45</td>
+            </tr>
+            <tr data-place-row="pet" data-label="top" data-lat="59.94" data-lon="30.31">
+              <td class="c-pname"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td><span class="l-ru">Санкт-Петербург</span><span class="l-en">Saint Petersburg</span><span class="l-he"><bdi dir="rtl">סנקט פטרבורג</bdi></span></td>
+              <td><a href="#e-1905i"><span class="l-ru">1905–1906</span><span class="l-en">1905–1906</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1905–1906</bdi></bdi></span></a>, <a href="#e-1906"><span class="l-ru">1906–1907</span><span class="l-en">1906–1907</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1906–1907</bdi></bdi></span></a>, <a href="#e-1910"><span class="l-ru">1910</span><span class="l-en">1910</span><span class="l-he"><bdi dir="rtl">1910</bdi></span></a>, <a href="#e-1913"><span class="l-ru">1913–1914</span><span class="l-en">1913–1914</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1913–1914</bdi></bdi></span></a></td>
+              <td class="c-coord">59.94, 30.31</td>
+            </tr>
+            <tr data-place-row="kie" data-label="left" data-lat="50.45" data-lon="30.52">
+              <td class="c-pname"><span class="l-ru">Киев</span><span class="l-en">Kiev</span><span class="l-he"><bdi dir="rtl">קייב</bdi></span></td>
+              <td><span class="l-ru">Киев, Украина</span><span class="l-en">Kyiv, Ukraine</span><span class="l-he"><bdi dir="rtl">קייב, אוקראינה</bdi></span></td>
+              <td><a href="#e-1917k"><span class="l-ru">1917–1920</span><span class="l-en">1917–1920</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1917–1920</bdi></bdi></span></a></td>
+              <td class="c-coord">50.45, 30.52</td>
+            </tr>
+            <tr data-place-row="bak" data-label="right" data-lat="40.41" data-lon="49.87">
+              <td class="c-pname"><span class="l-ru">Баку</span><span class="l-en">Baku</span><span class="l-he"><bdi dir="rtl">באקו</bdi></span></td>
+              <td><span class="l-ru">Баку, Азербайджан</span><span class="l-en">Baku, Azerbaijan</span><span class="l-he"><bdi dir="rtl">באקו, אזרבייג׳ן</bdi></span></td>
+              <td><a href="#e-1917b"><span class="l-ru">1917–1921</span><span class="l-en">1917–1921</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1917–1921</bdi></bdi></span></a>, <a href="#e-1944"><span class="l-ru">1940-е</span><span class="l-en">1940s</span><span class="l-he"><bdi dir="rtl">שנות ה־40</bdi></span></a></td>
+              <td class="c-coord">40.41, 49.87</td>
+            </tr>
+            <tr data-place-row="war" data-label="left" data-lat="52.23" data-lon="21.01">
+              <td class="c-pname"><span class="l-ru">Варшава</span><span class="l-en">Warsaw</span><span class="l-he"><bdi dir="rtl">ורשה</bdi></span></td>
+              <td><span class="l-ru">Варшава, Польша</span><span class="l-en">Warsaw, Poland</span><span class="l-he"><bdi dir="rtl">ורשה, פולין</bdi></span></td>
+              <td><a href="#e-1921"><span class="l-ru">1921–1933</span><span class="l-en">1921–1933</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1921–1933</bdi></bdi></span></a></td>
+              <td class="c-coord">52.23, 21.01</td>
+            </tr>
+            <tr data-place-row="vil" data-label="right" data-lat="54.69" data-lon="25.28">
+              <td class="c-pname"><span class="l-ru">Вильна</span><span class="l-en">Vilna</span><span class="l-he"><bdi dir="rtl">וילנה</bdi></span></td>
+              <td><span class="l-ru">Вильнюс, Литва</span><span class="l-en">Vilnius, Lithuania</span><span class="l-he"><bdi dir="rtl">וילנה, ליטא</bdi></span></td>
+              <td><a href="#e-1923"><span class="l-ru">1923–1941</span><span class="l-en">1923–1941</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1923–1941</bdi></bdi></span></a></td>
+              <td class="c-coord">54.69, 25.28</td>
+            </tr>
+            <tr data-place-row="mos" data-label="right" data-lat="55.76" data-lon="37.62">
+              <td class="c-pname"><span class="l-ru">Москва</span><span class="l-en">Moscow</span><span class="l-he"><bdi dir="rtl">מוסקבה</bdi></span></td>
+              <td><span class="l-ru">Москва</span><span class="l-en">Moscow</span><span class="l-he"><bdi dir="rtl">מוסקבה</bdi></span></td>
+              <td><a href="#e-1920"><span class="l-ru">1920–1921</span><span class="l-en">1920–1921</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1920–1921</bdi></bdi></span></a>, <a href="#e-1925"><span class="l-ru">1925–1939</span><span class="l-en">1925–1939</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1925–1939</bdi></bdi></span></a></td>
+              <td class="c-coord">55.76, 37.62</td>
+            </tr>
+            <tr data-place-row="kaz" data-label="top" data-lat="55.79" data-lon="49.12">
+              <td class="c-pname"><span class="l-ru">Казань</span><span class="l-en">Kazan</span><span class="l-he"><bdi dir="rtl">קאזאן</bdi></span></td>
+              <td><span class="l-ru">Казань</span><span class="l-en">Kazan</span><span class="l-he"><bdi dir="rtl">קאזאן</bdi></span></td>
+              <td><a href="#e-1942k"><span class="l-ru">1942</span><span class="l-en">1942</span><span class="l-he"><bdi dir="rtl">1942</bdi></span></a></td>
+              <td class="c-coord">55.79, 49.12</td>
+            </tr>
+            <tr data-place-row="sve" data-label="left" data-lat="56.84" data-lon="60.61">
+              <td class="c-pname"><span class="l-ru">Свердловск</span><span class="l-en">Sverdlovsk</span><span class="l-he"><bdi dir="rtl">סברדלובסק</bdi></span></td>
+              <td><span class="l-ru">Екатеринбург</span><span class="l-en">Yekaterinburg</span><span class="l-he"><bdi dir="rtl">יקטרינבורג</bdi></span></td>
+              <td><a href="#e-1942s"><span class="l-ru">1942</span><span class="l-en">1942</span><span class="l-he"><bdi dir="rtl">1942</bdi></span></a></td>
+              <td class="c-coord">56.84, 60.61</td>
+            </tr>
+            <tr data-place-row="kui" data-label="right" data-lat="53.2" data-lon="50.15">
+              <td class="c-pname"><span class="l-ru">Куйбышев</span><span class="l-en">Kuibyshev</span><span class="l-he"><bdi dir="rtl">קויבישב</bdi></span></td>
+              <td><span class="l-ru">Самара</span><span class="l-en">Samara</span><span class="l-he"><bdi dir="rtl">סמרה</bdi></span></td>
+              <td><a href="#e-1946"><span class="l-ru">1946</span><span class="l-en">1946</span><span class="l-he"><bdi dir="rtl">1946</bdi></span></a></td>
+              <td class="c-coord">53.20, 50.15</td>
+            </tr>
+            <tr data-place-row="vor" data-label="left" data-lat="67.5" data-lon="64.05">
+              <td class="c-pname"><span class="l-ru">Воркута</span><span class="l-en">Vorkuta</span><span class="l-he"><bdi dir="rtl">וורקוטה</bdi></span></td>
+              <td><span class="l-ru">Воркута</span><span class="l-en">Vorkuta</span><span class="l-he"><bdi dir="rtl">וורקוטה</bdi></span></td>
+              <td><a href="#e-1949"><span class="l-ru">1949–1957</span><span class="l-en">1949–1957</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1949–1957</bdi></bdi></span></a></td>
+              <td class="c-coord">67.50, 64.05</td>
+            </tr>
+            <tr data-place-row="vrn" data-label="right" data-lat="51.67" data-lon="39.18">
+              <td class="c-pname"><span class="l-ru">Воронеж</span><span class="l-en">Voronezh</span><span class="l-he"><bdi dir="rtl">וורונז׳</bdi></span></td>
+              <td><span class="l-ru">Воронеж</span><span class="l-en">Voronezh</span><span class="l-he"><bdi dir="rtl">וורונז׳</bdi></span></td>
+              <td><a href="#e-1957"><span class="l-ru">1940-е – 1957</span><span class="l-en">1940s – 1957</span><span class="l-he"><bdi dir="rtl">שנות ה־40 – 1957</bdi></span></a></td>
+              <td class="c-coord">51.67, 39.18</td>
+            </tr>
+            <tr data-place-row="ny">
+              <td class="c-pname"><span class="l-ru">Нью-Йорк</span><span class="l-en">New York</span><span class="l-he"><bdi dir="rtl">ניו יורק</bdi></span></td>
+              <td><span class="l-ru">Нью-Йорк</span><span class="l-en">New York</span><span class="l-he"><bdi dir="rtl">ניו יורק</bdi></span></td>
+              <td><a href="#e-1935"><span class="l-ru">1935–1953</span><span class="l-en">1935–1953</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1935–1953</bdi></bdi></span></a></td>
+              <td class="c-coord"><span class="l-ru">на карте нет</span><span class="l-en">not on the map</span><span class="l-he"><bdi dir="rtl">אינו במפה</bdi></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+    <footer>
+      <p><span class="l-ru">Кураторский рассказ. На сайт попадает только то, что отобрано и сверено с источником.</span><span class="l-en">A curated account. Only what has been selected and checked against a source goes on the site.</span><span class="l-he">גרסה ערוכה. לאתר עולה רק מה שנבחר והושווה למקור.</span></p>
+      <p class="contact"><span class="l-ru">Вопросы, поправки, воспоминания: <a href="mailto:michaelk.jerusalem@gmail.com">michaelk.jerusalem@gmail.com</a> · WhatsApp <a href="https://wa.me/972547673994" target="_blank" rel="noopener"><bdi dir="ltr" style="white-space:nowrap">+972 54-767-3994</bdi></a></span><span class="l-en">Questions, corrections, memories: <a href="mailto:michaelk.jerusalem@gmail.com">michaelk.jerusalem@gmail.com</a> · WhatsApp <a href="https://wa.me/972547673994" target="_blank" rel="noopener"><bdi dir="ltr" style="white-space:nowrap">+972 54-767-3994</bdi></a></span><span class="l-he">שאלות, תיקונים, זיכרונות: <a href="mailto:michaelk.jerusalem@gmail.com">michaelk.jerusalem@gmail.com</a> · WhatsApp <a href="https://wa.me/972547673994" target="_blank" rel="noopener"><bdi dir="ltr" style="white-space:nowrap">+972 54-767-3994</bdi></a></span></p>
+    </footer>
+  </div>
+  <script src="../site-lang.js"></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var mapEl = document.getElementById("map");
+    var fail = document.getElementById("map-fail");
+    if (typeof L === "undefined") { mapEl.hidden = true; fail.classList.remove("geo-hide"); return; }
+
+    var root = document.documentElement;
+    function lang() { return root.lang === "en" || root.lang === "he" ? root.lang : "ru"; }
+    function txt(el) { var s = el.querySelector(".l-" + lang()); return ((s || el).textContent || "").trim(); }
+
+    var places = {};
+    Array.prototype.forEach.call(document.querySelectorAll("#places-table tr[data-lat]"), function (tr) {
+      places[tr.getAttribute("data-place-row")] = {
+        ll: [parseFloat(tr.getAttribute("data-lat")), parseFloat(tr.getAttribute("data-lon"))],
+        cell: tr.querySelector(".c-pname"),
+        dir: tr.getAttribute("data-label") || "right"
+      };
+    });
+    var events = Array.prototype.slice.call(document.querySelectorAll("tr[data-event]"));
+    var moves = Array.prototype.slice.call(document.querySelectorAll("tr[data-move]"));
+
+    var map = L.map(mapEl, { scrollWheelZoom: false, zoomSnap: 0.25, zoomDelta: 0.5 });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 15,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+    var bounds = [];
+    Object.keys(places).forEach(function (k) { bounds.push(places[k].ll); });
+    map.fitBounds(bounds, { paddingTopLeft: [50, 60], paddingBottomRight: [50, 60], maxZoom: 13 });
+    var layer = L.layerGroup().addTo(map);
+    var narrow = mapEl.clientWidth < 700;
+
+    var fSure = document.getElementById("f-sure");
+    var fDoubt = document.getElementById("f-doubt");
+    var fYear = document.getElementById("f-year");
+    var fOut = document.getElementById("f-year-out");
+
+    function visible(tr) {
+      var g = tr.getAttribute("data-group");
+      if (g === "sure" && !fSure.checked) return false;
+      if (g === "doubt" && !fDoubt.checked) return false;
+      return parseInt(tr.getAttribute("data-year"), 10) <= parseInt(fYear.value, 10);
+    }
+
+    function popupFor(key) {
+      var ul = document.createElement("ul");
+      ul.className = "geo-pop";
+      var head = document.createElement("li");
+      var b = document.createElement("strong");
+      b.innerHTML = places[key].cell.innerHTML;
+      head.appendChild(b);
+      ul.appendChild(head);
+      events.forEach(function (tr) {
+        if (tr.getAttribute("data-place") !== key || !visible(tr)) return;
+        var li = document.createElement("li");
+        if (tr.getAttribute("data-group") === "doubt") li.className = "d";
+        var y = document.createElement("strong");
+        y.innerHTML = tr.querySelector(".c-year").innerHTML;
+        li.appendChild(y);
+        li.appendChild(document.createTextNode(": "));
+        var w = document.createElement("span");
+        w.innerHTML = tr.querySelector(".c-who").innerHTML;
+        li.appendChild(w);
+        if (tr.getAttribute("data-group") === "doubt") {
+          var why = document.createElement("div");
+          why.className = "d";
+          why.innerHTML = tr.querySelector(".c-why").innerHTML;
+          li.appendChild(why);
+        }
+        var a = document.createElement("a");
+        a.href = "#" + tr.id;
+        a.innerHTML = '<span class="l-ru">к строке</span><span class="l-en">to the row</span><span class="l-he">לשורה</span>';
+        li.appendChild(document.createTextNode(" "));
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+
+    function yearText(tr) {
+      var t = txt(tr.querySelector(".c-year"));
+      var m = t.match(/(?:до |before |לפני )?\d{4}(?:–\d{4})?/);
+      return m ? m[0] : t;
+    }
+
+    function placeLabel(key) {
+      var seen = {}, list = [];
+      events.filter(function (tr) { return tr.getAttribute("data-place") === key && visible(tr); })
+        .sort(function (x, y) { return parseInt(x.getAttribute("data-year"), 10) - parseInt(y.getAttribute("data-year"), 10); })
+        .forEach(function (tr) { (tr.querySelector(".c-year .l-ru").textContent.match(/\d{4}/g) || []).forEach(function (y) { if (!seen[y]) { seen[y] = 1; list.push(y); } }); });
+      list.sort();
+      if (list.length > 1) list = [list[0] + "–" + list[list.length - 1]];
+      var box = document.createElement("div");
+      var n = document.createElement("div");
+      n.className = "n";
+      n.textContent = txt(places[key].cell);
+      box.appendChild(n);
+      var y = document.createElement("div");
+      y.className = "y";
+      y.textContent = list.join(", ");
+      box.appendChild(y);
+      return box;
+    }
+
+    function moveLabel(a, b, tr, cls) {
+      var t = parseFloat(tr.getAttribute("data-lt") || "0.5");
+      var lo = (tr.getAttribute("data-lo") || "0,0").split(",");
+      var span = document.createElement("span");
+      span.style.marginLeft = lo[0] + "px";
+      span.style.marginTop = lo[1] + "px";
+      span.textContent = txt(tr.querySelector(".c-year"));
+      var wrap = document.createElement("div");
+      wrap.appendChild(span);
+      return L.marker([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], {
+        interactive: false, keyboard: false,
+        icon: L.divIcon({ className: "geo-mv " + cls, iconSize: [0, 0], html: wrap.innerHTML })
+      });
+    }
+
+    function arrow(a, b, cls) {
+      var t = 0.78;
+      var lat = a[0] + (b[0] - a[0]) * t, lon = a[1] + (b[1] - a[1]) * t;
+      var ang = Math.atan2(b[0] - a[0], (b[1] - a[1]) * Math.cos(a[0] * Math.PI / 180)) * 180 / Math.PI;
+      return L.marker([lat, lon], {
+        interactive: false, keyboard: false,
+        icon: L.divIcon({
+          className: "geo-arrow " + cls, iconSize: [14, 14], iconAnchor: [7, 7],
+          html: '<span style="display:inline-block;transform:rotate(' + (-ang) + 'deg)">&#9654;</span>'
+        })
+      });
+    }
+
+    function render() {
+      layer.clearLayers();
+      fOut.textContent = fYear.value;
+      moves.forEach(function (tr) {
+        if (!visible(tr)) return;
+        var a = places[tr.getAttribute("data-from")], b = places[tr.getAttribute("data-to")];
+        if (!a || !b) return;
+        var d = tr.getAttribute("data-group") === "doubt";
+        var line = L.polyline([a.ll, b.ll], d
+          ? { color: "#8a6a5a", weight: 2, dashArray: "6 8", opacity: 0.9 }
+          : { color: "#6e2a24", weight: 3, opacity: 0.9 });
+        line.bindPopup(function () {
+          var p = document.createElement("div");
+          p.className = "geo-pop";
+          p.innerHTML = tr.querySelector(".c-who").innerHTML;
+          return p;
+        });
+        line.addTo(layer);
+        if (!narrow && !tr.hasAttribute("data-noyear")) moveLabel(a.ll, b.ll, tr, d ? "d" : "").addTo(layer);
+        arrow(a.ll, b.ll, d ? "d" : "").addTo(layer);
+      });
+      Object.keys(places).forEach(function (k) {
+        var sure = 0, doubt = 0;
+        events.forEach(function (tr) {
+          if (tr.getAttribute("data-place") !== k || !visible(tr)) return;
+          if (tr.getAttribute("data-group") === "sure") sure++; else doubt++;
+        });
+        if (!sure && !doubt) return;
+        var m;
+        if (sure) {
+          m = L.circleMarker(places[k].ll, { radius: 9, color: "#6e2a24", weight: 2, fillColor: "#6e2a24", fillOpacity: 0.85 });
+          if (doubt) L.circleMarker(places[k].ll, { radius: 14, color: "#6e2a24", weight: 2, dashArray: "3 4", fill: false, interactive: false }).addTo(layer);
+        } else {
+          m = L.circleMarker(places[k].ll, { radius: 9, color: "#6e2a24", weight: 2, dashArray: "3 3", fillColor: "#f7f1e6", fillOpacity: 0.95 });
+        }
+        m.bindPopup(function () { return popupFor(k); }, { maxWidth: 300, maxHeight: 260 });
+        var dir = places[k].dir;
+        var off = dir === "left" ? [-10, 0] : dir === "top" ? [0, -10] : dir === "bottom" ? [0, 10] : [10, -6];
+        m.bindTooltip(placeLabel(k), { permanent: !narrow, direction: dir, offset: off, className: "geo-label " + dir });
+        m.addTo(layer);
+      });
+    }
+
+    [fSure, fDoubt, fYear].forEach(function (el) { el.addEventListener("input", render); });
+    new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ["lang"] });
+    render();
+  });
+  </script>
+</body>
+</html>

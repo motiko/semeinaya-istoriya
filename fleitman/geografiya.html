@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-ru="География Флейтманов — Семейная история" data-en="Fleitman geography — Family history" data-he="הגאוגרפיה של משפחת פלייטמן — היסטוריה משפחתית">География Флейтманов — Семейная история</title>
+  <meta name="description" content="Карта и таблицы: где жили Флейтманы с 1888 по 1979 год, от Петербурга до Нью-Йорка, Билярска и Ташкента." data-ru="Карта и таблицы: где жили Флейтманы с 1888 по 1979 год, от Петербурга до Нью-Йорка, Билярска и Ташкента." data-en="A map and tables: where the Fleitman family lived from 1888 to 1979, from Petersburg to New York, Bilyarsk and Tashkent." data-he="מפה וטבלאות: היכן גרו בני פלייטמן מ־1888 עד 1979, מפטרבורג ועד ניו יורק, ביליארסק וטשקנט.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Семейная история">
+  <meta property="og:title" content="География Флейтманов — Семейная история">
+  <meta property="og:description" content="Карта и таблицы: где жили Флейтманы с 1888 по 1979 год, от Петербурга до Нью-Йорка, Билярска и Ташкента.">
+  <meta property="og:url" content="https://semeinaya-istoriya.vercel.app/fleitman/geografiya.html">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://semeinaya-istoriya.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,620;1,7..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    .geo-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; align-items: center; margin: 1rem 0 0.5rem; font-size: 0.95rem; }
+    .geo-controls label { white-space: nowrap; cursor: pointer; }
+    .geo-controls input[type="range"] { vertical-align: middle; width: 11rem; }
+    .geo-map { --geo-w: min(94vw, 88rem); width: var(--geo-w); max-width: none; margin: 0.6rem calc(50% - var(--geo-w) / 2) 0.4rem; height: min(90vh, 51rem); min-height: 22rem; border: 1px solid var(--line); direction: ltr; background: #efe7d8; }
+    .geo-map.leaflet-container { font-family: inherit; }
+    .geo-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; font-size: 0.9rem; color: var(--muted); margin: 0 0 1.2rem; }
+    .geo-legend svg { vertical-align: middle; margin-inline-end: 0.3rem; }
+    .geo-label { background: rgba(247, 241, 230, 0.93); border: 1px solid var(--line); color: var(--ink); box-shadow: none; padding: 0.05rem 0.4rem; font-size: 0.85rem; line-height: 1.25; white-space: normal; width: max-content; max-width: 13rem; direction: ltr; text-align: left; }
+    .geo-label .n { font-weight: 700; }
+    .geo-label .y { color: var(--seal); font-size: 0.8rem; font-variant-numeric: lining-nums; }
+    .geo-label.top::before, .geo-label.bottom::before, .geo-label.left::before, .geo-label.right::before { display: none; }
+    .geo-mv { position: relative; width: 0; height: 0; }
+    .geo-mv span { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; direction: ltr; font-size: 0.75rem; line-height: 1.1; color: var(--seal); background: rgba(247, 241, 230, 0.8); padding: 0 0.25rem; border-radius: 2px; }
+    .geo-mv.d span { color: #6b5246; font-style: italic; }
+    .geo-pop { margin: 0; padding: 0; list-style: none; max-width: 17rem; font-size: 0.86rem; line-height: 1.4; }
+    .geo-pop li { margin: 0.35rem 0; padding-top: 0.3rem; border-top: 1px solid var(--line); }
+    .geo-pop li:first-child { border-top: 0; padding-top: 0; }
+    .geo-pop .d { color: var(--seal); font-style: italic; }
+    .geo-arrow { color: var(--seal); font-size: 0.8rem; line-height: 1; text-align: center; }
+    .geo-arrow.d { opacity: 0.7; }
+    .geo-fail { margin: 1rem 0; }
+    td.c-year { white-space: nowrap; }
+    #places-docs td.c-grp { font-weight: 600; }
+    #places-docs tr.grp-start > td { border-top: 2px solid var(--line); }
+    td.c-coord, td.c-dist { white-space: nowrap; }
+    tr[id] { scroll-margin-top: 5rem; }
+    .geo-hide { display: none; }
+    .leaflet-popup-content a { color: var(--seal); }
+  </style>
+  <script src="../site-lang-boot.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content"><span class="l-ru">К тексту</span><span class="l-en">To the text</span><span class="l-he">אל הטקסט</span></a>
+  <div class="sheet">
+    <header>
+      <div class="mast">
+      <a class="brand" href="../index.html"><span class="l-ru">Семейная история</span><span class="l-en">Family history</span><span class="l-he">היסטוריה משפחתית</span></a>
+      <div class="lang-switch" role="group" aria-label="Язык" data-ru="Язык" data-en="Language" data-he="שפה">
+        <button type="button" data-lang="ru">рус</button>
+        <button type="button" data-lang="en">en</button>
+        <button type="button" data-lang="he">עב</button>
+      </div>
+      </div>
+      <nav aria-label="Разделы" data-ru="Разделы" data-en="Sections" data-he="מדורים">
+      <a href="../semyi/" aria-current="page"><span class="l-ru">Семьи</span><span class="l-en">Families</span><span class="l-he">משפחות</span></a>
+      <a href="../places/"><span class="l-ru">Места</span><span class="l-en">Places</span><span class="l-he">מקומות</span></a>
+      <a href="../topics/"><span class="l-ru">Темы</span><span class="l-en">Topics</span><span class="l-he">נושאים</span></a>
+      <a href="../dna/"><span class="l-ru">ДНК</span><span class="l-en">DNA</span><span class="l-he">דנ״א</span></a>
+      <a href="../sources/"><span class="l-ru">Источники</span><span class="l-en">Sources</span><span class="l-he">מקורות</span></a>
+      <a href="../documents/"><span class="l-ru">Документы</span><span class="l-en">Documents</span><span class="l-he">מסמכים</span></a>
+      </nav>
+    </header>
+    <main id="content">
+      <nav class="local-nav" aria-label="Флейтман" data-ru="Флейтман" data-en="Fleitman" data-he="פלייטמן">
+        <span class="local-nav-label"><span class="l-ru">Флейтман →</span><span class="l-en">Fleitman →</span><span class="l-he">פלייטמן ←</span></span>
+        <a href="./"><span class="l-ru">Обзор</span><span class="l-en">Overview</span><span class="l-he">סקירה</span></a>
+        <a href="istoriya.html"><span class="l-ru">История</span><span class="l-en">History</span><span class="l-he">היסטוריה</span></a>
+        <a href="vetvi.html"><span class="l-ru">Ветви</span><span class="l-en">Branches</span><span class="l-he">ענפים</span></a>
+        <a href="pokoleniya.html"><span class="l-ru">Поколения</span><span class="l-en">Generations</span><span class="l-he">דורות</span></a>
+        <a href="geografiya.html" aria-current="page"><span class="l-ru">География</span><span class="l-en">Geography</span><span class="l-he">גאוגרפיה</span></a>
+        <a href="persony.html"><span class="l-ru">Персоны</span><span class="l-en">People</span><span class="l-he">אנשים</span></a>
+        <a href="istochniki.html"><span class="l-ru">Источники</span><span class="l-en">Sources</span><span class="l-he">מקורות</span></a>
+      </nav>
+      <h1><span class="l-ru">География семьи</span><span class="l-en">Where the family lived and moved</span><span class="l-he"><bdi dir="rtl">הגאוגרפיה של המשפחה</bdi></span></h1>
+      <p class="lede"><span class="l-ru">Где документы застают Флейтманов с 1888 по 1979 год. Почти всё это время семья жила в Петербурге, и таблица показывает улицы и дома. В каждой строке — ссылка на источник.</span><span class="l-en">Where the documents find the Fleitmans from 1888 to 1979. For nearly all this time the family lived in Petersburg, and the table shows streets and houses. Each row links to its source.</span><span class="l-he"><bdi dir="rtl">היכן המסמכים מוצאים את בני פלייטמן מ־1888 עד 1979. כמעט כל אותו זמן גרה המשפחה בפטרבורג, והטבלה מראה רחובות ובתים. בכל שורה קישור למקור.</bdi></span></p>
+      <p><span class="l-ru">Нью-Йорк и Линбрук — только в таблице, на карте их нет.</span><span class="l-en">New York and Lynbrook are in the table only, not on the map.</span><span class="l-he"><bdi dir="rtl">ניו יורק ולינברוק מופיעים בטבלה בלבד ואינם במפה.</bdi></span></p>
+
+      <div class="geo-controls" id="geo-controls">
+        <label><input type="checkbox" id="f-sure" checked> <span class="l-ru">Точно</span><span class="l-en">Certain</span><span class="l-he">בוודאות</span></label>
+        <label><input type="checkbox" id="f-doubt" checked> <span class="l-ru">Сомнительно</span><span class="l-en">Doubtful</span><span class="l-he">בספק</span></label>
+        <label><span class="l-ru">По год:</span><span class="l-en">Up to year:</span><span class="l-he">עד שנה:</span> <input type="range" id="f-year" min="1888" max="1979" value="1979" step="1"> <output id="f-year-out">1979</output></label>
+      </div>
+      <div id="map" class="geo-map" role="region" aria-label="Карта" data-ru="Карта передвижений" data-en="Map of moves" data-he="מפת מעברים"></div>
+      <p class="geo-fail geo-hide" id="map-fail"><span class="l-ru">Карта не загрузилась. Те же сведения даны в таблицах ниже.</span><span class="l-en">The map did not load. The same information is in the tables below.</span><span class="l-he">המפה לא נטענה. אותם נתונים מופיעים בטבלאות שלהלן.</span></p>
+      <div class="geo-legend" aria-hidden="true">
+        <span><svg width="26" height="14"><circle cx="13" cy="7" r="6" fill="#6e2a24" stroke="#6e2a24"/></svg><span class="l-ru">место, точно</span><span class="l-en">place, certain</span><span class="l-he">מקום, בוודאות</span></span>
+        <span><svg width="26" height="14"><circle cx="13" cy="7" r="6" fill="#f7f1e6" stroke="#6e2a24" stroke-width="2" stroke-dasharray="3 3"/></svg><span class="l-ru">место, сомнительно</span><span class="l-en">place, doubtful</span><span class="l-he">מקום, בספק</span></span>
+        <span><svg width="34" height="14"><line x1="1" y1="7" x2="33" y2="7" stroke="#6e2a24" stroke-width="3"/></svg><span class="l-ru">переезд, точно</span><span class="l-en">move, certain</span><span class="l-he">מעבר, בוודאות</span></span>
+        <span><svg width="34" height="14"><line x1="1" y1="7" x2="33" y2="7" stroke="#8a6a5a" stroke-width="2" stroke-dasharray="6 6"/></svg><span class="l-ru">переезд, сомнительно</span><span class="l-en">move, doubtful</span><span class="l-he">מעבר, בספק</span></span>
+      </div>
+      <p><span class="l-ru">Стрелка идёт от места приписки или прежнего места к месту, где документ застаёт человека. Линия показывает связь двух мест в документе, а не дорогу. Рядом с названием места подписаны годы записей, у линии — годы переезда; на карте видны только записи, которые выбраны фильтрами. Нажмите на метку, чтобы увидеть людей.</span><span class="l-en">An arrow runs from the place of registration or the earlier place to the place where the document finds the person. A line shows the tie of two places in a document, not a road. Next to a place name are the years of its entries, and next to a line the years of the move; the map shows only the entries selected by the filters. Click a marker to see the people.</span><span class="l-he">החץ יוצא ממקום הרישום או מהמקום הקודם אל המקום שבו המסמך מוצא את האדם. הקו מראה קשר בין שני מקומות במסמך, לא דרך. ליד שם המקום מצוינות שנות הרשומות, ליד הקו — שנות המעבר; במפה מופיעות רק הרשומות שנבחרו במסננים. לחצו על סמן כדי לראות את האנשים.</span></p>
+
+      <h2 id="tochno"><span class="l-ru">Точно</span><span class="l-en">Certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></h2>
+      <div class="table-wrap">
+        <table id="events-sure">
+          <thead><tr><th><span class="l-ru">Год</span><span class="l-en">Year</span><span class="l-he"><bdi dir="rtl">שנה</bdi></span></th><th><span class="l-ru">Место</span><span class="l-en">Place</span><span class="l-he"><bdi dir="rtl">מקום</bdi></span></th><th><span class="l-ru">Кто</span><span class="l-en">Who</span><span class="l-he"><bdi dir="rtl">מי</bdi></span></th><th><span class="l-ru">Что говорит документ</span><span class="l-en">What the document says</span><span class="l-he"><bdi dir="rtl">מה אומר המסמך</bdi></span></th><th><span class="l-ru">Источник</span><span class="l-en">Source</span><span class="l-he"><bdi dir="rtl">מקור</bdi></span></th></tr></thead>
+          <tbody>
+            <tr id="e-1888" data-event data-group="sure" data-place="pet" data-year="1888">
+              <td class="c-year"><span class="l-ru">1888–1903</span><span class="l-en">1888–1903</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1888–1903</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#ilya">Илья</a>, <a href="persony.html#dora">Дора</a> и их дети; <a href="persony.html#avigdor">Авигдор</a> и <a href="persony.html#rahil-d">Рахиль</a></span><span class="l-en"><a href="persony.html#ilya">Ilya</a>, <a href="persony.html#dora">Dora</a> and their children; <a href="persony.html#avigdor">Avigdor</a> and <a href="persony.html#rahil-d">Rakhil</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#ilya">איליה</a>, <a href="persony.html#dora">דורה</a> וילדיהם; <a href="persony.html#avigdor">אביגדור</a> ו<a href="persony.html#rahil-d">רחל</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Метрики пятерых детей: семьи петербургских мещан.</span><span class="l-en">Birth records of five children: families of Petersburg townsmen.</span><span class="l-he"><bdi dir="rtl">רישומי לידה של חמישה ילדים: משפחות של עירונים בפטרבורג.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#fleitman-xaim"><span class="l-ru">метрики</span><span class="l-en">birth records</span><span class="l-he"><bdi dir="rtl">רישומי לידה</bdi></span></a></td>
+            </tr>
+            <tr id="e-1896" data-event data-group="sure" data-place="pet" data-year="1896">
+              <td class="c-year"><span class="l-ru">1896–1908</span><span class="l-en">1896–1908</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1896–1908</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#avigdor">Авигдор</a></span><span class="l-en"><a href="persony.html#avigdor">Avigdor</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#avigdor">אביגדור</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Садовая, 48; Средняя Подьяческая, 3; Толмазов переулок и меховая лавка на Садовой, 22; Литейный, 50.</span><span class="l-en">48 Sadovaya; 3 Srednyaya Podyacheskaya; Tolmazov Lane and a fur shop at 22 Sadovaya; 50 Liteiny.</span><span class="l-he"><bdi dir="rtl">סדובאיה 48; סרדניאיה פודיאצ׳סקיה 3; סמטת טולמזוב וחנות פרוות בסדובאיה 22; ליטייני 50.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#ves-peterburg"><span class="l-ru">справочники</span><span class="l-en">directories</span><span class="l-he"><bdi dir="rtl">מדריכים</bdi></span></a></td>
+            </tr>
+            <tr id="e-1899" data-event data-group="sure" data-place="war" data-year="1899">
+              <td class="c-year"><span class="l-ru">1899</span><span class="l-en">1899</span><span class="l-he"><bdi dir="rtl">1899</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Варшава</span><span class="l-en">Warsaw</span><span class="l-he"><bdi dir="rtl">ורשה</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#olga">Ольга Гольдштейн</a></span><span class="l-en"><a href="persony.html#olga">Olga Goldstein</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#olga">אולגה גולדשטיין</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Родилась в Варшаве.</span><span class="l-en">Born in Warsaw.</span><span class="l-he"><bdi dir="rtl">נולדה בוורשה.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#olga-1925"><span class="l-ru">прошение</span><span class="l-en">petition</span><span class="l-he"><bdi dir="rtl">הבקשה</bdi></span></a></td>
+            </tr>
+            <tr id="e-1900" data-event data-group="sure" data-place="pet" data-year="1900">
+              <td class="c-year"><span class="l-ru">1900–1917</span><span class="l-en">1900–1917</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1900–1917</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#ilya">Илья</a></span><span class="l-en"><a href="persony.html#ilya">Ilya</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#ilya">איליה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Типолитография на Казанской, 45.</span><span class="l-en">A printing and lithography shop at 45 Kazanskaya.</span><span class="l-he"><bdi dir="rtl">בית דפוס וליתוגרפיה בקזנסקיה 45.</bdi></span></td>
+              <td class="c-src"><a href="tipografiya.html"><span class="l-ru">рассказ</span><span class="l-en">story</span><span class="l-he"><bdi dir="rtl">הסיפור</bdi></span></a></td>
+            </tr>
+            <tr id="e-1904" data-event data-group="sure" data-place="vyt" data-year="1904">
+              <td class="c-year"><span class="l-ru">1904</span><span class="l-en">1904</span><span class="l-he"><bdi dir="rtl">1904</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Вытегра</span><span class="l-en">Vytegra</span><span class="l-he"><bdi dir="rtl">ויטגרה</bdi></span></td>
+              <td class="c-who"><span class="l-ru">Давид Фролов, муж <a href="persony.html#evgeniya">Евгении</a></span><span class="l-en">David Frolov, husband of <a href="persony.html#evgeniya">Evgenia</a></span><span class="l-he"><bdi dir="rtl">דוד פרולוב, בעלה של <a href="persony.html#evgeniya">יבגניה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Приписан мещанином к Вытегре; брак заключён в Петербурге.</span><span class="l-en">Registered as a townsman of Vytegra; the marriage took place in Petersburg.</span><span class="l-he"><bdi dir="rtl">רשום כעירוני בוויטגרה; הנישואין נערכו בפטרבורג.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#fleitman-hiena"><span class="l-ru">запись о браке</span><span class="l-en">marriage record</span><span class="l-he"><bdi dir="rtl">רישום הנישואין</bdi></span></a></td>
+            </tr>
+            <tr id="e-1908" data-event data-group="sure" data-place="pet" data-year="1908">
+              <td class="c-year"><span class="l-ru">1908–1910</span><span class="l-en">1908–1910</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1908–1910</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#lev">Лев</a></span><span class="l-en"><a href="persony.html#lev">Lev</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#lev">לב</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Типолитография на Литейном, 50.</span><span class="l-en">A printing and lithography shop at 50 Liteiny.</span><span class="l-he"><bdi dir="rtl">בית דפוס וליתוגרפיה בליטייני 50.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#ves-peterburg"><span class="l-ru">справочники</span><span class="l-en">directories</span><span class="l-he"><bdi dir="rtl">מדריכים</bdi></span></a></td>
+            </tr>
+            <tr id="e-1916b" data-event data-group="sure" data-place="ber" data-year="1916">
+              <td class="c-year"><span class="l-ru">1916</span><span class="l-en">1916</span><span class="l-he"><bdi dir="rtl">1916</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Берген</span><span class="l-en">Bergen</span><span class="l-he"><bdi dir="rtl">ברגן</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#abram">Абрам</a></span><span class="l-en"><a href="persony.html#abram">Abram</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#abram">אברם</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Отплыл в Америку на пароходе «Бергенсфьорд».</span><span class="l-en">Sailed for America on the steamer “Bergensfjord”.</span><span class="l-he"><bdi dir="rtl">הפליג לאמריקה באונייה «ברגנספיורד».</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#abram-amerika"><span class="l-ru">пароходный список</span><span class="l-en">passenger list</span><span class="l-he"><bdi dir="rtl">רשימת הנוסעים</bdi></span></a></td>
+            </tr>
+            <tr id="e-1916" data-event data-group="sure" data-place="ny" data-year="1916.1">
+              <td class="c-year"><span class="l-ru">1916–1950</span><span class="l-en">1916–1950</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1916–1950</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Нью-Йорк</span><span class="l-en">New York</span><span class="l-he"><bdi dir="rtl">ניו יורק</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#abram">Абрам (Арнольд)</a> и <a href="persony.html#olga">Ольга</a></span><span class="l-en"><a href="persony.html#abram">Abram (Arnold)</a> and <a href="persony.html#olga">Olga</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#abram">אברם (ארנולד)</a> ו<a href="persony.html#olga">אולגה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Бронкс, потом Бруклин.</span><span class="l-en">The Bronx, then Brooklyn.</span><span class="l-he"><bdi dir="rtl">ברונקס ואחר כך ברוקלין.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#arnold-dokumenty"><span class="l-ru">американские документы</span><span class="l-en">American documents</span><span class="l-he"><bdi dir="rtl">מסמכים אמריקאיים</bdi></span></a></td>
+            </tr>
+            <tr id="e-1920" data-event data-group="sure" data-place="rot" data-year="1920">
+              <td class="c-year"><span class="l-ru">1920</span><span class="l-en">1920</span><span class="l-he"><bdi dir="rtl">1920</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Роттердам</span><span class="l-en">Rotterdam</span><span class="l-he"><bdi dir="rtl">רוטרדם</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#olga">Ольга</a></span><span class="l-en"><a href="persony.html#olga">Olga</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#olga">אולגה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Отсюда приплыла в Нью-Йорк.</span><span class="l-en">From here she sailed to New York.</span><span class="l-he"><bdi dir="rtl">מכאן הפליגה לניו יורק.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#olga-1925"><span class="l-ru">прошение</span><span class="l-en">petition</span><span class="l-he"><bdi dir="rtl">הבקשה</bdi></span></a></td>
+            </tr>
+            <tr id="e-1925" data-event data-group="sure" data-place="pet" data-year="1925">
+              <td class="c-year"><span class="l-ru">1925–1935</span><span class="l-en">1925–1935</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1925–1935</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#mikhail">Михаил</a>, <a href="persony.html#ilya-v">Илья Викторович</a>, <a href="persony.html#yakov-v">Яков Викторович</a></span><span class="l-en"><a href="persony.html#mikhail">Mikhail</a>, <a href="persony.html#ilya-v">Ilya Viktorovich</a>, <a href="persony.html#yakov-v">Yakov Viktorovich</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#mikhail">מיכאיל</a>, <a href="persony.html#ilya-v">איליה ויקטורוביץ׳</a>, <a href="persony.html#yakov-v">יעקב ויקטורוביץ׳</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">6-я Красноармейская, 3, и Поварской переулок, 7.</span><span class="l-en">3, 6th Krasnoarmeiskaya, and 7 Povarskoy Lane.</span><span class="l-he"><bdi dir="rtl">קרסנוארמייסקיה השישי 3 וסמטת פוברסקוי 7.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#mikhail-tipografiya"><span class="l-ru">справочники</span><span class="l-en">directories</span><span class="l-he"><bdi dir="rtl">מדריכים</bdi></span></a></td>
+            </tr>
+            <tr id="e-1931" data-event data-group="sure" data-place="pet" data-year="1931">
+              <td class="c-year"><span class="l-ru">1931</span><span class="l-en">1931</span><span class="l-he"><bdi dir="rtl">1931</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#ilya">Илья</a></span><span class="l-en"><a href="persony.html#ilya">Ilya</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#ilya">איליה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Плеханова, 45: тот же дом, прежняя Казанская.</span><span class="l-en">45 Plekhanova: the same building, the former Kazanskaya.</span><span class="l-he"><bdi dir="rtl">פלכנוב 45: אותו בניין, קזנסקיה לשעבר.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#ilya-1931"><span class="l-ru">справочник</span><span class="l-en">directory</span><span class="l-he"><bdi dir="rtl">המדריך</bdi></span></a></td>
+            </tr>
+            <tr id="e-1938" data-event data-group="sure" data-place="pet" data-year="1938">
+              <td class="c-year"><span class="l-ru">1938</span><span class="l-en">1938</span><span class="l-he"><bdi dir="rtl">1938</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#ilya">Илья</a> и <a href="persony.html#dora">Дора</a></span><span class="l-en"><a href="persony.html#ilya">Ilya</a> and <a href="persony.html#dora">Dora</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#ilya">איליה</a> ו<a href="persony.html#dora">דורה</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Похоронены на Преображенском еврейском кладбище.</span><span class="l-en">Buried at the Preobrazhenskoye Jewish cemetery.</span><span class="l-he"><bdi dir="rtl">נקברו בבית הקברות היהודי פראובראז׳נסקויה.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#plita-ilya"><span class="l-ru">плита</span><span class="l-en">gravestone</span><span class="l-he"><bdi dir="rtl">המצבה</bdi></span></a></td>
+            </tr>
+            <tr id="e-1941" data-event data-group="sure" data-place="pet" data-year="1941">
+              <td class="c-year"><span class="l-ru">1941–1944</span><span class="l-en">1941–1944</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1941–1944</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#haim-abram">Хаим-Абрам</a></span><span class="l-en"><a href="persony.html#haim-abram">Khaim-Abram</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#haim-abram">חיים־אברם</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Остался в осаждённом городе и умер от голода. Год смерти в списке не назван.</span><span class="l-en">Stayed in the besieged city and died of hunger. The list does not give the year of death.</span><span class="l-he"><bdi dir="rtl">נשאר בעיר הנצורה ומת מרעב. שנת הפטירה אינה נזכרת ברשימה.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#voyna-tyl"><span class="l-ru">список погибших</span><span class="l-en">list of the dead</span><span class="l-he"><bdi dir="rtl">רשימת הנספים</bdi></span></a></td>
+            </tr>
+            <tr id="e-1941b" data-event data-group="sure" data-place="bil" data-year="1941.1">
+              <td class="c-year"><span class="l-ru">военные годы</span><span class="l-en">the war years</span><span class="l-he"><bdi dir="rtl">שנות המלחמה</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Билярский район</span><span class="l-en">Bilyarsk district</span><span class="l-he"><bdi dir="rtl">מחוז ביליארסק</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#rahil-r">Рахиль</a>, жена Давида</span><span class="l-en"><a href="persony.html#rahil-r">Rakhil</a>, David’s wife</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#rahil-r">רחל</a>, אשת דוד</bdi></span></td>
+              <td class="c-what"><span class="l-ru">В эвакуации.</span><span class="l-en">In evacuation.</span><span class="l-he"><bdi dir="rtl">בפינוי.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#voyna-tyl"><span class="l-ru">список эвакуированных</span><span class="l-en">list of evacuees</span><span class="l-he"><bdi dir="rtl">רשימת מפונים</bdi></span></a></td>
+            </tr>
+            <tr id="e-1941t" data-event data-group="sure" data-place="tas" data-year="1941.2">
+              <td class="c-year"><span class="l-ru">военные годы</span><span class="l-en">the war years</span><span class="l-he"><bdi dir="rtl">שנות המלחמה</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Ташкент</span><span class="l-en">Tashkent</span><span class="l-he"><bdi dir="rtl">טשקנט</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#ilya-v">Илья Викторович</a></span><span class="l-en"><a href="persony.html#ilya-v">Ilya Viktorovich</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#ilya-v">איליה ויקטורוביץ׳</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">В эвакуации, начальник мастерской на «Сельмаше».</span><span class="l-en">In evacuation, head of a workshop at Selmash.</span><span class="l-he"><bdi dir="rtl">בפינוי, מנהל סדנה ב«סלמש».</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#voyna-tyl"><span class="l-ru">карточка</span><span class="l-en">card</span><span class="l-he"><bdi dir="rtl">הכרטיס</bdi></span></a></td>
+            </tr>
+            <tr id="e-1942" data-event data-group="sure" data-place="har" data-year="1942">
+              <td class="c-year"><span class="l-ru">1942</span><span class="l-en">1942</span><span class="l-he"><bdi dir="rtl">1942</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Харьковское направление</span><span class="l-en">The Kharkov front</span><span class="l-he"><bdi dir="rtl">חזית חרקוב</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#david">Давид</a></span><span class="l-en"><a href="persony.html#david">David</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#david">דוד</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Служил в 255-й дивизии и погиб летом.</span><span class="l-en">Served in the 255th Division and was killed in the summer.</span><span class="l-he"><bdi dir="rtl">שירת בדיוויזיה 255 ונהרג בקיץ.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#david-voyna"><span class="l-ru">письма и учёт</span><span class="l-en">letters and records</span><span class="l-he"><bdi dir="rtl">מכתבים ורישום</bdi></span></a></td>
+            </tr>
+            <tr id="e-1979" data-event data-group="sure" data-place="lyn" data-year="1979">
+              <td class="c-year"><span class="l-ru">1979</span><span class="l-en">1979</span><span class="l-he"><bdi dir="rtl">1979</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Линбрук</span><span class="l-en">Lynbrook</span><span class="l-he"><bdi dir="rtl">לינברוק</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#abram">Арнольд</a></span><span class="l-en"><a href="persony.html#abram">Arnold</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#abram">ארנולד</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Умер в январе.</span><span class="l-en">Died in January.</span><span class="l-he"><bdi dir="rtl">נפטר בינואר.</bdi></span></td>
+              <td class="c-src"><a href="persony.html#abram-4"><span class="l-ru">реестр смертей</span><span class="l-en">death index</span><span class="l-he"><bdi dir="rtl">מדד הפטירות</bdi></span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="somnitelno"><span class="l-ru">Сомнительно</span><span class="l-en">Doubtful</span><span class="l-he"><bdi dir="rtl">בספק</bdi></span></h2>
+      <div class="table-wrap">
+        <table id="events-doubt">
+          <thead><tr><th><span class="l-ru">Год</span><span class="l-en">Year</span><span class="l-he"><bdi dir="rtl">שנה</bdi></span></th><th><span class="l-ru">Место</span><span class="l-en">Place</span><span class="l-he"><bdi dir="rtl">מקום</bdi></span></th><th><span class="l-ru">Кто</span><span class="l-en">Who</span><span class="l-he"><bdi dir="rtl">מי</bdi></span></th><th><span class="l-ru">Что говорит документ</span><span class="l-en">What the document says</span><span class="l-he"><bdi dir="rtl">מה אומר המסמך</bdi></span></th><th><span class="l-ru">Почему сомнительно</span><span class="l-en">Why it is doubtful</span><span class="l-he"><bdi dir="rtl">מדוע בספק</bdi></span></th><th><span class="l-ru">Источник</span><span class="l-en">Source</span><span class="l-he"><bdi dir="rtl">מקור</bdi></span></th></tr></thead>
+          <tbody>
+            <tr id="e-1908m" data-event data-group="doubt" data-place="pet" data-year="1908.1">
+              <td class="c-year"><span class="l-ru">1908–1917</span><span class="l-en">1908–1917</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1908–1917</bdi></bdi></span></td>
+              <td class="c-place"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td class="c-who"><span class="l-ru">Моисей Хаимович</span><span class="l-en">Moisey Khaimovich</span><span class="l-he"><bdi dir="rtl">מויסיי חיימוביץ׳</bdi></span></td>
+              <td class="c-what"><span class="l-ru">Екатерининский канал, 113, потом Офицерская, 11.</span><span class="l-en">113 Ekaterininsky Canal, then 11 Ofitserskaya.</span><span class="l-he"><bdi dir="rtl">תעלת יקטרינינסקי 113, אחר כך אופיצרסקיה 11.</bdi></span></td>
+              <td class="c-why"><span class="l-ru">Родство не доказано: сходится только отчество.</span><span class="l-en">Kinship is not proven: only the patronymic agrees.</span><span class="l-he"><bdi dir="rtl">הקרבה אינה מוכחת: רק שם האב תואם.</bdi></span></td>
+              <td class="c-src"><a href="istochniki.html#ves-peterburg"><span class="l-ru">справочники</span><span class="l-en">directories</span><span class="l-he"><bdi dir="rtl">מדריכים</bdi></span></a></td>
+            </tr>
+            <tr id="e-1960" data-event data-group="doubt" data-place="pet" data-year="1960">
+              <td class="c-year"><span class="l-ru">1960</span><span class="l-en">1960</span><span class="l-he"><bdi dir="rtl">1960</bdi></span></td>
+              <td class="c-place"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#yakov-v">Яков Викторович</a></span><span class="l-en"><a href="persony.html#yakov-v">Yakov Viktorovich</a></span><span class="l-he"><bdi dir="rtl"><a href="persony.html#yakov-v">יעקב ויקטורוביץ׳</a></bdi></span></td>
+              <td class="c-what"><span class="l-ru">Могила «Я. В., 1900–1960» на Преображенском еврейском кладбище.</span><span class="l-en">The grave “Ya. V., 1900–1960” at the Preobrazhenskoye Jewish cemetery.</span><span class="l-he"><bdi dir="rtl">הקבר «י. ו., 1900–1960» בבית הקברות היהודי פראובראז׳נסקויה.</bdi></span></td>
+              <td class="c-why"><span class="l-ru">В базе только инициалы.</span><span class="l-en">The database gives only initials.</span><span class="l-he"><bdi dir="rtl">במאגר רק ראשי תיבות.</bdi></span></td>
+              <td class="c-src"><a href="persony.html#yakov-v-2"><span class="l-ru">примечание</span><span class="l-en">note</span><span class="l-he"><bdi dir="rtl">הערה</bdi></span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="pereezdy"><span class="l-ru">Переезды на карте</span><span class="l-en">Moves on the map</span><span class="l-he"><bdi dir="rtl">מעברים במפה</bdi></span></h2>
+      <div class="table-wrap">
+        <table id="moves">
+          <thead><tr><th><span class="l-ru">Год</span><span class="l-en">Year</span><span class="l-he"><bdi dir="rtl">שנה</bdi></span></th><th><span class="l-ru">Откуда → куда</span><span class="l-en">From → to</span><span class="l-he"><bdi dir="rtl">מאיפה ← לאן</bdi></span></th><th><span class="l-ru">Кто</span><span class="l-en">Who</span><span class="l-he"><bdi dir="rtl">מי</bdi></span></th><th><span class="l-ru">Основание</span><span class="l-en">Basis</span><span class="l-he"><bdi dir="rtl">יסוד</bdi></span></th></tr></thead>
+          <tbody>
+            <tr data-move data-group="sure" data-from="pet" data-to="ber" data-year="1916" data-lt="0.5" data-lo="0,-12" data-ev="e-1916b">
+              <td class="c-year"><span class="l-ru">1916</span><span class="l-en">1916</span><span class="l-he"><bdi dir="rtl">1916</bdi></span></td>
+              <td><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Берген</span><span class="l-en">Bergen</span><span class="l-he"><bdi dir="rtl">ברגן</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#abram">Абрам</a>, по пути в Нью-Йорк</span><span class="l-en"><a href="persony.html#abram">Abram</a>, on his way to New York</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#abram">אברם</a>, בדרכו לניו יורק</bdi></span></td>
+              <td><a href="#e-1916b"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="war" data-to="rot" data-year="1920" data-lt="0.5" data-lo="0,-12" data-ev="e-1920">
+              <td class="c-year"><span class="l-ru">1920</span><span class="l-en">1920</span><span class="l-he"><bdi dir="rtl">1920</bdi></span></td>
+              <td><span class="l-ru">Варшава</span><span class="l-en">Warsaw</span><span class="l-he"><bdi dir="rtl">ורשה</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Роттердам</span><span class="l-en">Rotterdam</span><span class="l-he"><bdi dir="rtl">רוטרדם</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#olga">Ольга</a>, по пути в Нью-Йорк</span><span class="l-en"><a href="persony.html#olga">Olga</a>, on her way to New York</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#olga">אולגה</a>, בדרכה לניו יורק</bdi></span></td>
+              <td><a href="#e-1920"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="pet" data-to="bil" data-year="1941" data-noyear data-ev="e-1941b">
+              <td class="c-year"><span class="l-ru">военные годы</span><span class="l-en">the war years</span><span class="l-he"><bdi dir="rtl">שנות המלחמה</bdi></span></td>
+              <td><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Билярский район</span><span class="l-en">Bilyarsk district</span><span class="l-he"><bdi dir="rtl">מחוז ביליארסק</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#rahil-r">Рахиль</a>, эвакуация</span><span class="l-en"><a href="persony.html#rahil-r">Rakhil</a>, evacuation</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#rahil-r">רחל</a>, פינוי</bdi></span></td>
+              <td><a href="#e-1941b"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="pet" data-to="tas" data-year="1941" data-noyear data-ev="e-1941t">
+              <td class="c-year"><span class="l-ru">военные годы</span><span class="l-en">the war years</span><span class="l-he"><bdi dir="rtl">שנות המלחמה</bdi></span></td>
+              <td><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Ташкент</span><span class="l-en">Tashkent</span><span class="l-he"><bdi dir="rtl">טשקנט</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#ilya-v">Илья Викторович</a>, эвакуация</span><span class="l-en"><a href="persony.html#ilya-v">Ilya Viktorovich</a>, evacuation</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#ilya-v">איליה ויקטורוביץ׳</a>, פינוי</bdi></span></td>
+              <td><a href="#e-1941t"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+            <tr data-move data-group="sure" data-from="pet" data-to="har" data-year="1942" data-lt="0.55" data-lo="-40,0" data-ev="e-1942">
+              <td class="c-year"><span class="l-ru">1941 → 1942</span><span class="l-en">1941 → 1942</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1941 → 1942</bdi></bdi></span></td>
+              <td><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span> <span class="l-ru">→</span><span class="l-en">→</span><span class="l-he"><bdi dir="rtl">←</bdi></span> <span class="l-ru">Харьковское направление</span><span class="l-en">The Kharkov front</span><span class="l-he"><bdi dir="rtl">חזית חרקוב</bdi></span><br><small><span class="l-ru">точно</span><span class="l-en">certain</span><span class="l-he"><bdi dir="rtl">בוודאות</bdi></span></small></td>
+              <td class="c-who"><span class="l-ru"><a href="persony.html#david">Давид</a>, на фронт</span><span class="l-en"><a href="persony.html#david">David</a>, to the front</span><span class="l-he"><bdi dir="rtl"><a href="persony.html#david">דוד</a>, לחזית</bdi></span></td>
+              <td><a href="#e-1942"><span class="l-ru">строка таблицы</span><span class="l-en">table row</span><span class="l-he"><bdi dir="rtl">שורת הטבלה</bdi></span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="mesta"><span class="l-ru">Места, годы и координаты</span><span class="l-en">Places, years and coordinates</span><span class="l-he"><bdi dir="rtl">מקומות, שנים וקואורדינטות</bdi></span></h2>
+      <p><span class="l-ru">Координаты приблизительные, по центру нынешнего города.</span><span class="l-en">The coordinates are approximate, for the centre of the present-day town.</span><span class="l-he"><bdi dir="rtl">הקואורדינטות משוערות, לפי מרכז העיר כיום.</bdi></span></p>
+      <div class="table-wrap">
+        <table id="places-table">
+          <thead><tr><th><span class="l-ru">В документах</span><span class="l-en">In the documents</span><span class="l-he"><bdi dir="rtl">במסמכים</bdi></span></th><th><span class="l-ru">Сейчас</span><span class="l-en">Today</span><span class="l-he"><bdi dir="rtl">כיום</bdi></span></th><th><span class="l-ru">Годы</span><span class="l-en">Years</span><span class="l-he"><bdi dir="rtl">שנים</bdi></span></th><th><span class="l-ru">Координаты</span><span class="l-en">Coordinates</span><span class="l-he"><bdi dir="rtl">קואורדינטות</bdi></span></th></tr></thead>
+          <tbody>
+            <tr data-place-row="pet" data-label="top" data-lat="59.94" data-lon="30.31">
+              <td class="c-pname"><span class="l-ru">Петербург</span><span class="l-en">St Petersburg</span><span class="l-he"><bdi dir="rtl">פטרבורג</bdi></span></td>
+              <td><span class="l-ru">Санкт-Петербург</span><span class="l-en">Saint Petersburg</span><span class="l-he"><bdi dir="rtl">סנקט פטרבורג</bdi></span></td>
+              <td><a href="#e-1888"><span class="l-ru">1888–1903</span><span class="l-en">1888–1903</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1888–1903</bdi></bdi></span></a>, <a href="#e-1896"><span class="l-ru">1896–1908</span><span class="l-en">1896–1908</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1896–1908</bdi></bdi></span></a>, <a href="#e-1900"><span class="l-ru">1900–1917</span><span class="l-en">1900–1917</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1900–1917</bdi></bdi></span></a>, <a href="#e-1908"><span class="l-ru">1908–1910</span><span class="l-en">1908–1910</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1908–1910</bdi></bdi></span></a>, <a href="#e-1908m"><span class="l-ru">1908–1917</span><span class="l-en">1908–1917</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1908–1917</bdi></bdi></span></a>, <a href="#e-1925"><span class="l-ru">1925–1935</span><span class="l-en">1925–1935</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1925–1935</bdi></bdi></span></a>, <a href="#e-1931"><span class="l-ru">1931</span><span class="l-en">1931</span><span class="l-he"><bdi dir="rtl">1931</bdi></span></a>, <a href="#e-1938"><span class="l-ru">1938</span><span class="l-en">1938</span><span class="l-he"><bdi dir="rtl">1938</bdi></span></a>, <a href="#e-1941"><span class="l-ru">1941–1944</span><span class="l-en">1941–1944</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1941–1944</bdi></bdi></span></a>, <a href="#e-1960"><span class="l-ru">1960</span><span class="l-en">1960</span><span class="l-he"><bdi dir="rtl">1960</bdi></span></a></td>
+              <td class="c-coord">59.94, 30.31</td>
+            </tr>
+            <tr data-place-row="vyt" data-label="right" data-lat="61.01" data-lon="36.45">
+              <td class="c-pname"><span class="l-ru">Вытегра</span><span class="l-en">Vytegra</span><span class="l-he"><bdi dir="rtl">ויטגרה</bdi></span></td>
+              <td><span class="l-ru">Вытегра, Россия</span><span class="l-en">Vytegra, Russia</span><span class="l-he"><bdi dir="rtl">ויטגרה, רוסיה</bdi></span></td>
+              <td><a href="#e-1904"><span class="l-ru">1904</span><span class="l-en">1904</span><span class="l-he"><bdi dir="rtl">1904</bdi></span></a></td>
+              <td class="c-coord">61.01, 36.45</td>
+            </tr>
+            <tr data-place-row="war" data-label="right" data-lat="52.23" data-lon="21.01">
+              <td class="c-pname"><span class="l-ru">Варшава</span><span class="l-en">Warsaw</span><span class="l-he"><bdi dir="rtl">ורשה</bdi></span></td>
+              <td><span class="l-ru">Варшава, Польша</span><span class="l-en">Warsaw, Poland</span><span class="l-he"><bdi dir="rtl">ורשה, פולין</bdi></span></td>
+              <td><a href="#e-1899"><span class="l-ru">1899</span><span class="l-en">1899</span><span class="l-he"><bdi dir="rtl">1899</bdi></span></a></td>
+              <td class="c-coord">52.23, 21.01</td>
+            </tr>
+            <tr data-place-row="ber" data-label="top" data-lat="60.39" data-lon="5.32">
+              <td class="c-pname"><span class="l-ru">Берген</span><span class="l-en">Bergen</span><span class="l-he"><bdi dir="rtl">ברגן</bdi></span></td>
+              <td><span class="l-ru">Берген, Норвегия</span><span class="l-en">Bergen, Norway</span><span class="l-he"><bdi dir="rtl">ברגן, נורווגיה</bdi></span></td>
+              <td><a href="#e-1916b"><span class="l-ru">1916</span><span class="l-en">1916</span><span class="l-he"><bdi dir="rtl">1916</bdi></span></a></td>
+              <td class="c-coord">60.39, 5.32</td>
+            </tr>
+            <tr data-place-row="rot" data-label="bottom" data-lat="51.92" data-lon="4.48">
+              <td class="c-pname"><span class="l-ru">Роттердам</span><span class="l-en">Rotterdam</span><span class="l-he"><bdi dir="rtl">רוטרדם</bdi></span></td>
+              <td><span class="l-ru">Роттердам, Нидерланды</span><span class="l-en">Rotterdam, Netherlands</span><span class="l-he"><bdi dir="rtl">רוטרדם, הולנד</bdi></span></td>
+              <td><a href="#e-1920"><span class="l-ru">1920</span><span class="l-en">1920</span><span class="l-he"><bdi dir="rtl">1920</bdi></span></a></td>
+              <td class="c-coord">51.92, 4.48</td>
+            </tr>
+            <tr data-place-row="har" data-label="right" data-lat="49.99" data-lon="36.23">
+              <td class="c-pname"><span class="l-ru">Харьковское направление</span><span class="l-en">The Kharkov front</span><span class="l-he"><bdi dir="rtl">חזית חרקוב</bdi></span></td>
+              <td><span class="l-ru">Харьков, Украина</span><span class="l-en">Kharkiv, Ukraine</span><span class="l-he"><bdi dir="rtl">חרקיב, אוקראינה</bdi></span></td>
+              <td><a href="#e-1942"><span class="l-ru">1942</span><span class="l-en">1942</span><span class="l-he"><bdi dir="rtl">1942</bdi></span></a></td>
+              <td class="c-coord">49.99, 36.23</td>
+            </tr>
+            <tr data-place-row="bil" data-label="top" data-lat="54.98" data-lon="50.39">
+              <td class="c-pname"><span class="l-ru">Билярский район</span><span class="l-en">Bilyarsk district</span><span class="l-he"><bdi dir="rtl">מחוז ביליארסק</bdi></span></td>
+              <td><span class="l-ru">Билярск, Татарстан</span><span class="l-en">Bilyarsk, Tatarstan</span><span class="l-he"><bdi dir="rtl">ביליארסק, טטרסטן</bdi></span></td>
+              <td><a href="#e-1941b"><span class="l-ru">военные годы</span><span class="l-en">the war years</span><span class="l-he"><bdi dir="rtl">שנות המלחמה</bdi></span></a></td>
+              <td class="c-coord">54.98, 50.39</td>
+            </tr>
+            <tr data-place-row="tas" data-label="left" data-lat="41.31" data-lon="69.24">
+              <td class="c-pname"><span class="l-ru">Ташкент</span><span class="l-en">Tashkent</span><span class="l-he"><bdi dir="rtl">טשקנט</bdi></span></td>
+              <td><span class="l-ru">Ташкент, Узбекистан</span><span class="l-en">Tashkent, Uzbekistan</span><span class="l-he"><bdi dir="rtl">טשקנט, אוזבקיסטן</bdi></span></td>
+              <td><a href="#e-1941t"><span class="l-ru">военные годы</span><span class="l-en">the war years</span><span class="l-he"><bdi dir="rtl">שנות המלחמה</bdi></span></a></td>
+              <td class="c-coord">41.31, 69.24</td>
+            </tr>
+            <tr data-place-row="ny">
+              <td class="c-pname"><span class="l-ru">Нью-Йорк</span><span class="l-en">New York</span><span class="l-he"><bdi dir="rtl">ניו יורק</bdi></span></td>
+              <td><span class="l-ru">Нью-Йорк</span><span class="l-en">New York</span><span class="l-he"><bdi dir="rtl">ניו יורק</bdi></span></td>
+              <td><a href="#e-1916"><span class="l-ru">1916–1950</span><span class="l-en">1916–1950</span><span class="l-he"><bdi dir="rtl"><bdi dir="ltr">1916–1950</bdi></bdi></span></a></td>
+              <td class="c-coord"><span class="l-ru">на карте нет</span><span class="l-en">not on the map</span><span class="l-he"><bdi dir="rtl">אינו במפה</bdi></span></td>
+            </tr>
+            <tr data-place-row="lyn">
+              <td class="c-pname"><span class="l-ru">Линбрук</span><span class="l-en">Lynbrook</span><span class="l-he"><bdi dir="rtl">לינברוק</bdi></span></td>
+              <td><span class="l-ru">Линбрук, штат Нью-Йорк</span><span class="l-en">Lynbrook, New York State</span><span class="l-he"><bdi dir="rtl">לינברוק, מדינת ניו יורק</bdi></span></td>
+              <td><a href="#e-1979"><span class="l-ru">1979</span><span class="l-en">1979</span><span class="l-he"><bdi dir="rtl">1979</bdi></span></a></td>
+              <td class="c-coord"><span class="l-ru">на карте нет</span><span class="l-en">not on the map</span><span class="l-he"><bdi dir="rtl">אינו במפה</bdi></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+    <footer>
+      <p><span class="l-ru">Кураторский рассказ. На сайт попадает только то, что отобрано и сверено с источником.</span><span class="l-en">A curated account. Only what has been selected and checked against a source goes on the site.</span><span class="l-he">גרסה ערוכה. לאתר עולה רק מה שנבחר והושווה למקור.</span></p>
+      <p class="contact"><span class="l-ru">Вопросы, поправки, воспоминания: <a href="mailto:michaelk.jerusalem@gmail.com">michaelk.jerusalem@gmail.com</a> · WhatsApp <a href="https://wa.me/972547673994" target="_blank" rel="noopener"><bdi dir="ltr" style="white-space:nowrap">+972 54-767-3994</bdi></a></span><span class="l-en">Questions, corrections, memories: <a href="mailto:michaelk.jerusalem@gmail.com">michaelk.jerusalem@gmail.com</a> · WhatsApp <a href="https://wa.me/972547673994" target="_blank" rel="noopener"><bdi dir="ltr" style="white-space:nowrap">+972 54-767-3994</bdi></a></span><span class="l-he">שאלות, תיקונים, זיכרונות: <a href="mailto:michaelk.jerusalem@gmail.com">michaelk.jerusalem@gmail.com</a> · WhatsApp <a href="https://wa.me/972547673994" target="_blank" rel="noopener"><bdi dir="ltr" style="white-space:nowrap">+972 54-767-3994</bdi></a></span></p>
+    </footer>
+  </div>
+  <script src="../site-lang.js"></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var mapEl = document.getElementById("map");
+    var fail = document.getElementById("map-fail");
+    if (typeof L === "undefined") { mapEl.hidden = true; fail.classList.remove("geo-hide"); return; }
+
+    var root = document.documentElement;
+    function lang() { return root.lang === "en" || root.lang === "he" ? root.lang : "ru"; }
+    function txt(el) { var s = el.querySelector(".l-" + lang()); return ((s || el).textContent || "").trim(); }
+
+    var places = {};
+    Array.prototype.forEach.call(document.querySelectorAll("#places-table tr[data-lat]"), function (tr) {
+      places[tr.getAttribute("data-place-row")] = {
+        ll: [parseFloat(tr.getAttribute("data-lat")), parseFloat(tr.getAttribute("data-lon"))],
+        cell: tr.querySelector(".c-pname"),
+        dir: tr.getAttribute("data-label") || "right"
+      };
+    });
+    var events = Array.prototype.slice.call(document.querySelectorAll("tr[data-event]"));
+    var moves = Array.prototype.slice.call(document.querySelectorAll("tr[data-move]"));
+
+    var map = L.map(mapEl, { scrollWheelZoom: false, zoomSnap: 0.25, zoomDelta: 0.5 });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 15,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+    var bounds = [];
+    Object.keys(places).forEach(function (k) { bounds.push(places[k].ll); });
+    map.fitBounds(bounds, { paddingTopLeft: [50, 60], paddingBottomRight: [50, 60], maxZoom: 13 });
+    var layer = L.layerGroup().addTo(map);
+    var narrow = mapEl.clientWidth < 700;
+
+    var fSure = document.getElementById("f-sure");
+    var fDoubt = document.getElementById("f-doubt");
+    var fYear = document.getElementById("f-year");
+    var fOut = document.getElementById("f-year-out");
+
+    function visible(tr) {
+      var g = tr.getAttribute("data-group");
+      if (g === "sure" && !fSure.checked) return false;
+      if (g === "doubt" && !fDoubt.checked) return false;
+      return parseInt(tr.getAttribute("data-year"), 10) <= parseInt(fYear.value, 10);
+    }
+
+    function popupFor(key) {
+      var ul = document.createElement("ul");
+      ul.className = "geo-pop";
+      var head = document.createElement("li");
+      var b = document.createElement("strong");
+      b.innerHTML = places[key].cell.innerHTML;
+      head.appendChild(b);
+      ul.appendChild(head);
+      events.forEach(function (tr) {
+        if (tr.getAttribute("data-place") !== key || !visible(tr)) return;
+        var li = document.createElement("li");
+        if (tr.getAttribute("data-group") === "doubt") li.className = "d";
+        var y = document.createElement("strong");
+        y.innerHTML = tr.querySelector(".c-year").innerHTML;
+        li.appendChild(y);
+        li.appendChild(document.createTextNode(": "));
+        var w = document.createElement("span");
+        w.innerHTML = tr.querySelector(".c-who").innerHTML;
+        li.appendChild(w);
+        if (tr.getAttribute("data-group") === "doubt") {
+          var why = document.createElement("div");
+          why.className = "d";
+          why.innerHTML = tr.querySelector(".c-why").innerHTML;
+          li.appendChild(why);
+        }
+        var a = document.createElement("a");
+        a.href = "#" + tr.id;
+        a.innerHTML = '<span class="l-ru">к строке</span><span class="l-en">to the row</span><span class="l-he">לשורה</span>';
+        li.appendChild(document.createTextNode(" "));
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+
+    function yearText(tr) {
+      var t = txt(tr.querySelector(".c-year"));
+      var m = t.match(/(?:до |before |לפני )?\d{4}(?:–\d{4})?/);
+      return m ? m[0] : t;
+    }
+
+    function placeLabel(key) {
+      var seen = {}, list = [];
+      events.filter(function (tr) { return tr.getAttribute("data-place") === key && visible(tr); })
+        .sort(function (x, y) { return parseInt(x.getAttribute("data-year"), 10) - parseInt(y.getAttribute("data-year"), 10); })
+        .forEach(function (tr) { (tr.querySelector(".c-year .l-ru").textContent.match(/\d{4}/g) || []).forEach(function (y) { if (!seen[y]) { seen[y] = 1; list.push(y); } }); });
+      list.sort();
+      if (list.length > 1) list = [list[0] + "–" + list[list.length - 1]];
+      var box = document.createElement("div");
+      var n = document.createElement("div");
+      n.className = "n";
+      n.textContent = txt(places[key].cell);
+      box.appendChild(n);
+      var y = document.createElement("div");
+      y.className = "y";
+      y.textContent = list.join(", ");
+      box.appendChild(y);
+      return box;
+    }
+
+    function moveLabel(a, b, tr, cls) {
+      var t = parseFloat(tr.getAttribute("data-lt") || "0.5");
+      var lo = (tr.getAttribute("data-lo") || "0,0").split(",");
+      var span = document.createElement("span");
+      span.style.marginLeft = lo[0] + "px";
+      span.style.marginTop = lo[1] + "px";
+      span.textContent = txt(tr.querySelector(".c-year"));
+      var wrap = document.createElement("div");
+      wrap.appendChild(span);
+      return L.marker([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], {
+        interactive: false, keyboard: false,
+        icon: L.divIcon({ className: "geo-mv " + cls, iconSize: [0, 0], html: wrap.innerHTML })
+      });
+    }
+
+    function arrow(a, b, cls) {
+      var t = 0.78;
+      var lat = a[0] + (b[0] - a[0]) * t, lon = a[1] + (b[1] - a[1]) * t;
+      var ang = Math.atan2(b[0] - a[0], (b[1] - a[1]) * Math.cos(a[0] * Math.PI / 180)) * 180 / Math.PI;
+      return L.marker([lat, lon], {
+        interactive: false, keyboard: false,
+        icon: L.divIcon({
+          className: "geo-arrow " + cls, iconSize: [14, 14], iconAnchor: [7, 7],
+          html: '<span style="display:inline-block;transform:rotate(' + (-ang) + 'deg)">&#9654;</span>'
+        })
+      });
+    }
+
+    function render() {
+      layer.clearLayers();
+      fOut.textContent = fYear.value;
+      moves.forEach(function (tr) {
+        if (!visible(tr)) return;
+        var a = places[tr.getAttribute("data-from")], b = places[tr.getAttribute("data-to")];
+        if (!a || !b) return;
+        var d = tr.getAttribute("data-group") === "doubt";
+        var line = L.polyline([a.ll, b.ll], d
+          ? { color: "#8a6a5a", weight: 2, dashArray: "6 8", opacity: 0.9 }
+          : { color: "#6e2a24", weight: 3, opacity: 0.9 });
+        line.bindPopup(function () {
+          var p = document.createElement("div");
+          p.className = "geo-pop";
+          p.innerHTML = tr.querySelector(".c-who").innerHTML;
+          return p;
+        });
+        line.addTo(layer);
+        if (!narrow && !tr.hasAttribute("data-noyear")) moveLabel(a.ll, b.ll, tr, d ? "d" : "").addTo(layer);
+        arrow(a.ll, b.ll, d ? "d" : "").addTo(layer);
+      });
+      Object.keys(places).forEach(function (k) {
+        var sure = 0, doubt = 0;
+        events.forEach(function (tr) {
+          if (tr.getAttribute("data-place") !== k || !visible(tr)) return;
+          if (tr.getAttribute("data-group") === "sure") sure++; else doubt++;
+        });
+        if (!sure && !doubt) return;
+        var m;
+        if (sure) {
+          m = L.circleMarker(places[k].ll, { radius: 9, color: "#6e2a24", weight: 2, fillColor: "#6e2a24", fillOpacity: 0.85 });
+          if (doubt) L.circleMarker(places[k].ll, { radius: 14, color: "#6e2a24", weight: 2, dashArray: "3 4", fill: false, interactive: false }).addTo(layer);
+        } else {
+          m = L.circleMarker(places[k].ll, { radius: 9, color: "#6e2a24", weight: 2, dashArray: "3 3", fillColor: "#f7f1e6", fillOpacity: 0.95 });
+        }
+        m.bindPopup(function () { return popupFor(k); }, { maxWidth: 300, maxHeight: 260 });
+        var dir = places[k].dir;
+        var off = dir === "left" ? [-10, 0] : dir === "top" ? [0, -10] : dir === "bottom" ? [0, 10] : [10, -6];
+        m.bindTooltip(placeLabel(k), { permanent: !narrow, direction: dir, offset: off, className: "geo-label " + dir });
+        m.addTo(layer);
+      });
+    }
+
+    [fSure, fDoubt, fYear].forEach(function (el) { el.addEventListener("input", render); });
+    new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ["lang"] });
+    render();
+  });
+  </script>
+</body>
+</html>

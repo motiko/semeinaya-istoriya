@@ -89,6 +89,7 @@ ROWS = [
  ("s", KO, (1920,11,11), "ns", KP+"sura-gdal", ("Сура, жена Гдаля из Хижны","Sura, wife of Gdal of Khizhna","סורה, אשת גדל מחיז׳נה"), ("убита в погроме в Буках; день — видимо","killed in the pogrom in Buki; the day is “apparently”","נרצחה בפוגרום בבוקי; היום – כנראה"), ("«Свиток резни»","“Scroll of Slaughter”","«מגילת הטבח»"), KP+"sura-buki"),
  ("s", KO, (1919,6,15), "ns", KP+"elyukim-gdal", ("Элиоким, сын Гдаля","Eliokim, son of Gdal","אליוקים, בנו של גדל"), ("убит в погроме в Дубове","killed in the pogrom in Dubovo","נרצח בפוגרום בדובובו"), ("«Свиток резни»","“Scroll of Slaughter”","«מגילת הטבח»"), KP+"elyukim-gdal"),
  ("s", KO, (1919,8,6), "ns", KP+"gdal-moshko", ("Гдаль Корецкий и его жена Гися","Gdal Koretsky and his wife Gisya","גדל קורצקי ואשתו גיסיה"), ("убиты в погроме в Дубове 6–8 августа","killed in the pogrom in Dubovo, 6–8 August","נרצחו בפוגרום בדובובו, 6–8 באוגוסט"), ("книга Файгенберг","Faygenberg’s book","ספרה של פייגנברג"), K+"gedaliy-dubovo.html"),
+ ("s", KO, (1943,4,6), "ns", KP+"lazar-turkot", ("Лазарь Туркот, видимо, сын Фейги","Lazar Turkot, apparently Feiga’s son","לזר טורקוט, כנראה בנה של פייגה"), ("умер в госпитале в Сталинграде","died in a hospital in Stalingrad","נפטר בבית חולים בסטלינגרד"), ("карточка госпиталя","hospital card","כרטיס בית החולים"), "https://pamyat-naroda.ru/heroes/memorial-chelovek_kartoteka_memorial1910579268/"),
  ("r", FL, (1888,2,9), "os", "../fleitman/persony.html#mikhail", ("Хаим Флейтман","Khaim Fleitman","חיים פלייטמן"), ("родился в Петербурге","was born in Petersburg","נולד בפטרבורג"), METR, F+"xaim"),
  ("r", FL, (1890,1,25), "os", "../fleitman/persony.html#abram", ("Абрам Флейтман","Abram Fleitman","אברם פלייטמן"), ("родился в Петербурге","was born in Petersburg","נולד בפטרבורג"), METR, F+"abram"),
  ("r", FL, (1892,12,20), "os", "../fleitman/persony.html#yakov", ("Яков Флейтман","Yakov Fleitman","יעקב פלייטמן"), ("родился в Петербурге","was born in Petersburg","נולד בפטרבורג"), METR, F+"yakov"),
@@ -117,7 +118,7 @@ ROWS = [
  ("s", GE, (2015,10,16), "ns", "../gelman/persony.html#anatoliy", ("Анатолий (Кальман) Гельман","Anatoly (Kalman) Gelman","אנטולי (קלמן) גלמן"), ("умер в Израиле","died in Israel","נפטר בישראל"), LORE, "../gelman/persony.html#anatoliy-1"),
 ]
 # Еврейские даты, записанные в самих документах: (день, месяц от тишрея)
-CHECK = {(1919,6,15): (17,"9"), (1900,3,22): (5,"7"), (1902,11,15): (28,"2"), (1904,9,4): (8,"1"), (1911,5,12): (27,"8"), (1914,1,12): (27,"4"), (1938,3,21): (18,"6b"),
+CHECK = {(1943,4,6): (1,"7"), (1919,6,15): (17,"9"), (1900,3,22): (5,"7"), (1902,11,15): (28,"2"), (1904,9,4): (8,"1"), (1911,5,12): (27,"8"), (1914,1,12): (27,"4"), (1938,3,21): (18,"6b"),
          (1888,2,9): (9,"6"), (1890,1,25): (16,"5"), (1892,12,20): (13,"4"), (1903,1,11): (25,"4"), (1894,10,2): (14,"1"), (1904,1,22): (18,"5"),
          (1974,8,22): (4,"12"), (2015,10,16): (3,"2"), (1905,12,19): (4,"4"), (1910,4,14): (18,"7"), (2020,4,6): (12,"7")}
 DICT = '<a href="../eisurowicz/istochniki.html#ukazatel">%s</a>'

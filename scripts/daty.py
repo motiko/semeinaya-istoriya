@@ -103,6 +103,7 @@ ROWS = [
  ("r", DR, (1905,12,19), "os", "../dreiden/persony.html#simon", ("Симон Дрейден","Simon Dreiden","סימון דריידן"), ("родился в Петербурге","was born in Petersburg","נולד בפטרבורג"), METR, "../dreiden/persony.html#simon-1"),
  ("s", DR, (1991,12,4), "ns", "../dreiden/persony.html#simon", ("Симон Дрейден","Simon Dreiden","סימון דריידן"), ("умер в Москве","died in Moscow","נפטר במוסקבה"), ("карточка","entry","כרטיס"), "../dreiden/persony.html#simon"),
  ("r", DR, (1910,4,14), "os", "../dreiden/persony.html#aleksandr", ("Александр Дрейден","Aleksandr Dreiden","אלכסנדר דריידן"), ("родился в Петербурге","was born in Petersburg","נולד בפטרבורג"), METR, "../dreiden/persony.html#aleksandr-1"),
+ ("b", DR+" "+FL, (1905,2,24), "os", "../dreiden/persony.html#sofya", ("Софья Флейтман","Sofya Fleitman","סופיה פלייטמן"), ("и Давид Дрейден поженились в Петербурге","and David Dreiden were married in Petersburg","ודוד דריידן נישאו בפטרבורג"), ("приглашение","invitation","ההזמנה"), "../dreiden/persony.html#sofya-5"),
  ("s", DR, (1971,9,23), "ns", "../dreiden/persony.html#grigoriy", ("Григорий Дрейден","Grigory Dreiden","גריגורי דריידן"), ("умер в Ленинграде","died in Leningrad","נפטר בלנינגרד"), STONE, "https://gravlov.com/person/94529"),
  ("s", DR, (1972,5,11), "ns", "../dreiden/persony.html#bella", ("Белла Миникес, жена Григория","Bella Minikes, wife of Grigory","בלה מיניקס, אשת גריגורי"), ("умерла в Ленинграде","died in Leningrad","נפטרה בלנינגרד"), STONE, "https://gravlov.com/person/94529"),
  ("r", DR, (1930,6,5), "ns", "../dreiden/persony.html#vladimir", ("Владимир Дрейден","Vladimir Dreiden","ולדימיר דריידן"), ("родился в Ленинграде","was born in Leningrad","נולד בלנינגרד"), STONE, "https://gravlov.com/person/94529"),
@@ -118,7 +119,7 @@ ROWS = [
  ("s", GE, (2015,10,16), "ns", "../gelman/persony.html#anatoliy", ("Анатолий (Кальман) Гельман","Anatoly (Kalman) Gelman","אנטולי (קלמן) גלמן"), ("умер в Израиле","died in Israel","נפטר בישראל"), LORE, "../gelman/persony.html#anatoliy-1"),
 ]
 # Еврейские даты, записанные в самих документах: (день, месяц от тишрея)
-CHECK = {(1943,4,6): (1,"7"), (1919,6,15): (17,"9"), (1900,3,22): (5,"7"), (1902,11,15): (28,"2"), (1904,9,4): (8,"1"), (1911,5,12): (27,"8"), (1914,1,12): (27,"4"), (1938,3,21): (18,"6b"),
+CHECK = {(1905,2,24): (2,"6b"), (1943,4,6): (1,"7"), (1919,6,15): (17,"9"), (1900,3,22): (5,"7"), (1902,11,15): (28,"2"), (1904,9,4): (8,"1"), (1911,5,12): (27,"8"), (1914,1,12): (27,"4"), (1938,3,21): (18,"6b"),
          (1888,2,9): (9,"6"), (1890,1,25): (16,"5"), (1892,12,20): (13,"4"), (1903,1,11): (25,"4"), (1894,10,2): (14,"1"), (1904,1,22): (18,"5"),
          (1974,8,22): (4,"12"), (2015,10,16): (3,"2"), (1905,12,19): (4,"4"), (1910,4,14): (18,"7"), (2020,4,6): (12,"7")}
 DICT = '<a href="../eisurowicz/istochniki.html#ukazatel">%s</a>'

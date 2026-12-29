@@ -22,7 +22,8 @@ PLATE = ("плита", "memorial plaque", "לוח הזיכרון")
 LIFE = ("«Жизнь»", "“Life”", "«חיים»")
 STONE = ("плита", "gravestone", "מצבה")
 EI, KO, FL, DR = "eisurovich", "korets", "fleitman", "dreiden"
-TZ, SA, GE = "tsitsevich", "sabgir", "gelman"
+TZ, SA, GE, MI = "tsitsevich", "sabgir", "gelman", "minikes"
+LSIG = ("указатель LitvakSIG", "the LitvakSIG index", "מפתח LitvakSIG")
 LORE = ("семейное предание", "family tradition", "מסורת משפחתית")
 BOTH = EI + " " + KO
 
@@ -105,7 +106,7 @@ ROWS = [
  ("r", DR, (1910,4,14), "os", "../dreiden/persony.html#aleksandr", ("Александр Дрейден","Aleksandr Dreiden","אלכסנדר דריידן"), ("родился в Петербурге","was born in Petersburg","נולד בפטרבורג"), METR, "../dreiden/persony.html#aleksandr-1"),
  ("b", DR+" "+FL, (1905,2,24), "os", "../dreiden/persony.html#sofya", ("Софья Флейтман","Sofya Fleitman","סופיה פלייטמן"), ("и Давид Дрейден поженились в Петербурге","and David Dreiden were married in Petersburg","ודוד דריידן נישאו בפטרבורג"), ("приглашение","invitation","ההזמנה"), "../dreiden/persony.html#sofya-5"),
  ("s", DR, (1971,9,23), "ns", "../dreiden/persony.html#grigoriy", ("Григорий Дрейден","Grigory Dreiden","גריגורי דריידן"), ("умер в Ленинграде","died in Leningrad","נפטר בלנינגרד"), STONE, "https://gravlov.com/person/94529"),
- ("s", DR, (1972,5,11), "ns", "../dreiden/persony.html#bella", ("Белла Миникес, жена Григория","Bella Minikes, wife of Grigory","בלה מיניקס, אשת גריגורי"), ("умерла в Ленинграде","died in Leningrad","נפטרה בלנינגרד"), STONE, "https://gravlov.com/person/94529"),
+ ("s", DR+" "+MI, (1972,5,11), "ns", "../dreiden/persony.html#bella", ("Белла Миникес, жена Григория","Bella Minikes, wife of Grigory","בלה מיניקס, אשת גריגורי"), ("умерла в Ленинграде","died in Leningrad","נפטרה בלנינגרד"), STONE, "https://gravlov.com/person/94529"),
  ("r", DR, (1930,6,5), "ns", "../dreiden/persony.html#vladimir", ("Владимир Дрейден","Vladimir Dreiden","ולדימיר דריידן"), ("родился в Ленинграде","was born in Leningrad","נולד בלנינגרד"), STONE, "https://gravlov.com/person/94529"),
  ("s", DR, (2005,2,16), "ns", "../dreiden/persony.html#vladimir", ("Владимир Дрейден","Vladimir Dreiden","ולדימיר דריידן"), ("умер в Петербурге","died in Petersburg","נפטר בפטרבורג"), STONE, "https://gravlov.com/person/94529"),
  ("r", DR, (1941,9,14), "ns", "../dreiden/persony.html#sergey", ("Сергей Дрейден","Sergey Dreiden","סרגיי דריידן"), ("родился в Новосибирске","was born in Novosibirsk","נולד בנובוסיבירסק"), ("карточка","entry","כרטיס"), "../dreiden/persony.html#sergey"),
@@ -117,6 +118,14 @@ ROWS = [
  ("s", SA, (1944,7,14), "ns", "../sabgir/persony.html#naum", ("Наум Сабгир","Naum Sabgir","נחום סבגיר"), ("погиб на войне в Литве","was killed in the war in Lithuania","נהרג במלחמה בליטא"), ("военные документы","war records","מסמכי מלחמה"), "../sabgir/istochniki.html#naum-doc"),
  ("r", GE, (1925,8,25), "ns", "../gelman/persony.html#anatoliy", ("Анатолий (Кальман) Гельман","Anatoly (Kalman) Gelman","אנטולי (קלמן) גלמן"), ("родился в Умани","was born in Uman","נולד באומן"), LORE, "../gelman/persony.html#anatoliy-1"),
  ("s", GE, (2015,10,16), "ns", "../gelman/persony.html#anatoliy", ("Анатолий (Кальман) Гельман","Anatoly (Kalman) Gelman","אנטולי (קלמן) גלמן"), ("умер в Израиле","died in Israel","נפטר בישראל"), LORE, "../gelman/persony.html#anatoliy-1"),
+ ("s", MI, (1842,9,22), "os", "../minikes/persony.html#david", ("Давид Страшун","David Strashun","דוד שטראשון"), ("умер в Вильне","died in Vilna","נפטר בווילנה"), LSIG, "../minikes/istochniki.html#litvaksig"),
+ ("s", MI, (1870,2,2), "os", "../minikes/persony.html#khaim", ("Хаим Страшун, сын Давида","Khaim Strashun, son of David","חיים שטראשון, בנו של דוד"), ("умер в Вильне","died in Vilna","נפטר בווילנה"), LSIG, "../minikes/istochniki.html#litvaksig"),
+ ("s", MI, (1889,12,17), "os", "../minikes/persony.html#shimel", ("Шимель Страшун","Shimel Strashun","שימל שטראשון"), ("умер в Вильне","died in Vilna","נפטר בווילנה"), LSIG, "../minikes/istochniki.html#litvaksig"),
+ ("b", MI, (1873,3,20), "os", "../minikes/persony.html#gesel", ("Гесел Страшун","Gesel Strashun","הסל שטראשון"), ("и Фейга Виденберг поженились в Вильне","and Feiga Videnberg were married in Vilna","ופייגה וידנברג נישאו בווילנה"), LSIG, "../minikes/istochniki.html#litvaksig"),
+ ("r", MI, (1876,2,21), "os", "../minikes/persony.html#khaim-geselevich", ("Хаим Страшун, сын Гесела","Khaim Strashun, son of Gesel","חיים שטראשון, בנו של הסל"), ("родился в Вильне","was born in Vilna","נולד בווילנה"), ("призывной список","conscription list","רשימת הגיוס"), "../minikes/istochniki.html#prizyv-1897"),
+ ("r", MI, (1880,12,13), "os", "../minikes/persony.html#malka", ("Малка Страшун","Malka Strashun","מלכה שטראשון"), ("родилась в Вильне","was born in Vilna","נולדה בווילנה"), LSIG, "../minikes/istochniki.html#litvaksig"),
+ ("b", MI, (1896,12,27), "os", "../minikes/persony.html#itsko", ("Ицко Миникес","Itsko Minikes","איצקו מיניקס"), ("и Лея Страшун поженились в Вильне","and Leya Strashun were married in Vilna","ולאה שטראשון נישאו בווילנה"), LSIG, "../minikes/istochniki.html#brak-1896"),
+ ("s", MI, (1920,8,23), "ns", "../minikes/persony.html#feiga", ("Фейга Страшун","Feiga Strashun","פייגה שטראשון"), ("умерла в Вильне","died in Vilna","נפטרה בווילנה"), LSIG, "../minikes/istochniki.html#litvaksig"),
 ]
 # Еврейские даты, записанные в самих документах: (день, месяц от тишрея)
 CHECK = {(1905,2,24): (2,"6b"), (1943,4,6): (1,"7"), (1919,6,15): (17,"9"), (1900,3,22): (5,"7"), (1902,11,15): (28,"2"), (1904,9,4): (8,"1"), (1911,5,12): (27,"8"), (1914,1,12): (27,"4"), (1938,3,21): (18,"6b"),

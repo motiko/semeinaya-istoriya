@@ -124,11 +124,11 @@ ROWS = [
  ("b", MI, (1873,3,20), "os", "../minikes/persony.html#gesel", ("Гесел Страшун","Gesel Strashun","הסל שטראשון"), ("и Фейга Виденберг поженились в Вильне","and Feiga Videnberg were married in Vilna","ופייגה וידנברג נישאו בווילנה"), LSIG, "../minikes/istochniki.html#litvaksig"),
  ("r", MI, (1876,2,21), "os", "../minikes/persony.html#khaim-geselevich", ("Хаим Страшун, сын Гесела","Khaim Strashun, son of Gesel","חיים שטראשון, בנו של הסל"), ("родился в Вильне","was born in Vilna","נולד בווילנה"), ("призывной список","conscription list","רשימת הגיוס"), "../minikes/istochniki.html#prizyv-1897"),
  ("r", MI, (1880,12,13), "os", "../minikes/persony.html#malka", ("Малка Страшун","Malka Strashun","מלכה שטראשון"), ("родилась в Вильне","was born in Vilna","נולדה בווילנה"), LSIG, "../minikes/istochniki.html#litvaksig"),
- ("b", MI, (1896,12,27), "os", "../minikes/persony.html#itsko", ("Ицко Миникес","Itsko Minikes","איצקו מיניקס"), ("и Лея Страшун поженились в Вильне","and Leya Strashun were married in Vilna","ולאה שטראשון נישאו בווילנה"), LSIG, "../minikes/istochniki.html#brak-1896"),
+ ("b", MI, (1896,12,27), "os", "../minikes/persony.html#itsko", ("Ицко Миникес","Itsko Minikes","איצקו מיניקס"), ("и Лея Страшун поженились в Вильне","and Leya Strashun were married in Vilna","ולאה שטראשון נישאו בווילנה"), METR, "../minikes/istochniki.html#brak-1896"),
  ("s", MI, (1920,8,23), "ns", "../minikes/persony.html#feiga", ("Фейга Страшун","Feiga Strashun","פייגה שטראשון"), ("умерла в Вильне","died in Vilna","נפטרה בווילנה"), LSIG, "../minikes/istochniki.html#litvaksig"),
 ]
 # Еврейские даты, записанные в самих документах: (день, месяц от тишрея)
-CHECK = {(1905,2,24): (2,"6b"), (1943,4,6): (1,"7"), (1919,6,15): (17,"9"), (1900,3,22): (5,"7"), (1902,11,15): (28,"2"), (1904,9,4): (8,"1"), (1911,5,12): (27,"8"), (1914,1,12): (27,"4"), (1938,3,21): (18,"6b"),
+CHECK = {(1896,12,27): (5,"5"), (1905,2,24): (2,"6b"), (1943,4,6): (1,"7"), (1919,6,15): (17,"9"), (1900,3,22): (5,"7"), (1902,11,15): (28,"2"), (1904,9,4): (8,"1"), (1911,5,12): (27,"8"), (1914,1,12): (27,"4"), (1938,3,21): (18,"6b"),
          (1888,2,9): (9,"6"), (1890,1,25): (16,"5"), (1892,12,20): (13,"4"), (1903,1,11): (25,"4"), (1894,10,2): (14,"1"), (1904,1,22): (18,"5"),
          (1974,8,22): (4,"12"), (2015,10,16): (3,"2"), (1905,12,19): (4,"4"), (1910,4,14): (18,"7"), (2020,4,6): (12,"7")}
 DICT = '<a href="../eisurowicz/istochniki.html#ukazatel">%s</a>'

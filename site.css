@@ -316,3 +316,5 @@ ul.dates, html[dir="rtl"] ul.dates { list-style: none; margin: 0; padding: 0; }
 .dates p { margin: 0; }
 .dates .hd { font-weight: 620; }
 @media (max-width: 720px) { .dates li { grid-template-columns: 1fr; } }
+
+h3.adr { margin: 2.2rem 0 0.3rem; font-size: 1.25rem; font-weight: 600; }

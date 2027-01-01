@@ -22,7 +22,7 @@ PLATE = ("плита", "memorial plaque", "לוח הזיכרון")
 LIFE = ("«Жизнь»", "“Life”", "«חיים»")
 STONE = ("плита", "gravestone", "מצבה")
 EI, KO, FL, DR = "eisurovich", "korets", "fleitman", "dreiden"
-TZ, SA, GE, MI = "tsitsevich", "sabgir", "gelman", "minikes"
+TZ, SA, GE, MI, ST = "tsitsevich", "sabgir", "gelman", "minikes", "strashun"
 LSIG = ("указатель LitvakSIG", "the LitvakSIG index", "מפתח LitvakSIG")
 LORE = ("семейное предание", "family tradition", "מסורת משפחתית")
 BOTH = EI + " " + KO
@@ -130,14 +130,15 @@ ROWS = [
  ("s", SA, (1944,7,14), "ns", "../sabgir/persony.html#naum", ("Наум Сабгир","Naum Sabgir","נחום סבגיר"), ("погиб на войне в Литве","was killed in the war in Lithuania","נהרג במלחמה בליטא"), ("военные документы","war records","מסמכי מלחמה"), "../sabgir/istochniki.html#naum-doc"),
  ("r", GE, (1925,8,25), "ns", "../gelman/persony.html#anatoliy", ("Анатолий (Кальман) Гельман","Anatoly (Kalman) Gelman","אנטולי (קלמן) גלמן"), ("родился в Умани","was born in Uman","נולד באומן"), LORE, "../gelman/persony.html#anatoliy-1"),
  ("s", GE, (2015,10,16), "ns", "../gelman/persony.html#anatoliy", ("Анатолий (Кальман) Гельман","Anatoly (Kalman) Gelman","אנטולי (קלמן) גלמן"), ("умер в Израиле","died in Israel","נפטר בישראל"), LORE, "../gelman/persony.html#anatoliy-1"),
- ("s", MI, (1842,9,22), "os", "../minikes/persony.html#david", ("Давид Страшун","David Strashun","דוד שטראשון"), ("умер в Вильне","died in Vilna","נפטר בווילנה"), METR, "../minikes/istochniki.html#smert-david-1842"),
- ("s", MI, (1870,2,2), "os", "../minikes/persony.html#khaim", ("Хаим Страшун, сын Давида","Khaim Strashun, son of David","חיים שטראשון, בנו של דוד"), ("умер в Вильне","died in Vilna","נפטר בווילנה"), METR, "../minikes/istochniki.html#smert-khaim-1870"),
- ("s", MI, (1889,12,17), "os", "../minikes/persony.html#shimel", ("Шимель Страшун","Shimel Strashun","שימל שטראשון"), ("умер в Вильне","died in Vilna","נפטר בווילנה"), METR, "../minikes/istochniki.html#smert-shimel-1889"),
- ("b", MI, (1873,3,20), "os", "../minikes/persony.html#gesel", ("Гесел Страшун","Gesel Strashun","הסל שטראשון"), ("и Фейга Виденберг поженились в Вильне","and Feiga Videnberg were married in Vilna","ופייגה וידנברג נישאו בווילנה"), METR, "../minikes/istochniki.html#brak-1873"),
- ("r", MI, (1876,2,21), "os", "../minikes/persony.html#khaim-geselevich", ("Хаим Страшун, сын Гесела","Khaim Strashun, son of Gesel","חיים שטראשון, בנו של הסל"), ("родился в Вильне","was born in Vilna","נולד בווילנה"), METR, "../minikes/istochniki.html#rozhdenie-khaim-1876"),
- ("r", MI, (1880,12,13), "os", "../minikes/persony.html#malka", ("Малка Страшун","Malka Strashun","מלכה שטראשון"), ("родилась в Вильне","was born in Vilna","נולדה בווילנה"), LSIG, "../minikes/istochniki.html#litvaksig"),
- ("b", MI, (1896,12,27), "os", "../minikes/persony.html#itsko", ("Ицко Миникес","Itsko Minikes","איצקו מיניקס"), ("и Лея Страшун поженились в Вильне","and Leya Strashun were married in Vilna","ולאה שטראשון נישאו בווילנה"), METR, "../minikes/istochniki.html#brak-1896"),
- ("s", MI, (1920,8,23), "ns", "../minikes/persony.html#feiga", ("Фейга Страшун","Feiga Strashun","פייגה שטראשון"), ("умерла в Вильне","died in Vilna","נפטרה בווילנה"), LSIG, "../minikes/istochniki.html#litvaksig"),
+ ("s", ST, (1842,9,22), "os", "../strashun/persony.html#david", ("Давид Страшун","David Strashun","דוד שטראשון"), ("умер в Вильне","died in Vilna","נפטר בווילנה"), METR, "../strashun/istochniki.html#smert-david-1842"),
+ ("s", ST, (1870,2,2), "os", "../strashun/persony.html#khaim", ("Хаим Страшун, сын Давида","Khaim Strashun, son of David","חיים שטראשון, בנו של דוד"), ("умер в Вильне","died in Vilna","נפטר בווילנה"), METR, "../strashun/istochniki.html#smert-khaim-1870"),
+ ("s", ST, (1889,12,17), "os", "../strashun/persony.html#shimel", ("Шимель Страшун","Shimel Strashun","שימל שטראשון"), ("умер в Вильне","died in Vilna","נפטר בווילנה"), METR, "../strashun/istochniki.html#smert-shimel-1889"),
+ ("b", ST, (1873,3,20), "os", "../strashun/persony.html#gesel", ("Гесел Страшун","Gesel Strashun","הסל שטראשון"), ("и Фейга Виденберг поженились в Вильне","and Feiga Videnberg were married in Vilna","ופייגה וידנברג נישאו בווילנה"), METR, "../strashun/istochniki.html#brak-1873"),
+ ("r", ST, (1876,2,21), "os", "../strashun/persony.html#khaim-geselevich", ("Хаим Страшун, сын Гесела","Khaim Strashun, son of Gesel","חיים שטראשון, בנו של הסל"), ("родился в Вильне","was born in Vilna","נולד בווילנה"), METR, "../strashun/istochniki.html#rozhdenie-khaim-1876"),
+ ("r", ST, (1880,12,13), "os", "../strashun/persony.html#malka", ("Малка Страшун","Malka Strashun","מלכה שטראשון"), ("родилась в Вильне","was born in Vilna","נולדה בווילנה"), LSIG, "../strashun/istochniki.html#litvaksig"),
+ ("b", MI+" "+ST, (1896,12,27), "os", "../minikes/persony.html#itsko", ("Ицко Миникес","Itsko Minikes","איצקו מיניקס"), ("и Лея Страшун поженились в Вильне","and Leya Strashun were married in Vilna","ולאה שטראשון נישאו בווילנה"), METR, "../minikes/istochniki.html#brak-1896"),
+ ("b", ST, (1926,10,9), "ns", "../strashun/persony.html#saul", ("Саул Страшун","Saul Strashun","שאול שטראשון"), ("и Либа Кац поженились в Вильне","and Liba Kats were married in Vilna","וליבה כץ נישאו בווילנה"), ("родословная А. Ойзермана","A. Oyzerman’s genealogy","אילן היוחסין של א. אויזרמן"), "../strashun/istochniki.html#oyzerman"),
+ ("s", ST, (1920,8,23), "ns", "../strashun/persony.html#feiga", ("Фейга Страшун","Feiga Strashun","פייגה שטראשון"), ("умерла в Вильне","died in Vilna","נפטרה בווילנה"), LSIG, "../strashun/istochniki.html#litvaksig"),
 ]
 # Еврейские даты, записанные в самих документах: (день, месяц от тишрея)
 CHECK = {(1901,4,18): (12,"8"), (1899,11,1): (11,"3"), (1870,2,2): (13,"6a"), (1873,3,20): (4,"7"), (1889,12,17): (6,"4"), (1896,12,27): (5,"5"), (1905,2,24): (2,"6b"), (1943,4,6): (1,"7"), (1919,6,15): (17,"9"), (1900,3,22): (5,"7"), (1902,11,15): (28,"2"), (1904,9,4): (8,"1"), (1911,5,12): (27,"8"), (1914,1,12): (27,"4"), (1938,3,21): (18,"6b"),
